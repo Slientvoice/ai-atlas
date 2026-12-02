@@ -18,11 +18,10 @@ function onInteractive(event: PointerEvent): boolean {
 const glyphSet = ["o", ">", "_"] as const;
 
 /**
- * 字符在背景中绘制，每帧按卡片的实际轮廓擦除遮挡区域。
- * 新增不属于 .glass 的卡片、面板、浮层时，给它加 data-glyph-block 属性即可。
+ * 卡片、顶部导航和浮层遮挡背景字符。页脚文字直接叠在字符场上。
  */
 const GLYPH_BLOCK =
-  '.field-guide .glass, .atlas-site-nav, .atlas-nav-directory[open] .atlas-nav-menu, .guide-footer, dialog[open], [data-glyph-block]';
+  '.field-guide .glass, .atlas-site-nav, .atlas-nav-directory[open] .atlas-nav-menu, dialog[open], [data-glyph-block]';
 
 function onGlyphBlock(event: PointerEvent): boolean {
   const t = event.target;
@@ -462,16 +461,24 @@ function useGlyphField(canvasRef: RefObject<HTMLCanvasElement | null>) {
     let blocks: { element: Element; radius: number }[] = [];
     let blocksDirty = true;
     const collectBlocks = () => {
-      blocks = [...root.querySelectorAll(GLYPH_BLOCK)].map((element) => ({
-        element,
-        radius: parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0,
-      }));
+      blocks = [...root.querySelectorAll(GLYPH_BLOCK)]
+        // 折叠的内容可能仍有布局矩形，不能擦除它下方的可见字符。
+        .filter((element) => !element.closest("details:not([open]) > :not(summary)"))
+        .map((element) => ({
+          element,
+          radius: parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0,
+        }));
       blocksDirty = false;
     };
     const mutationObserver = new MutationObserver(() => {
       blocksDirty = true;
     });
-    mutationObserver.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["open", "class"] });
+    mutationObserver.observe(root, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["open", "class", "data-glyph-block"],
+    });
 
     const occludeBlocks = () => {
       if (blocksDirty) collectBlocks();
@@ -895,7 +902,7 @@ function useGlyphField(canvasRef: RefObject<HTMLCanvasElement | null>) {
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      // 指针在卡片上：不画拖尾，并断开轨迹，免得离开卡片时从卡片另一侧连一条线过来
+      // 穿过遮挡区域时断开拖尾，避免离开后连出一条横跨遮罩的轨迹。
       if (onGlyphBlock(event)) {
         lastPointer = null;
         return;
@@ -974,7 +981,7 @@ export function AtlasFlowAtmosphere({ still = false }: { still?: boolean }) {
   const fluidCanvasRef = useRef<HTMLCanvasElement>(null);
   const glyphCanvasRef = useRef<HTMLCanvasElement>(null);
   useFluidField(fluidCanvasRef, still);
-  // 字符场铺满整个视口、叠在流体之上，只在卡片以外的背景处绘制与触发（见 GLYPH_BLOCK）
+  // 字符场铺满整个视口，位于流体层和页面内容之间。
   useGlyphField(glyphCanvasRef);
 
   return (
