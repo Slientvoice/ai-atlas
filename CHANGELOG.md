@@ -1,5 +1,17 @@
 # 版本记录
 
+## 模型门派谱系 v8 · 2026-12-07
+
+- **家族矩阵扩至 14 家（6 美 · 1 欧 · 7 中，盘点基准日 2026-12-07）**：新增 **Amazon（Ergo / Nova）**（12-01 AWS re:Invent 发布 1.1T/55B 开放权重 `Amazon Ergo`，纳入 `$20M` 集团毛收 MaaS 闸门、禁止逆向重构训练数据、Exhibit A EU AI Act 条款及 Bedrock Nova 无上限赔偿 vs 自托管无盾对照）。
+- **既有门派 12 月核心迭代与过时表述纠偏**：
+  - **MiniMax**：升级至 `MiniMax M4`（12-03 发布 2.74T/66B 原生多模态 MoE API，提示权重与 `LICENSE` 暂未公开）。
+  - **阿里 Qwen**：补入首款 Qwen4 开源权重 `Qwen4-35B-A3B`（12-03/04，标准 Apache 2.0，35B/3B MoE + 20B 主机内存 n-gram 表）。
+  - **智谱 GLM × Mistral AI**：同步 `GLM-5.4` 12-02 开放公有 API 并首日登陆欧盟 Mistral Cloud（权重待放），以及 Mistral `Vibe Work`、`Crashtral` 与 `codestral-2508` 12-31 停服。
+  - **OpenAI × SpaceXSI（Grok）**：更正 Cursor 断供旧表述，同步 12-02 双方达成新协议恢复 Grok Build（原 Cursor）内 GPT-6 模型供应及 GPT-5.6 / 旧语音退役窗口。
+  - **DeepSeek**：补录 11-26 Concordia AI 独立系统性风险评估（裸权重抗越狱依赖服务端护栏，跨链 `工业现场 #t-guardrails`）、12-03 三级前沿风险框架发布后次日撤回信号及昇腾推理代码开源。
+  - **Google / Meta / 字节**：补入 `Gemini 4 Hydrogen`、`Gemini 4 Live / Live Translate` 及 `Argon` 12-15 下线路由、`Meta Muse Ember` 与 `字节 Seed Audio 1.5`。
+- **全站同步**：更新首页入口（13 → 14 个家族）、`progress.html`、`README.md` 与 `CHANGELOG.md`。
+
 ## 工业现场 v5 · 2026-12-07
 
 - **工业现场 v5（盘点基准日 2026-12-07）**：由 33 条目扩编至 **44 条目、95 个官方来源链接**，覆盖蓝图 36 个模块。

@@ -51,7 +51,7 @@ export default function Portal() {
           </figure>
         </article>
         <article className="glass family-feature">
-          <p className="kicker">模型选型 · 13 个家族</p>
+          <p className="kicker">模型选型 · 14 个家族</p>
           <h2><a href={url("genealogy.html")}>门派谱系</a></h2>
           <p>哪些型号提供权重，哪些通过 API 调用？按具体版本查架构、部署方式和许可原文。</p>
           <a className="text-action" href={url("genealogy.html#matrix-title")}>对照模型家族</a>
