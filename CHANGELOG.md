@@ -1,5 +1,12 @@
 # 版本记录
 
+## 工业现场 v5 · 2026-12-07
+
+- **工业现场 v5（盘点基准日 2026-12-07）**：由 33 条目扩编至 **44 条目、95 个官方来源链接**，覆盖蓝图 36 个模块。
+  - **新增 11 项高频工程与业务条目**：异构与国产算力栈（昇腾 CANN · TorchNPU / Google Cloud TPU）、文档解析与网页抓取（Docling / MinerU / Unstructured / Firecrawl）、语料清洗与 PII 脱敏（Microsoft Presidio / NeMo Curator / Data-Juicer）、数据标注与偏好反馈（Label Studio / Argilla）、云端模型托管平台（Bedrock / Microsoft Foundry / Vertex AI / 阿里云百炼 / 火山方舟）、AI 网关与多模型路由（LiteLLM / OpenRouter / Cloudflare AI Gateway）、向量数据库与混合检索（Milvus / Qdrant / pgvector / Elasticsearch）、运行时输入输出护栏（NeMo Guardrails / Llama Guard / 云端内容安全 API）、业务自动化与低代码流（n8n / Coze / Copilot Studio / 飞书·钉钉 AI 工作流）、图像 / 视频与语音工具栈（ComfyUI / Diffusers / Whisper / CosyVoice）、桌面与自托管对话客户端（Open WebUI / Cherry Studio）。
+  - **参考词典体验与一致性整理**：新增实时关键词检索栏与 5 组维度筛选（跳转隐藏条目时自动重置筛选并定位高亮）；生产线 SVG 清晰区分「自训与权重准备（ST.00–02）」与「企业常见应用接入路径（ST.03–04 + ST.QC）」；以客观「按项目形态速查」替换原有路由；在 27 个涉及真实许可差异、数据流转、权限隔离或影子 AI 风险的条目上选择性标注 `--seal`「合规 / 许可提示」，纯底层算子与评测工具保持技术说明；统一全页标点与开源许可标注，补齐 `#t-transformers` `trust_remote_code=True` 风险与 `#t-agent-sdk` 年份。
+- **配套文档同步**：更新 `progress.html`、`README.md` 与 `CHANGELOG.md`。
+
 ## v0.37 · 2026-11-26
 
 - **工程蓝图 v0.37**：增至 49 个模块与 49 个浏览器本地交互实验，全景 SVG 增补 4 枚跳转芯片；新增「AI 供应链安全与内容溯源（`#mod-supply`）」「条件记忆与极长上下文稀疏路由（`#mod-cmem`）」「循环深度与隐式潜空间推理（`#mod-loop`）」「Agent 沙箱、权限隔离与轨迹审计（`#mod-sandbox`）」，并补充纯函数估算模型、单元测试及 8 项一手原始来源（`assets/content-review.json` 蓝图来源记录由 10 项增至 14 项）。

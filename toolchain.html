@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="LLM 工业现场：六工位与开发工作台，33 个工具链条目，逐条连接原理、许可与部署边界及官方来源。2026-11-26 盘点。">
+<meta name="description" content="LLM 工业现场：六工位与开发工作台，44 个工具链条目，覆盖数据解析清洗、异构算力、云端托管、AI 网关、向量库、护栏、自动化、多模态与客户端，逐条连接原理、许可边界与官方来源。2026-12-07 盘点。">
 <title>工业现场 · LLM 开发工具链版图 · AI技术与合规全景</title>
 <style>
-  /* 工业现场 v4 · 2026-11-26 · 六工位与开发工作台，补齐供应链扫描/C2PA、Agent 沙箱与安全红队，逐条附官方来源。 */
+  /* 工业现场 v5 · 2026-12-07 · 工具字典式扩编至 44 条目：补齐数据管线、异构算力、云端 MaaS、AI 网关、向量库、运行时护栏、低代码自动化、多模态栈与桌面/自托管客户端，增设实时检索与选择性合规提示。 */
 
   /* ===== 风格令牌 v2「克制工程风」（照抄全站 :root 三段式） ===== */
   :root {
@@ -48,7 +48,7 @@
   .eyebrow a { color: var(--ink-3); text-decoration: none; }
   .eyebrow a:hover, .eyebrow a:focus-visible { color: var(--ink); outline: none; }
   h1 { font-size: clamp(30px, 5vw, 44px); margin: 10px 0 6px; letter-spacing: 0.005em; }
-  .sub { color: var(--ink-2); max-width: 46em; margin: 0; }
+  .sub { color: var(--ink-2); max-width: 48em; margin: 0; }
   .sub b { color: var(--ink); }
   .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .meta i { font-style: normal; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
@@ -72,12 +72,40 @@
   .notice b { color: var(--ink); }
   .notice p { margin: 4px 0; }
 
+  /* 字典检索与筛选栏 */
+  .finder { margin-top: 24px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px;
+    padding: 13px 15px; display: flex; flex-direction: column; gap: 10px; }
+  .finder-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .finder-input { flex: 1 1 280px; min-width: 0; font: inherit; font-size: 13.5px; color: var(--ink);
+    background: var(--page); border: 1px solid var(--hairline); border-radius: 4px; padding: 7px 11px;
+    transition: border-color 0.14s; }
+  .finder-input::placeholder { color: var(--ink-3); }
+  .finder-input:focus { outline: none; border-color: var(--p0); }
+  .finder-status { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+  .finder-status b { color: var(--ink); font-weight: 700; }
+  .finder-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill { font: inherit; font-size: 12px; color: var(--ink-2); background: var(--page);
+    border: 1px solid var(--hairline); border-radius: 4px; padding: 4px 10px; cursor: pointer;
+    transition: border-color 0.14s, background 0.14s, color 0.14s; }
+  .pill:hover { border-color: var(--ink-3); color: var(--ink); }
+  .pill[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+  .pill.pill-seal[aria-pressed="true"] { background: var(--seal); color: #ffffff; border-color: var(--seal); }
+  .finder-clear { margin-left: auto; font: inherit; font-size: 12px; color: var(--ink-3); background: transparent;
+    border: 1px dashed var(--hairline); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+  .finder-clear:hover { color: var(--ink); border-color: var(--ink-3); }
+  .finder-empty { margin-top: 20px; padding: 20px; background: var(--surface); border: 1px dashed var(--hairline);
+    border-radius: 6px; text-align: center; color: var(--ink-2); font-size: 13.5px; }
+  .finder-empty button { margin-left: 8px; font: inherit; font-size: 12.5px; color: var(--ink);
+    background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 4px; padding: 4px 11px; cursor: pointer; }
+  .finder-empty button:hover { border-color: var(--ink-3); }
+
   /* 工位分区 */
-  section.st { margin-top: 40px; }
+  section.st { margin-top: 38px; }
+  section.st[hidden] { display: none; }
   section.st h2 { font-size: 19px; margin: 0 0 4px; border-left: 3px solid var(--tc, var(--hairline)); padding-left: 12px; }
   section.st h2 .stc { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--tc, var(--ink-3));
     font-weight: 700; margin-right: 8px; vertical-align: 2px; }
-  .stageintro { color: var(--ink-2); font-size: 14px; max-width: 46em; margin: 6px 0 14px; padding-left: 15px; }
+  .stageintro { color: var(--ink-2); font-size: 14px; max-width: 48em; margin: 6px 0 14px; padding-left: 15px; }
   .stageintro a { color: var(--tc); text-decoration: none; border-bottom: 1px dashed color-mix(in srgb, var(--tc) 55%, transparent); }
   .stageintro a:hover, .stageintro a:focus-visible { border-bottom-style: solid; outline: none; }
 
@@ -85,6 +113,7 @@
   @media (max-width: 760px) { .tools { grid-template-columns: 1fr; } }
   .tool { background: var(--surface); border: 1px solid var(--hairline); border-left: 2px solid var(--tc, var(--hairline));
     border-radius: 6px; padding: 12px 15px 13px; }
+  .tool[hidden] { display: none; }
   .tool.flash { animation: toolflash 1.6s ease-out; }
   @keyframes toolflash { 0% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 60%, transparent); }
     100% { box-shadow: 0 0 0 3px transparent; } }
@@ -95,6 +124,10 @@
   .tool .src { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--ink-3); cursor: help; }
   .tool p { margin: 5px 0 0; font-size: 13.5px; color: var(--ink-2); }
   .tool p b { color: var(--ink); }
+  .tool .legal-note { margin-top: 8px; padding: 6px 10px; border-left: 2px solid var(--seal);
+    background: color-mix(in srgb, var(--seal) 5%, var(--surface)); border-radius: 0 4px 4px 0;
+    font-size: 13px; color: var(--ink-2); }
+  .tool .legal-note b { color: var(--seal); font-weight: 700; }
   .tool .map { font-size: 12.5px; color: var(--ink-3); margin-top: 8px; border-top: 1px dashed var(--hairline); padding-top: 7px; }
   .tool .map a { color: var(--tc); text-decoration: none; border-bottom: 1px dashed color-mix(in srgb, var(--tc) 55%, transparent); }
   .tool .map a:hover, .tool .map a:focus-visible { border-bottom-style: solid; outline: none; }
@@ -107,11 +140,11 @@
     border-top: 1px dashed var(--hairline); padding-top: 12px; }
 
   h3 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
-  a:focus-visible { outline: 2px solid var(--p0); outline-offset: 4px; border-radius: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--p0); outline-offset: 3px; border-radius: 2px; }
   .tool .th { flex-wrap: wrap; gap: 3px 9px; }
-  .tool { min-width: 0; scroll-margin-top: 24px; }
+  .tool { min-width: 0; scroll-margin-top: 84px; }
   .tool:target { box-shadow: 0 0 0 2px var(--tc); }
-  .st { scroll-margin-top: 24px; }
+  .st, .finder { scroll-margin-top: 84px; }
   .tool .sources { font-size: 12px; margin-top: 8px; }
   .sources a, .notice a, .insights a, .routes a { color: var(--ink-2); text-underline-offset: 3px; }
   .sources a { display: inline-block; margin-right: 9px; }
@@ -157,412 +190,632 @@
   <div class="wrap">
     <div class="eyebrow"><b>AI-ATLAS</b> // LOOSE-LEAF · 活页 · <a href="index.html">返回首页</a> · <a href="blueprint.html">📐 蓝图</a> · <a href="genealogy.html">模型谱系</a></div>
     <h1>工业现场</h1>
-    <p class="sub">蓝图讲<b>器官与数据流</b>，这里看<b>工具如何把模型变成产品</b>。沿着六个工位，辨认硬件栈、训练框架、权重与溯源、推理服务、Agent 沙箱编排与红队评测；从每张卡片回到原理，也能直接核对许可与官方资料。</p>
-    <div class="meta"><i>现场 v4</i><i class="hot">盘点基准日 <time datetime="2026-11-26">2026-11-26</time></i><i>6 工位 + 开发工作台</i><i>33 条目 · 61 个条目来源链接</i></div>
-    <nav class="station-nav" aria-label="工位导航"><a href="#s0">ST.00 · 地基与内核</a><a href="#s1">ST.01 · 训练车间</a><a href="#s2">ST.02 · 权重集散地</a><a href="#s3">ST.03 · 推理机房</a><a href="#s4">ST.04 · 组装车间</a><a href="#sqc">ST.QC · 质检站</a><a href="#sdev">ST.DEV · 你手边的工具</a></nav>
-    <div class="lineview">      <svg viewBox="0 0 980 240" role="group" aria-label="LLM 开发生产线总览：地基与内核、训练车间、权重集散地、推理机房、组装车间、质检站六个工位，各列代表条目，使用链接直达详情">
+    <p class="sub">蓝图讲<b>器官与数据流</b>，这里是一份按工位组织的<b>真实工具参考词典</b>。从底层算力、语料解析清洗与训练框架，到云端托管、AI 网关、向量库、运行时护栏、低代码自动化、多模态栈与桌面客户端，逐条对照技术边界、开源许可与官方出处。</p>
+    <div class="meta"><i>现场 v5</i><i class="hot">盘点基准日 <time datetime="2026-12-07">2026-12-07</time></i><i>6 工位 + 开发工作台</i><i>44 条目 · 95 个条目来源链接</i></div>
+    <nav class="station-nav" aria-label="工位导航"><a href="#s0">ST.00 · 地基与内核</a><a href="#s1">ST.01 · 数据与训练</a><a href="#s2">ST.02 · 权重集散地</a><a href="#s3">ST.03 · 推理机房</a><a href="#s4">ST.04 · 组装车间</a><a href="#sqc">ST.QC · 质检站</a><a href="#sdev">ST.DEV · 你手边的工具</a></nav>
+    <div class="lineview">      <svg viewBox="0 0 980 264" role="group" aria-label="LLM 开发生产线总览：自训与权重准备（地基与内核、数据与训练、权重集散地）与企业常见接入路径（推理机房、组装车间、质检站）六个工位，各列列出代表条目，使用链接直达详情">
         <defs>
           <marker id="fa" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6.5" orient="auto">
             <path d="M0 0 L10 4 L0 8 z" fill="var(--ink-3)"/>
           </marker>
         </defs>
+        <!-- 路径分段眉标：区分自训链路与企业应用接入链路 -->
+        <g font-family="var(--mono)" font-size="8.5" letter-spacing="0.1em">
+          <path d="M16 32 V24 H472 V32" fill="none" stroke="var(--hairline)" stroke-width="1.2"/>
+          <text x="244" y="18" text-anchor="middle" fill="var(--ink-3)">自训与权重准备 · ST.00–02</text>
+          <path d="M508 32 V24 H964 V32" fill="none" stroke="color-mix(in srgb, var(--p4) 50%, var(--hairline))" stroke-width="1.2"/>
+          <text x="736" y="18" text-anchor="middle" fill="var(--ink-2)">企业常见应用接入路径 · ST.03–04 + ST.QC</text>
+        </g>
         <g font-family="var(--mono)" font-size="8.5" fill="var(--ink-3)" letter-spacing="0.12em">
-          <text x="80" y="42" text-anchor="middle">ST.00</text>
-          <text x="244" y="42" text-anchor="middle">ST.01</text>
-          <text x="408" y="42" text-anchor="middle">ST.02</text>
-          <text x="572" y="42" text-anchor="middle">ST.03</text>
-          <text x="736" y="42" text-anchor="middle">ST.04</text>
-          <text x="900" y="42" text-anchor="middle">ST.QC</text>
+          <text x="80" y="54" text-anchor="middle">ST.00</text>
+          <text x="244" y="54" text-anchor="middle">ST.01</text>
+          <text x="408" y="54" text-anchor="middle">ST.02</text>
+          <text x="572" y="54" text-anchor="middle">ST.03</text>
+          <text x="736" y="54" text-anchor="middle">ST.04</text>
+          <text x="900" y="54" text-anchor="middle">ST.QC</text>
         </g>
         <!-- 工位箱（可点击跳到分区） -->
         <a class="chip" href="#s0" aria-label="跳到地基与内核">
-          <rect x="14" y="50" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p0) 9%, var(--surface))" stroke="var(--p0)" stroke-width="1.6"/>
-          <text x="80" y="71" text-anchor="middle" font-size="12" fill="var(--ink-2)">地基与内核</text>
+          <rect x="14" y="62" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p0) 9%, var(--surface))" stroke="var(--p0)" stroke-width="1.6"/>
+          <text x="80" y="83" text-anchor="middle" font-size="12" fill="var(--ink-2)">地基与内核</text>
         </a>
-        <a class="chip" href="#s1" aria-label="跳到训练车间">
-          <rect x="178" y="50" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p1) 9%, var(--surface))" stroke="var(--p1)" stroke-width="1.6"/>
-          <text x="244" y="71" text-anchor="middle" font-size="12" fill="var(--ink-2)">训练车间</text>
+        <a class="chip" href="#s1" aria-label="跳到数据与训练车间">
+          <rect x="178" y="62" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p1) 9%, var(--surface))" stroke="var(--p1)" stroke-width="1.6"/>
+          <text x="244" y="83" text-anchor="middle" font-size="12" fill="var(--ink-2)">数据与训练</text>
         </a>
         <a class="chip" href="#s2" aria-label="跳到权重集散地">
-          <rect x="342" y="50" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p2) 9%, var(--surface))" stroke="var(--p2)" stroke-width="1.6"/>
-          <text x="408" y="71" text-anchor="middle" font-size="12" fill="var(--ink-2)">权重集散地</text>
+          <rect x="342" y="62" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p2) 9%, var(--surface))" stroke="var(--p2)" stroke-width="1.6"/>
+          <text x="408" y="83" text-anchor="middle" font-size="12" fill="var(--ink-2)">权重集散地</text>
         </a>
         <a class="chip" href="#s3" aria-label="跳到推理机房">
-          <rect x="506" y="50" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p3) 9%, var(--surface))" stroke="var(--p3)" stroke-width="1.6"/>
-          <text x="572" y="71" text-anchor="middle" font-size="12" fill="var(--ink-2)">推理机房</text>
+          <rect x="506" y="62" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p3) 9%, var(--surface))" stroke="var(--p3)" stroke-width="1.6"/>
+          <text x="572" y="83" text-anchor="middle" font-size="12" fill="var(--ink-2)">推理机房</text>
         </a>
         <a class="chip" href="#s4" aria-label="跳到组装车间">
-          <rect x="670" y="50" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p4) 9%, var(--surface))" stroke="var(--p4)" stroke-width="1.6"/>
-          <text x="736" y="71" text-anchor="middle" font-size="12" fill="var(--ink-2)">组装车间</text>
+          <rect x="670" y="62" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p4) 9%, var(--surface))" stroke="var(--p4)" stroke-width="1.6"/>
+          <text x="736" y="83" text-anchor="middle" font-size="12" fill="var(--ink-2)">组装车间</text>
         </a>
         <a class="chip" href="#sqc" aria-label="跳到质检站">
-          <rect x="834" y="50" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p1) 9%, var(--surface))" stroke="var(--p1)" stroke-width="1.6" stroke-dasharray="6 4"/>
-          <text x="900" y="71" text-anchor="middle" font-size="12" fill="var(--ink-2)">质检站</text>
+          <rect x="834" y="62" width="132" height="34" rx="3" fill="color-mix(in srgb, var(--p1) 9%, var(--surface))" stroke="var(--p1)" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <text x="900" y="83" text-anchor="middle" font-size="12" fill="var(--ink-2)">质检站</text>
         </a>
         <!-- 工位间流向 -->
         <g stroke="var(--ink-3)" stroke-width="1.8">
-          <line x1="148" y1="67" x2="172" y2="67" marker-end="url(#fa)"/>
-          <line x1="312" y1="67" x2="336" y2="67" marker-end="url(#fa)"/>
-          <line x1="476" y1="67" x2="500" y2="67" marker-end="url(#fa)"/>
-          <line x1="640" y1="67" x2="664" y2="67" marker-end="url(#fa)"/>
-          <line x1="804" y1="67" x2="828" y2="67" marker-end="url(#fa)"/>
+          <line x1="148" y1="79" x2="172" y2="79" marker-end="url(#fa)"/>
+          <line x1="312" y1="79" x2="336" y2="79" marker-end="url(#fa)"/>
+          <line x1="476" y1="79" x2="500" y2="79" marker-end="url(#fa)"/>
+          <line x1="640" y1="79" x2="664" y2="79" marker-end="url(#fa)"/>
+          <line x1="804" y1="79" x2="828" y2="79" marker-end="url(#fa)"/>
         </g>
         <!-- 传送带 -->
-        <line class="beltdash" x1="10" y1="98" x2="970" y2="98" stroke="var(--ink-3)" stroke-width="2" opacity="0.45"/>
+        <line class="beltdash" x1="10" y1="110" x2="970" y2="110" stroke="var(--ink-3)" stroke-width="2" opacity="0.45"/>
         <!-- 工具芯片（列出代表条目；点击直达条目） -->
         <g font-family="var(--mono)" font-size="9.5">
-          <a class="chip" href="#t-cuda" aria-label="查看 CUDA"><rect x="14" y="112" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="80" y="125" text-anchor="middle" fill="var(--ink-2)">CUDA</text></a>
-          <a class="chip" href="#t-rocm" aria-label="查看 AMD ROCm"><rect x="14" y="136" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="80" y="149" text-anchor="middle" fill="var(--ink-2)">AMD ROCm</text></a>
-          <a class="chip" href="#t-triton" aria-label="查看 Triton"><rect x="14" y="160" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="80" y="173" text-anchor="middle" fill="var(--ink-2)">Triton</text></a>
-          <a class="chip" href="#t-nccl" aria-label="查看 NCCL"><rect x="14" y="184" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="80" y="197" text-anchor="middle" fill="var(--ink-2)">NCCL</text></a>
-          <a class="chip" href="#t-pytorch" aria-label="查看 PyTorch"><rect x="178" y="112" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="244" y="125" text-anchor="middle" fill="var(--ink-2)">PyTorch · FSDP2</text></a>
-          <a class="chip" href="#t-megatron" aria-label="查看 Megatron·DeepSpeed"><rect x="178" y="136" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="244" y="149" text-anchor="middle" fill="var(--ink-2)">Megatron·DeepSpeed</text></a>
-          <a class="chip" href="#t-trl" aria-label="查看 TRL"><rect x="178" y="160" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="244" y="173" text-anchor="middle" fill="var(--ink-2)">TRL</text></a>
-          <a class="chip" href="#t-verl" aria-label="查看 verl"><rect x="178" y="184" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="244" y="197" text-anchor="middle" fill="var(--ink-2)">verl · LlamaFactory</text></a>
-          <a class="chip" href="#t-hf" aria-label="查看 HuggingFace Hub"><rect x="342" y="112" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="408" y="125" text-anchor="middle" fill="var(--ink-2)">HuggingFace Hub</text></a>
-          <a class="chip" href="#t-fmt" aria-label="查看 safetensors · GGUF"><rect x="342" y="136" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="408" y="149" text-anchor="middle" fill="var(--ink-2)">safetensors · GGUF</text></a>
-          <a class="chip" href="#t-modelscope" aria-label="查看 ModelScope 魔搭"><rect x="342" y="160" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="408" y="173" text-anchor="middle" fill="var(--ink-2)">ModelScope 魔搭</text></a>
-          <a class="chip" href="#t-supply" aria-label="查看 ModelScan · C2PA"><rect x="342" y="184" width="132" height="18" rx="3" fill="color-mix(in srgb, var(--p2) 8%, var(--surface))" stroke="var(--p2)"/><text x="408" y="197" text-anchor="middle" fill="var(--ink)">ModelScan · C2PA</text></a>
-          <a class="chip" href="#t-vllm" aria-label="查看 vLLM"><rect x="506" y="112" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="572" y="125" text-anchor="middle" fill="var(--ink-2)">vLLM</text></a>
-          <a class="chip" href="#t-sglang" aria-label="查看 SGLang"><rect x="506" y="136" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="572" y="149" text-anchor="middle" fill="var(--ink-2)">SGLang</text></a>
-          <a class="chip" href="#t-trt" aria-label="查看 TensorRT-LLM"><rect x="506" y="160" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="572" y="173" text-anchor="middle" fill="var(--ink-2)">TensorRT-LLM</text></a>
-          <a class="chip" href="#t-llamacpp" aria-label="查看 llama.cpp · Ollama"><rect x="506" y="184" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="572" y="197" text-anchor="middle" fill="var(--ink-2)">llama.cpp · Ollama</text></a>
-          <a class="chip" href="#t-langgraph" aria-label="查看 LangGraph"><rect x="670" y="112" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="736" y="125" text-anchor="middle" fill="var(--ink-2)">LangChain · LangGraph</text></a>
-          <a class="chip" href="#t-mcp" aria-label="查看 MCP 与 A2A"><rect x="670" y="136" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="736" y="149" text-anchor="middle" fill="var(--ink-2)">MCP / A2A</text></a>
-          <a class="chip" href="#t-sandbox" aria-label="查看 Agent 沙箱"><rect x="670" y="160" width="132" height="18" rx="3" fill="color-mix(in srgb, var(--p4) 8%, var(--surface))" stroke="var(--p4)"/><text x="736" y="173" text-anchor="middle" fill="var(--ink)">E2B · Firecracker</text></a>
-          <a class="chip" href="#t-obs" aria-label="查看 Langfuse · LangSmith"><rect x="670" y="184" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="736" y="197" text-anchor="middle" fill="var(--ink-2)">Langfuse · LangSmith</text></a>
-          <a class="chip" href="#t-harness" aria-label="查看 lm-eval · OpenCompass"><rect x="834" y="112" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="900" y="125" text-anchor="middle" fill="var(--ink-2)">lm-eval · OpenCompass</text></a>
-          <a class="chip" href="#t-agent-eval" aria-label="查看 Inspect AI · SWE-bench"><rect x="834" y="136" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="900" y="149" text-anchor="middle" fill="var(--ink-2)">Inspect AI · SWE</text></a>
-          <a class="chip" href="#t-redteam" aria-label="查看 Promptfoo · PyRIT · garak"><rect x="834" y="160" width="132" height="18" rx="3" fill="color-mix(in srgb, var(--p1) 8%, var(--surface))" stroke="var(--p1)"/><text x="900" y="173" text-anchor="middle" fill="var(--ink)">Promptfoo · PyRIT</text></a>
-          <a class="chip" href="#t-arena" aria-label="查看 Arena"><rect x="834" y="184" width="132" height="18" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="900" y="197" text-anchor="middle" fill="var(--ink-2)">W&amp;B · Arena</text></a>
+          <a class="chip" href="#t-cuda" aria-label="查看 CUDA"><rect x="14" y="124" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="80" y="137" text-anchor="middle" fill="var(--ink-2)">CUDA · ROCm</text></a>
+          <a class="chip" href="#t-ascend" aria-label="查看昇腾 CANN 与 Cloud TPU"><rect x="14" y="149" width="132" height="19" rx="3" fill="color-mix(in srgb, var(--p0) 8%, var(--surface))" stroke="var(--p0)"/><text x="80" y="162" text-anchor="middle" fill="var(--ink)">昇腾 · Cloud TPU</text></a>
+          <a class="chip" href="#t-triton" aria-label="查看 Triton"><rect x="14" y="174" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="80" y="187" text-anchor="middle" fill="var(--ink-2)">Triton</text></a>
+          <a class="chip" href="#t-nccl" aria-label="查看 NCCL"><rect x="14" y="199" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="80" y="212" text-anchor="middle" fill="var(--ink-2)">NCCL</text></a>
+
+          <a class="chip" href="#t-ingest" aria-label="查看文档解析与网页抓取"><rect x="178" y="124" width="132" height="19" rx="3" fill="color-mix(in srgb, var(--p1) 8%, var(--surface))" stroke="var(--p1)"/><text x="244" y="137" text-anchor="middle" fill="var(--ink)">Docling · MinerU</text></a>
+          <a class="chip" href="#t-clean" aria-label="查看语料清洗与 PII 脱敏"><rect x="178" y="149" width="132" height="19" rx="3" fill="color-mix(in srgb, var(--p1) 8%, var(--surface))" stroke="var(--p1)"/><text x="244" y="162" text-anchor="middle" fill="var(--ink)">Presidio · Curator</text></a>
+          <a class="chip" href="#t-pytorch" aria-label="查看 PyTorch 与分布式训练"><rect x="178" y="174" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="244" y="187" text-anchor="middle" fill="var(--ink-2)">PyTorch · Megatron</text></a>
+          <a class="chip" href="#t-verl" aria-label="查看 TRL 与 verl 后训练"><rect x="178" y="199" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="244" y="212" text-anchor="middle" fill="var(--ink-2)">TRL · verl · PEFT</text></a>
+
+          <a class="chip" href="#t-hf" aria-label="查看 Hugging Face Hub"><rect x="342" y="124" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="408" y="137" text-anchor="middle" fill="var(--ink-2)">HuggingFace Hub</text></a>
+          <a class="chip" href="#t-fmt" aria-label="查看 safetensors 与 GGUF"><rect x="342" y="149" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="408" y="162" text-anchor="middle" fill="var(--ink-2)">safetensors · GGUF</text></a>
+          <a class="chip" href="#t-modelscope" aria-label="查看 ModelScope 魔搭"><rect x="342" y="174" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="408" y="187" text-anchor="middle" fill="var(--ink-2)">ModelScope 魔搭</text></a>
+          <a class="chip" href="#t-supply" aria-label="查看 ModelScan 与 C2PA"><rect x="342" y="199" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="408" y="212" text-anchor="middle" fill="var(--ink-2)">ModelScan · C2PA</text></a>
+
+          <a class="chip" href="#t-cloud-maas" aria-label="查看云端模型托管平台"><rect x="506" y="124" width="132" height="19" rx="3" fill="color-mix(in srgb, var(--p3) 8%, var(--surface))" stroke="var(--p3)"/><text x="572" y="137" text-anchor="middle" fill="var(--ink)">Bedrock · Foundry</text></a>
+          <a class="chip" href="#t-gateway" aria-label="查看 AI 网关与路由"><rect x="506" y="149" width="132" height="19" rx="3" fill="color-mix(in srgb, var(--p3) 8%, var(--surface))" stroke="var(--p3)"/><text x="572" y="162" text-anchor="middle" fill="var(--ink)">LiteLLM · 网关路由</text></a>
+          <a class="chip" href="#t-vllm" aria-label="查看 vLLM 与 SGLang"><rect x="506" y="174" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="572" y="187" text-anchor="middle" fill="var(--ink-2)">vLLM · SGLang</text></a>
+          <a class="chip" href="#t-ollama" aria-label="查看 llama.cpp 与 Ollama"><rect x="506" y="199" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="572" y="212" text-anchor="middle" fill="var(--ink-2)">llama.cpp · Ollama</text></a>
+
+          <a class="chip" href="#t-vectordb" aria-label="查看向量数据库与混合检索"><rect x="670" y="124" width="132" height="19" rx="3" fill="color-mix(in srgb, var(--p4) 8%, var(--surface))" stroke="var(--p4)"/><text x="736" y="137" text-anchor="middle" fill="var(--ink)">Milvus · Qdrant</text></a>
+          <a class="chip" href="#t-guardrails" aria-label="查看运行时护栏"><rect x="670" y="149" width="132" height="19" rx="3" fill="color-mix(in srgb, var(--p4) 8%, var(--surface))" stroke="var(--p4)"/><text x="736" y="162" text-anchor="middle" fill="var(--ink)">NeMo Guardrails</text></a>
+          <a class="chip" href="#t-automation" aria-label="查看业务自动化与多模态栈"><rect x="670" y="174" width="132" height="19" rx="3" fill="color-mix(in srgb, var(--p4) 8%, var(--surface))" stroke="var(--p4)"/><text x="736" y="187" text-anchor="middle" fill="var(--ink)">n8n · ComfyUI</text></a>
+          <a class="chip" href="#t-sandbox" aria-label="查看 Agent 沙箱与 MCP"><rect x="670" y="199" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="736" y="212" text-anchor="middle" fill="var(--ink-2)">MCP · E2B 沙箱</text></a>
+
+          <a class="chip" href="#t-harness" aria-label="查看 lm-eval 与 OpenCompass"><rect x="834" y="124" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="900" y="137" text-anchor="middle" fill="var(--ink-2)">lm-eval · OpenCompass</text></a>
+          <a class="chip" href="#t-agent-eval" aria-label="查看 Inspect AI 与 SWE-bench"><rect x="834" y="149" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="900" y="162" text-anchor="middle" fill="var(--ink-2)">Inspect AI · SWE</text></a>
+          <a class="chip" href="#t-redteam" aria-label="查看 Promptfoo、PyRIT 与 garak"><rect x="834" y="174" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="900" y="187" text-anchor="middle" fill="var(--ink-2)">Promptfoo · PyRIT</text></a>
+          <a class="chip" href="#t-arena" aria-label="查看 W&amp;B 与 Arena"><rect x="834" y="199" width="132" height="19" rx="3" fill="var(--surface)" stroke="var(--hairline)"/><text x="900" y="212" text-anchor="middle" fill="var(--ink-2)">W&amp;B · Arena</text></a>
         </g>
-        <text x="490" y="227" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--ink-3)" letter-spacing="0.14em">FIG.T0 · PRODUCTION LINE · 点击工位或工具名直达条目 · 示意</text>
+        <text x="490" y="246" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--ink-3)" letter-spacing="0.14em">FIG.T0 · PRODUCTION LINE · 点击工位或工具名直达条目 · 示意</text>
       </svg></div>
-    <p class="linehint">图中列出代表条目（彩框为 v4 新增）；窄屏可横向查看，也可直接使用上方工位导航。</p>
+    <p class="linehint">图中列出代表条目（彩框为 v5 新增支柱，完整 44 条见下文与检索栏）；窄屏可横向滑动查看，或直接使用上方工位导航。</p>
   </div>
 </header>
 <main class="wrap">
   <div class="notice">
-    <p><b>读法：</b>六工位按开发流程划分，颜色对应蓝图七平面；主线 31 条，加开发工作台 2 条，共 33 条。成组介绍的工具、协议和平台按一条计算。</p>
-    <p><b>资料范围：</b>本轮（v4）新增供应链静态扫描与 C2PA 溯源、Agent 隔离沙箱、安全红队扫描三条，并集中核对主流开源工具的许可与维护状态边界（如 open-core 企业目录、闭源转私库与收购后的开源声明）。其余条目保留既有说明与官方入口，运行表现请以实测为准。</p>
-    <p class="snapshot-warning" id="snapshot-warning" hidden>这份快照距盘点日已超过 90 天，使用前请重新核对各条目的官方文档与维护状态。</p>
+    <p><b>读法：</b>本页按工程流水线组织为参考词典：主线六工位 41 条，加开发与办公工作台 3 条，共 44 条（成组介绍的工具、协议或云平台按一条计算）。多数企业项目并不自训权重，可直接从 <b>ST.03 推理机房</b>、<b>ST.04 组装车间</b> 与 <b>ST.DEV</b> 查阅，再按需回溯上游数据管线。</p>
+    <p><b>范围与标注原则：</b>本轮（v5）补齐企业实际落地中高频出现的数据解析清洗、异构算力、云端 MaaS 托管、AI 网关、向量数据库、运行时护栏、业务低代码流、多模态生成栈及桌面对话客户端。带有红色边栏的<b>「合规 / 许可提示」</b>仅标注在确实涉及开源许可差异、数据流转、权限隔离或影子 AI 风险的条目上，纯底层算子与评测工具保持技术边界说明。</p>
+    <p class="snapshot-warning" id="snapshot-warning" hidden>这份快照距盘点日已超过 90 天，使用前请重新核对各条目的官方文档与许可原文。</p>
   </div>
   <section class="insights" aria-labelledby="insights-title">
-    <h2 id="insights-title">这次盘点，看三处变化</h2>
+    <h2 id="insights-title">v5 词典扩编，三处核心补全</h2>
     <div class="insight-grid">
-      <article><h3>供应链扫描与内容溯源</h3><p>权重入库优先用 <a href="#t-fmt">safetensors</a> 叠加 <a href="#t-supply">ModelScan</a> 阻断反序列化执行；对外分发生成媒体时用 <a href="#t-supply">C2PA SDK</a> 落实硬绑定签名与软绑定水印。</p></article>
-      <article><h3>Agent 沙箱与开源分化</h3><p>部署 <a href="#t-agent-sdk">Agent</a> 与 <a href="#t-sandbox">隔离沙箱</a> 时同时核对内核隔离层级与仓库维护状态——如 Daytona 开源主仓已归档转私库（旧仓为 AGPL-3.0），自托管需转评 Apache 2.0 方案。</p></article>
-      <article><h3>红队评测与全链路追踪</h3><p>在 <a href="#t-agent-eval">Inspect AI</a> 任务验收之外，把 <a href="#t-redteam">Promptfoo / PyRIT / garak</a> 接入 CI 做注入与越权测试，再结合 <a href="#t-obs">OpenTelemetry 轨迹</a>留痕排错。</p></article>
+      <article><h3>数据入口与前置许可</h3><p>新增 <a href="#t-ingest">Docling / MinerU / Firecrawl</a>、<a href="#t-clean">Presidio / NeMo Curator</a> 与 <a href="#t-label">Label Studio</a>。文档解析、网页抓取、PII 脱敏与外包标注决定了语料合规底线，且上游工具已出现营收门槛或 AGPL-3.0 许可分化。</p></article>
+      <article><h3>云端 MaaS、网关与向量库</h3><p>补入 <a href="#t-cloud-maas">Bedrock / Microsoft Foundry / Vertex AI / 百炼 / 方舟</a>、<a href="#t-gateway">AI 网关</a>、<a href="#t-vectordb">向量数据库</a>与 <a href="#t-guardrails">运行时护栏</a>，呈现“不自训模型”场景下真实的数据驻留、次级处理者与检索越权边界。</p></article>
+      <article><h3>低代码、多模态与桌面端</h3><p>纳入 <a href="#t-automation">n8n / 扣子 / Copilot Studio</a>、<a href="#t-multimodal">ComfyUI / Diffusers / Whisper / CosyVoice</a> 与 <a href="#t-clients">Open WebUI / Cherry Studio</a>，覆盖研发之外的业务流、音视频内容生成及办公桌面入口。</p></article>
     </div>
   </section>
   <details class="routes">
-    <summary>从任务入场：本地运行、微调、Agent 应用、上线前安全自检</summary>
+    <summary>按项目形态速查：RAG 知识库、云端调用、开源微调、Agent 与自动化、多模态生成、办公入口</summary>
     <ul>
-      <li><b>先在本机运行：</b><a href="#s2">核对模型与权重格式</a> → <a href="#t-llamacpp">llama.cpp</a> / <a href="#t-ollama">Ollama</a> → 检查内存、上下文和执行位置。</li>
-      <li><b>做一个微调实验：</b><a href="#t-lf">LlamaFactory / PEFT</a> 或 <a href="#t-trl">TRL</a> → <a href="#t-wandb">记录配置与产物</a> → <a href="#t-harness">固定评测集验证</a>；资源不够时再设计分布式训练。</li>
-      <li><b>交付 Agent 应用：</b><a href="#s4">选择编排与隔离沙箱</a> → <a href="#t-obs">配置观测与轨迹采集</a> → 用 <a href="#t-agent-eval">Inspect AI 等框架</a>运行自己的任务验收集。</li>
-      <li><b>上线前安全与合规自检：</b><a href="#t-supply">ModelScan / C2PA 校验制品与标识</a> → <a href="#t-sandbox">核对沙箱隔离与出网白名单</a> → <a href="#t-redteam">CI 跑安全红队探针</a> → <a href="#t-obs">核对日志脱敏与许可原文</a>。</li>
+      <li><b>企业知识库与问答（RAG）：</b><a href="#t-ingest">文档解析入库</a> → <a href="#t-clean">清洗与 PII 脱敏</a> → <a href="#t-vectordb">向量库与文档级权限过滤</a> → <a href="#t-llamaindex">LlamaIndex</a> / <a href="#t-dify">Dify</a> 检索编排 → <a href="#t-guardrails">运行时护栏</a>。</li>
+      <li><b>云端模型调用与多模型网关：</b><a href="#t-cloud-maas">云端模型托管平台</a>（核对地域、DPA 与知识产权赔偿）→ <a href="#t-gateway">AI 网关统一路由与限流</a> → <a href="#t-obs">调用轨迹与脱敏留痕</a> → <a href="#t-redteam">上线前对抗扫描</a>。</li>
+      <li><b>开源模型微调与自托管：</b><a href="#t-clean">语料清洗</a> / <a href="#t-label">偏好标注</a> → <a href="#t-lf">LlamaFactory / PEFT</a> 或 <a href="#t-trl">TRL</a> 微调 → <a href="#t-hf">权重下载</a>与 <a href="#t-supply">ModelScan 验签</a> → <a href="#t-vllm">vLLM</a> / <a href="#t-sglang">SGLang</a> / <a href="#t-llamacpp">llama.cpp</a> 推理部署 → <a href="#t-harness">固定评测集回归</a>。</li>
+      <li><b>自主 Agent 与业务自动化：</b><a href="#t-mcp">MCP / A2A 协议与权限范围</a> → <a href="#t-agent-sdk">Agent SDK</a> / <a href="#t-langgraph">LangGraph</a> 编排或 <a href="#t-automation">n8n / 低代码工作流</a> → <a href="#t-sandbox">隔离沙箱与出网白名单</a> → <a href="#t-agent-eval">任务验收</a>与 <a href="#t-obs">轨迹审计</a>。</li>
+      <li><b>图像、视频与语音生成：</b><a href="#t-multimodal">ComfyUI / Diffusers / Whisper / CosyVoice</a> 核对工具与基座权重许可 → <a href="#t-supply">C2PA 签名与内容标识</a> → <a href="#t-guardrails">输入输出审核</a>。</li>
+      <li><b>研发与日常办公桌面入口：</b><a href="#t-ide">编程 Agent 权限与企业条款</a> → <a href="#t-clients">Open WebUI / Cherry Studio</a> 与 <a href="#t-ollama">Ollama 本地 / 云端路由核查</a> → <a href="#t-git">版本审查与密钥防护</a>。</li>
     </ul>
   </details>
 
+  <div class="finder" id="finder" role="search" aria-label="检索工业现场工具条目">
+    <div class="finder-row">
+      <input class="finder-input" id="tool-q" type="search" autocomplete="off" placeholder="检索工具名、场景或关键词：如 向量库 / 脱敏 / 网关 / AGPL / 扣子 / 配音 / 影子AI / 国产卡…" aria-label="按名称、场景或合规关键词检索条目">
+      <span class="finder-status" id="finder-status" aria-live="polite">显示 <b>44</b> / 44 条</span>
+    </div>
+    <div class="finder-pills" role="group" aria-label="按关注维度筛选">
+      <button type="button" class="pill" data-filter="all" aria-pressed="true">全部（44）</button>
+      <button type="button" class="pill pill-seal" data-filter="legal" aria-pressed="false">含合规 / 许可提示（27）</button>
+      <button type="button" class="pill" data-filter="app" aria-pressed="false">企业常见接入（ST.03–04 · QC）</button>
+      <button type="button" class="pill" data-filter="train" aria-pressed="false">算力 · 数据 · 训练 · 权重（ST.00–02）</button>
+      <button type="button" class="pill" data-filter="dev" aria-pressed="false">手边工具（ST.DEV）</button>
+      <button type="button" class="finder-clear" id="finder-clear" hidden>重置筛选</button>
+    </div>
+  </div>
+  <div class="finder-empty" id="finder-empty" hidden>
+    未找到匹配条目，可换一个关键词，或<button type="button" id="finder-reset">恢复全部 44 条</button>
+  </div>
+
 <section class="st" id="s0" style="--tc: var(--p0)" aria-labelledby="s0-title">
-<h2 id="s0-title"><span class="stc">ST.00</span>地基与内核<span class="st-count">4 条目</span></h2>
-<p class="stageintro">从 GPU、内存与互联出发，选择能在目标硬件上运行的编译器、算子库和通信栈。对应蓝图 <a href="blueprint.html#pl0">PLANE 0</a>。</p>
+<h2 id="s0-title"><span class="stc">ST.00</span>地基与内核<span class="st-count">5 条目</span></h2>
+<p class="stageintro">从 GPU、NPU / TPU、内存与互联出发，选择能在目标硬件上运行的编译器、算子库和通信栈。对应蓝图 <a href="blueprint.html#pl0">PLANE 0</a>。</p>
 <div class="tools">
-<article class="tool" id="t-cuda" aria-labelledby="t-cuda-title">
+<article class="tool" id="t-cuda" data-scope="train" data-tags="nvidia gpu 显卡 驱动 算力 硬件 并行计算" aria-labelledby="t-cuda-title">
   <div class="th"><h3 id="t-cuda-title">CUDA</h3><span class="role">GPU 平台</span></div>
   <p>NVIDIA GPU 的并行计算平台：编译工具链、运行时、数学库与分析工具共同把模型计算落到设备上。</p>
-  <p><b>使用边界：</b>CUDA 是一套软硬件生态。驱动、Toolkit、GPU 架构与框架构建版本需要匹配；更换加速器时，先核对支持矩阵。</p>
+  <p><b>使用边界：</b>CUDA 是一套紧耦合软硬件生态。驱动、Toolkit、GPU 架构与框架构建版本需要匹配；更换加速器时，先核对支持矩阵。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-gpu">0 · 为什么是 GPU</a> · <a href="blueprint.html#mod-roof">0 · 屋顶线模型</a></p>
   <p class="sources">官方来源：<a href="https://docs.nvidia.com/cuda/" target="_blank" rel="noopener noreferrer">CUDA 官方文档 ↗</a></p>
 </article>
-<article class="tool" id="t-rocm" aria-labelledby="t-rocm-title">
+<article class="tool" id="t-rocm" data-scope="train" data-tags="amd gpu hip rccl 算力 硬件 替代" aria-labelledby="t-rocm-title">
   <div class="th"><h3 id="t-rocm-title">AMD ROCm</h3><span class="role">GPU 平台</span></div>
-  <p>AMD 的 GPU 计算软件栈，包含 HIP 编程接口、编译器、数学库与 RCCL 通信库，连接 PyTorch 等框架。</p>
-  <p><b>本次补入：</b>官方已有 vLLM、SGLang 等推理部署入口。选型要同时核对 GPU 型号、操作系统与框架版本，不能仅凭“支持 AMD”判断可运行。</p>
+  <p>AMD 的 GPU 计算软件栈，包含 HIP 编程接口、编译器、数学库与 RCCL 通信库，连接 PyTorch、vLLM、SGLang 等框架。</p>
+  <p><b>选型边界：</b>官方已有 vLLM、SGLang 等推理部署入口，但落地时须同时核对具体 GPU 型号、操作系统内核与框架版本，不能仅凭“支持 AMD”判断可直接迁移。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-gpu">0 · 为什么是 GPU</a> · <a href="blueprint.html#mod-roof">0 · 屋顶线模型</a></p>
   <p class="sources">官方来源：<a href="https://rocm.docs.amd.com/en/latest/" target="_blank" rel="noopener noreferrer">ROCm 与兼容性入口 ↗</a></p>
 </article>
-<article class="tool" id="t-triton" aria-labelledby="t-triton-title">
+<article class="tool" id="t-ascend" data-scope="train" data-legal="1" data-tags="华为 昇腾 ascend cann torchnpu mindspore hccl 国产卡 信创 替代 google cloud tpu xla jax asic 异构算力 出口管制" aria-labelledby="t-ascend-title">
+  <div class="th"><h3 id="t-ascend-title">昇腾 CANN · TorchNPU / Google Cloud TPU</h3><span class="role">异构与国产算力栈</span></div>
+  <p>除 NVIDIA / AMD GPU 之外的两条主流专用算力路径：华为昇腾（Ascend）通过 CANN 软件栈、HCCL 通信库及 <code>torch_npu</code> / MindSpore 适配 PyTorch 生态；Google Cloud TPU 是面向矩阵计算的定制 ASIC，通过 XLA 编译器对接 JAX 与 PyTorch/XLA。</p>
+  <p><b>使用边界：</b>跨硬件迁移往往卡在自定义算子、量化格式与通信库适配，而非模型结构本身；不同代际芯片支持的精度与推理引擎版本需逐项验证。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>昇腾栈常见于国内政务、金融与央国企的供应链连续性及信创替代项目，采购与验收须核对芯片代际、算子适配清单及后续维保承诺；Google Cloud TPU 仅能通过云端租用，涉及跨境部署时须同步评估数据驻留地域与单云锁定风险。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-gpu">0 · 为什么是 GPU</a> · <a href="blueprint.html#mod-net">0 · 互联与集群</a> · <a href="blueprint.html#mod-roof">0 · 屋顶线模型</a></p>
+  <p class="sources">官方来源：<a href="https://github.com/Ascend/pytorch" target="_blank" rel="noopener noreferrer">Ascend TorchNPU 仓库 ↗</a><a href="https://docs.cloud.google.com/tpu/docs" target="_blank" rel="noopener noreferrer">Google Cloud TPU 文档 ↗</a></p>
+</article>
+<article class="tool" id="t-triton" data-scope="train" data-tags="算子 编译器 kernel 内核 mit gpu 优化" aria-labelledby="t-triton-title">
   <div class="th"><h3 id="t-triton-title">Triton</h3><span class="role">内核语言 / 编译器</span></div>
-  <p>用接近 Python 的语言编写 GPU 内核，控制数据块、访存和计算，适合定制矩阵运算、融合算子与注意力内核。</p>
-  <p><b>使用边界：</b>仍需理解并行与内存布局，并针对目标设备测量。这一项目与 NVIDIA 的 Triton Inference Server 是不同工具。</p>
+  <p>MIT 许可的 GPU 内核编程语言，用接近 Python 的语法控制数据块、访存与计算，适合编写融合算子与自定义注意力内核。</p>
+  <p><b>使用边界：</b>仍需理解并行模型与内存布局，并针对目标硬件实测。这一项目与 NVIDIA 的 Triton Inference Server 是不同工具。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-gpu">0 · 为什么是 GPU</a> · <a href="blueprint.html#mod-attn">Ⅱ · 注意力</a></p>
   <p class="sources">官方来源：<a href="https://triton-lang.org/main/index.html" target="_blank" rel="noopener noreferrer">Triton 文档 ↗</a></p>
 </article>
-<article class="tool" id="t-nccl" aria-labelledby="t-nccl-title">
+<article class="tool" id="t-nccl" data-scope="train" data-tags="通信 多卡 多机 集群 allreduce infiniband nvlink rccl hccl" aria-labelledby="t-nccl-title">
   <div class="th"><h3 id="t-nccl-title">NCCL</h3><span class="role">GPU 通信库</span></div>
-  <p>为 NVIDIA GPU 提供 AllReduce、AllGather、ReduceScatter 等集合通信，以及点对点通信；根据互联拓扑组织传输。</p>
-  <p><b>使用边界：</b>它承担“交换张量”，训练框架负责如何切模型与调度。多机效果还取决于网络、拓扑和进程配置；AMD 栈对应查看 RCCL。</p>
+  <p>为 NVIDIA GPU 提供 AllReduce、AllGather、ReduceScatter 等集合通信及点对点传输，并按互联拓扑组织带宽。</p>
+  <p><b>使用边界：</b>它承担“交换张量”，训练框架负责切分模型与调度。多机吞吐还取决于网络硬件、拓扑与进程配置；AMD 栈对应 RCCL，昇腾栈对应 HCCL。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-net">0 · 互联与集群</a></p>
   <p class="sources">官方来源：<a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html" target="_blank" rel="noopener noreferrer">NCCL 概览 ↗</a></p>
 </article>
 </div>
 </section>
+
 <section class="st" id="s1" style="--tc: var(--p1)" aria-labelledby="s1-title">
-<h2 id="s1-title"><span class="stc">ST.01</span>训练车间<span class="st-count">5 条目</span></h2>
-<p class="stageintro">从前向、反向与优化器到分布式训练、微调和强化学习。对应蓝图 <a href="blueprint.html#pl1">Ⅰ 训练管线</a>。</p>
+<h2 id="s1-title"><span class="stc">ST.01</span>数据与训练车间<span class="st-count">8 条目</span></h2>
+<p class="stageintro">先完成文档解析、网页抓取、语料清洗脱敏与偏好标注，再进入分布式训练、微调和强化学习。前半段数据管线同样直接服务于下游 RAG 知识库。对应蓝图 <a href="blueprint.html#pl1">Ⅰ 训练管线</a>。</p>
 <div class="tools">
-<article class="tool" id="t-pytorch" aria-labelledby="t-pytorch-title">
+<article class="tool" id="t-ingest" data-scope="train" data-legal="1" data-tags="docling mineru unstructured firecrawl crawl4ai pdf ocr 文档解析 网页抓取 爬虫 markdown etl rag 数据入库 mit agpl apache 营收门槛 版权 robots" aria-labelledby="t-ingest-title">
+  <div class="th"><h3 id="t-ingest-title">Docling / MinerU / Unstructured / Firecrawl</h3><span class="role">文档解析与网页抓取</span></div>
+  <p>把 PDF、扫描件、Word、表格与网页转成可供训练或 RAG 切分的结构化文本。Docling（MIT，LF AI &amp; Data 托管）与 Unstructured（核心 Apache 2.0 + 托管平台）侧重多格式文档解析；MinerU 主打含公式与复杂版面的 PDF 转换；Firecrawl 把网页渲染并提取为干净的 Markdown / JSON。</p>
+  <p><b>使用边界：</b>版面还原、表格跨页与 OCR 准确率直接决定知识库问答上限，须在真实合同、财报或扫描件上抽样验收；自托管网页抓取与托管云版的反爬代理能力差异明显。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>四者许可差异极大——Docling 为宽松 MIT；MinerU 采用 Apache 2.0 附带营收条款（主体及关联方合并月营收超过 2,000 万美元时，含内部办公提效场景均须另行获取商业授权）；Firecrawl 开源核心为 AGPL-3.0（SDK 为 MIT），使用其托管 API 会将目标网页与结果经由第三方服务器处理。抓取外部站点还须核对 <code>robots.txt</code>、目标网站条款及知识产权授权。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-corpus">Ⅰ · 语料池与配比</a> · <a href="blueprint.html#mod-rag">Ⅳ · RAG 供料线</a></p>
+  <p class="sources">官方来源：<a href="https://github.com/docling-project/docling" target="_blank" rel="noopener noreferrer">Docling ↗</a><a href="https://github.com/opendatalab/MinerU/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer">MinerU 许可原文 ↗</a><a href="https://github.com/Unstructured-IO/unstructured" target="_blank" rel="noopener noreferrer">Unstructured ↗</a><a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener noreferrer">Firecrawl ↗</a></p>
+</article>
+<article class="tool" id="t-clean" data-scope="train" data-legal="1" data-tags="presidio nemo curator data-juicer 清洗 去重 过滤 脱敏 pii 个人隐私 去标识化 匿名化 敏感信息 mit apache 语料" aria-labelledby="t-clean-title">
+  <div class="th"><h3 id="t-clean-title">Microsoft Presidio / NeMo Curator / Data-Juicer</h3><span class="role">语料清洗与 PII 脱敏</span></div>
+  <p>在文本与多模态数据进入训练或索引前完成去重、质量过滤与敏感信息识别。Microsoft Presidio（MIT）专注文本与图像中的 PII 检测与掩码替换；NVIDIA NeMo Curator（Apache 2.0）提供 GPU 加速的大规模去重、分类与合成数据管线；Data-Juicer（Apache 2.0）覆盖文本、图文与视频算子编排。</p>
+  <p><b>使用边界：</b>通用正则与实体识别模型对中文人名、非标准合同编号、病历号与口语化表达存在漏报和误伤，上线前须针对业务字段定制识别器并抽样测算召回率。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>工具层面三者均为宽松开源许可，但技术上的“自动脱敏”不等同于法律意义上的“匿名化”（能否重新识别须结合上下文与关联字段综合判断）。训练或微调语料在清洗外仍须留存来源清单、版权过滤记录与数据主体授权依据。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-clean">Ⅰ · 清洗 · 去重 · 过滤</a> · <a href="blueprint.html#mod-corpus">Ⅰ · 语料池与配比</a> · <a href="blueprint.html#mod-syn">Ⅰ · 合成数据与蒸馏</a></p>
+  <p class="sources">官方来源：<a href="https://github.com/microsoft/presidio" target="_blank" rel="noopener noreferrer">Microsoft Presidio ↗</a><a href="https://github.com/NVIDIA-NeMo/Curator" target="_blank" rel="noopener noreferrer">NVIDIA NeMo Curator ↗</a><a href="https://github.com/datajuicer/data-juicer" target="_blank" rel="noopener noreferrer">Data-Juicer ↗</a></p>
+</article>
+<article class="tool" id="t-label" data-scope="train" data-legal="1" data-tags="label studio argilla 数据标注 众包 外包 偏好 反馈 rlhf sft 人工审核 apache 委托处理" aria-labelledby="t-label-title">
+  <div class="th"><h3 id="t-label-title">Label Studio / Argilla</h3><span class="role">数据标注与偏好反馈</span></div>
+  <p>组织人工撰写示范问答（SFT）、成对打分（RLHF / DPO）及 RAG 检索相关性评审。Label Studio 社区版（Apache 2.0）覆盖文本、图像、音频与对话排序，企业版补充 SSO、RBAC 与质检工作流；Argilla（Apache 2.0，由 Hugging Face 收购）面向模型反馈与数据集审阅，当前官方仓声明进入维护态（以缺陷修复为主）。</p>
+  <p><b>使用边界：</b>标注指南口径、标注员一致性（如 Kappa 抽检）与版本追踪比界面功能更关键；选用维护态开源工具时须评估长期升级计划。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>引入第三方外包或众包团队进行业务数据标注，属于向外部受托方开放原始样本——须提前完成敏感字段脱敏、签署数据处理与保密协议、落实水印/防下载控制，并明确标注产物的知识产权归属。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-pref">Ⅰ · 偏好优化</a> · <a href="blueprint.html#mod-sft">Ⅰ · 监督微调 SFT</a> · <a href="blueprint.html#mod-rlhf-lab">Ⅰ · RLHF 偏好实验室</a></p>
+  <p class="sources">官方来源：<a href="https://github.com/HumanSignal/label-studio" target="_blank" rel="noopener noreferrer">Label Studio ↗</a><a href="https://github.com/argilla-io/argilla" target="_blank" rel="noopener noreferrer">Argilla ↗</a></p>
+</article>
+<article class="tool" id="t-pytorch" data-scope="train" data-tags="pytorch fsdp2 dtensor 训练框架 张量 自动微分 bsd 分布式" aria-labelledby="t-pytorch-title">
   <div class="th"><h3 id="t-pytorch-title">PyTorch / FSDP2</h3><span class="role">训练框架</span></div>
-  <p>PyTorch 提供张量、自动微分与模型模块；其分布式能力支撑单机实验到多机训练。</p>
+  <p>BSD-3-Clause 许可的主流深度学习框架，提供张量、自动微分与模型模块；其分布式能力支撑单机实验到多机训练。</p>
   <p><b>当前重点：</b>FSDP2 用 <code>fully_shard</code> 与 DTensor 按参数分片，减少每个设备保存的模型状态。代价是额外通信，分片与检查点策略需一起设计。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-train">Ⅰ · 预训练循环</a> · <a href="blueprint.html#mod-block">Ⅱ · Block 总装</a></p>
   <p class="sources">官方来源：<a href="https://docs.pytorch.org/docs/2.14/distributed.fsdp.fully_shard.html" target="_blank" rel="noopener noreferrer">PyTorch FSDP2 ↗</a></p>
 </article>
-<article class="tool" id="t-megatron" aria-labelledby="t-megatron-title">
+<article class="tool" id="t-megatron" data-scope="train" data-tags="megatron deepspeed zero 分布式训练 并行 预训练 apache bsd" aria-labelledby="t-megatron-title">
   <div class="th"><h3 id="t-megatron-title">Megatron / DeepSpeed</h3><span class="role">分布式训练</span></div>
-  <p>Megatron Core 是可组合的训练组件库，Megatron-LM 提供参考训练实现；DeepSpeed 则提供 ZeRO 等内存与训练优化。</p>
-  <p><b>如何区分：</b>Megatron 的张量、流水线、专家等并行与 DeepSpeed 的状态分片解决不同问题，可按框架集成情况选择。两者无需固定捆绑；FSDP2 也是分片训练路径。</p>
+  <p>Megatron Core（Apache 2.0，Megatron-LM 主仓含定制许可组件）提供可组合的张量、流水线与专家并行模块；DeepSpeed（Apache 2.0）提供 ZeRO 状态分片与显存优化。</p>
+  <p><b>如何区分：</b>两者分别解决多维模型并行与状态分片问题，可按框架集成情况单选或组合，无需固定捆绑；FSDP2 也是同类分片路径。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-net">0 · 互联与集群</a> · <a href="blueprint.html#mod-train">Ⅰ · 预训练循环</a></p>
   <p class="sources">官方来源：<a href="https://github.com/NVIDIA/Megatron-LM" target="_blank" rel="noopener noreferrer">Megatron-LM / Core ↗</a><a href="https://www.deepspeed.ai/tutorials/zero/" target="_blank" rel="noopener noreferrer">DeepSpeed ZeRO ↗</a></p>
 </article>
-<article class="tool" id="t-trl" aria-labelledby="t-trl-title">
+<article class="tool" id="t-trl" data-scope="train" data-tags="trl huggingface 后训练 sft dpo grpo 蒸馏 强化学习 apache" aria-labelledby="t-trl-title">
   <div class="th"><h3 id="t-trl-title">TRL</h3><span class="role">后训练库</span></div>
-  <p>围绕 Transformers 组织 SFT、DPO、GRPO 等训练器，并集成 PEFT、DeepSpeed 与 vLLM，便于从一个后训练实验开始。</p>
-  <p><b>当前重点：</b>官方文档已将蒸馏和异步训练纳入版图；部分训练器仍在 Experimental 区。实现前核对所装版本，文档 main 分支与稳定包可能不同。</p>
-  <p class="map">原理在蓝图：<a href="blueprint.html#mod-sft">Ⅰ · 监督微调 SFT</a> · <a href="blueprint.html#mod-rlvr">Ⅰ · 可验证奖励</a></p>
+  <p>Apache 2.0 许可的后训练库，围绕 Transformers 组织 SFT、DPO、GRPO 等训练器，并集成 PEFT、DeepSpeed 与 vLLM，便于快速启动后训练实验。</p>
+  <p><b>当前重点：</b>官方文档已将蒸馏和异步训练纳入版图，部分训练器仍在 Experimental 区。落地前应核对所装版本，文档 main 分支与稳定发行包可能存在差异。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-sft">Ⅰ · 监督微调 SFT</a> · <a href="blueprint.html#mod-pref">Ⅰ · 偏好优化</a> · <a href="blueprint.html#mod-syn">Ⅰ · 合成数据与蒸馏</a> · <a href="blueprint.html#mod-rlvr">Ⅰ · 可验证奖励</a></p>
   <p class="sources">官方来源：<a href="https://huggingface.co/docs/trl/index" target="_blank" rel="noopener noreferrer">TRL 训练器与实验功能 ↗</a></p>
 </article>
-<article class="tool" id="t-verl" aria-labelledby="t-verl-title">
+<article class="tool" id="t-verl" data-scope="train" data-tags="verl hybridflow 强化学习 rlvr 推理训练 rollout 分布式后训练 apache" aria-labelledby="t-verl-title">
   <div class="th"><h3 id="t-verl-title">verl</h3><span class="role">分布式后训练</span></div>
-  <p>基于 HybridFlow 的强化学习训练框架，协调策略更新、奖励计算与 rollout（生成采样），可组合 FSDP、Megatron、vLLM、SGLang 等后端。</p>
-  <p><b>当前重点：</b>同步与异步 rollout、训练到推理端的权重同步成为关键工程环节。算法、奖励函数、后端版本与资源配置共同决定效果。</p>
-  <p class="map">原理在蓝图：<a href="blueprint.html#mod-rlvr">Ⅰ · 可验证奖励与推理训练</a></p>
+  <p>Apache 2.0 许可的强化学习训练框架（基于 HybridFlow），协调策略更新、奖励计算与 rollout 生成采样，可组合 FSDP、Megatron、vLLM、SGLang 等后端。</p>
+  <p><b>当前重点：</b>同步与异步 rollout、训练端到推理端的权重同步成为关键工程环节。算法、奖励函数、后端版本与算力配比共同决定稳定性与成本。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-rlvr">Ⅰ · 可验证奖励与推理训练</a> · <a href="blueprint.html#mod-ttc">Ⅲ · 测试时算力</a></p>
   <p class="sources">官方来源：<a href="https://verl.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">verl 文档 ↗</a></p>
 </article>
-<article class="tool" id="t-lf" aria-labelledby="t-lf-title">
+<article class="tool" id="t-lf" data-scope="train" data-legal="1" data-tags="llamafactory peft lora 微调 后训练 apache 基座模型许可 蒸馏 合成数据" aria-labelledby="t-lf-title">
   <div class="th"><h3 id="t-lf-title">LlamaFactory / PEFT</h3><span class="role">微调入口 / 适配库</span></div>
-  <p>LlamaFactory 提供 CLI 与 Web UI，将模型、数据模板和 SFT、偏好训练等配方接起来；PEFT 提供 LoRA 等参数高效适配方法。</p>
-  <p><b>使用边界：</b>图形界面减少配置负担，仍需检查数据质量、聊天模板、显存与模型支持。适配器依赖基座版本，训练和分发还要遵循对应模型许可。</p>
-  <p class="map">原理在蓝图：<a href="blueprint.html#mod-sft">Ⅰ · 监督微调 SFT</a></p>
+  <p>两者均采用 Apache 2.0 许可：LlamaFactory 提供 CLI 与 Web UI，将模型、数据模板和 SFT / 偏好训练配方串联起来；PEFT 提供 LoRA 等参数高效适配方法。</p>
+  <p><b>使用边界：</b>图形界面降低了配置门槛，仍需检查数据质量、聊天模板、显存占用与模型架构支持；适配器严格绑定基座版本。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>微调工具本身宽松开源，但产出的 LoRA 适配器与合并权重仍受上游基座模型许可约束；若使用闭源 API 输出构造微调语料，须核对对应服务条款中关于禁止“蒸馏或训练竞争模型”的限制。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-sft">Ⅰ · 监督微调 SFT</a> · <a href="blueprint.html#mod-syn">Ⅰ · 合成数据与蒸馏</a></p>
   <p class="sources">官方来源：<a href="https://github.com/hiyouga/LlamaFactory" target="_blank" rel="noopener noreferrer">LlamaFactory ↗</a><a href="https://huggingface.co/docs/peft/index" target="_blank" rel="noopener noreferrer">PEFT ↗</a></p>
 </article>
 </div>
 </section>
+
 <section class="st" id="s2" style="--tc: var(--p2)" aria-labelledby="s2-title">
 <h2 id="s2-title"><span class="stc">ST.02</span>权重集散地<span class="st-count">5 条目</span></h2>
-<p class="stageintro">这一站区分托管平台、模型实现、文件格式与供应链验签。下载到权重后，还要确认制品安全、许可原文与匹配的运行环境。对应蓝图 <a href="blueprint.html#pl2">Ⅱ 模型本体</a> 与 <a href="blueprint.html#mod-supply">Ⅰ 供应链与溯源</a>。</p>
+<p class="stageintro">这一站区分托管平台、模型加载库、文件格式与供应链验签。下载到权重后，还要确认制品安全、许可原文与匹配的运行环境。对应蓝图 <a href="blueprint.html#pl2">Ⅱ 模型本体</a> 与 <a href="blueprint.html#mod-supply">Ⅰ 供应链与溯源</a>。</p>
 <div class="tools">
-<article class="tool" id="t-hf" aria-labelledby="t-hf-title">
+<article class="tool" id="t-hf" data-scope="train" data-legal="1" data-tags="huggingface hub 权重 模型托管 模型卡 许可 inference providers xet 开源模型" aria-labelledby="t-hf-title">
   <div class="th"><h3 id="t-hf-title">Hugging Face Hub</h3><span class="role">模型 / 数据托管</span></div>
-  <p>以版本化仓库分发模型、数据集与应用，模型卡记录用途、评测和许可；下载权重与调用 Inference Providers 是不同的使用路径。</p>
-  <p><b>当前重点：</b>Hub 使用 Xet 做文件分块与去重；新加入的 Buckets 面向可变、非版本化的存储。可下载不等于可任意商用，应核对发布者与模型卡。</p>
+  <p>以版本化仓库分发模型、数据集与应用，模型卡记录用途、评测和许可；底层采用 Xet 做分块去重，并新增面向可变存储的 Buckets。</p>
+  <p><b>使用边界：</b>从 Hub 下载权重本地运行，与直接调用 Hub 的 Inference Providers API 是完全不同的执行路径，延迟、计费与数据边界均不同。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>“公开可下载”不等于“可免费商用”，平台标签偶有滞后或由社区搬运填写；入库前须核对官方组织账号、锁定 Commit 哈希并存档当日 LICENSE 原文，调用 Inference Providers 时须把对应推理商纳入外部处理方评估。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#pl2">Ⅱ · 模型本体</a> · 延伸：<a href="genealogy.html">🧬 谱系 · 权重许可与获取方式</a></p>
   <p class="sources">官方来源：<a href="https://huggingface.co/docs/hub/index" target="_blank" rel="noopener noreferrer">Hub 官方文档 ↗</a></p>
 </article>
-<article class="tool" id="t-transformers" aria-labelledby="t-transformers-title">
+<article class="tool" id="t-transformers" data-scope="train" data-legal="1" data-tags="transformers huggingface 模型加载 分词 trust_remote_code 远程代码执行 apache 供应链" aria-labelledby="t-transformers-title">
   <div class="th"><h3 id="t-transformers-title">Transformers</h3><span class="role">模型定义与加载</span></div>
-  <p>提供模型架构、分词与预处理、权重加载、生成和训练接口，连接文本、图像、音频、视频等模型与上下游框架。</p>
-  <p><b>使用边界：</b>统一接口以已支持的架构为前提。新模型可能需要特定版本或自定义代码；成功加载也不代表高并发服务已经配置完成。</p>
-  <p class="map">原理在蓝图：<a href="blueprint.html#mod-block">Ⅱ · Block 总装</a></p>
+  <p>Apache 2.0 许可的模型加载与推理基础库，提供模型架构定义、分词预处理、权重加载与生成接口，横跨文本、图像、音频和视频模型。</p>
+  <p><b>使用边界：</b>统一接口以已内置支持的架构为前提；成功加载模型也不等于具备高并发生产服务能力，生产推理通常交由 vLLM、SGLang 等引擎承接。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>加载新架构或社区定制仓库时，若在代码中开启 <code>trust_remote_code=True</code>，程序会直接拉取并执行远端仓库里的 Python 脚本，构成供应链代码执行风险；生产环境须先锁定版本 Commit 并完成代码审查。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-block">Ⅱ · Block 总装</a> · <a href="blueprint.html#mod-supply">Ⅰ · 供应链安全与内容溯源</a></p>
   <p class="sources">官方来源：<a href="https://huggingface.co/docs/transformers/index" target="_blank" rel="noopener noreferrer">Transformers 文档 ↗</a></p>
 </article>
-<article class="tool" id="t-fmt" aria-labelledby="t-fmt-title">
+<article class="tool" id="t-fmt" data-scope="train" data-legal="1" data-tags="safetensors gguf pickle 权重格式 量化 反序列化 安全 漏洞" aria-labelledby="t-fmt-title">
   <div class="th"><h3 id="t-fmt-title">safetensors / GGUF</h3><span class="role">权重文件格式</span></div>
-  <p>safetensors 以张量数据格式避免 pickle 的反序列化执行风险，并支持高效加载；GGUF 在 llama.cpp 生态中承载模型张量与元数据，常见于量化分发。</p>
-  <p><b>使用边界：</b>文件格式不保证模型质量、许可或仓库代码可信。量化类型、模型架构与运行器必须匹配，GGUF 也不等于所有模型的通用运行包。</p>
+  <p><code>safetensors</code>（Apache 2.0）仅存储纯张量数据与元数据，避免传统 Python Pickle 格式的反序列化执行风险并支持高效内存映射加载；GGUF 在 llama.cpp 生态中承载张量与元数据，常见于本地量化分发。</p>
+  <p><b>使用边界：</b>量化类型、模型架构与运行器必须匹配，GGUF 并非所有推理引擎的通用格式，量化后的精度变化仍需在业务样本上验证。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>企业内部制品库应优先要求 <code>safetensors</code> 并拦截不受信任的 <code>.bin</code> / <code>.pt</code> Pickle 文件；但文件格式安全不代表权重本身无后门投毒或无商用许可限制。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-supply">Ⅰ · 供应链安全与内容溯源</a> · <a href="blueprint.html#mod-quant">Ⅲ · 量化</a></p>
   <p class="sources">官方来源：<a href="https://huggingface.co/docs/safetensors/index" target="_blank" rel="noopener noreferrer">safetensors ↗</a><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp / GGUF ↗</a></p>
 </article>
-<article class="tool" id="t-modelscope" aria-labelledby="t-modelscope-title">
+<article class="tool" id="t-modelscope" data-scope="train" data-legal="1" data-tags="modelscope 魔搭 国内镜像 模型社区 权重下载 许可" aria-labelledby="t-modelscope-title">
   <div class="th"><h3 id="t-modelscope-title">ModelScope 魔搭</h3><span class="role">模型社区 / SDK</span></div>
-  <p>提供模型发布、下载与 SDK，包含 pipeline 推理、训练和评估接口，是获取模型与配套实现的一条路径。</p>
-  <p><b>使用边界：</b>按官方发布账号、仓库版本与模型卡核对内容。它有自己的社区与工具，不能概括为 Hugging Face 的镜像；同名模型也要核对文件和版本。</p>
+  <p>提供模型发布、下载与 SDK，包含 pipeline 推理、训练与评估接口，是国内团队获取开源权重与配套实现的主要社区之一。</p>
+  <p><b>使用边界：</b>魔搭有独立的社区组织与工具链，不能简单视为 Hugging Face 的镜像；同名模型也应核对文件哈希与发布版本。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>下载前须确认是否为模型原厂官方认证账号发布；社区内个人搬运或第三方再量化仓库有时缺少完整模型卡与许可附文，易引发权属与版本失真。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#pl2">Ⅱ · 模型本体</a> · 延伸：<a href="genealogy.html">🧬 模型门派谱系</a></p>
   <p class="sources">官方来源：<a href="https://github.com/modelscope/modelscope" target="_blank" rel="noopener noreferrer">ModelScope 官方仓库 ↗</a></p>
 </article>
-<article class="tool" id="t-supply" aria-labelledby="t-supply-title">
+<article class="tool" id="t-supply" data-scope="train" data-legal="1" data-tags="modelscan c2pa c2pa-rs 供应链 扫描 验签 水印 内容溯源 ai bom 标识 深度合成 apache mit" aria-labelledby="t-supply-title">
   <div class="th"><h3 id="t-supply-title">ModelScan / C2PA SDK（c2pa-rs）</h3><span class="role">供应链扫描 / 内容溯源</span></div>
-  <p>ModelScan 在不执行 <code>torch.load()</code> 反序列化的前提下，静态扫描 Pickle、H5、Keras 与 SavedModel 权重中的恶意代码指令；<code>c2pa-rs</code> 是内容真实性倡议（CAI）维护的 Rust / C / Python SDK，用于读写符合 C2PA 2.x 规范的硬绑定加密清单与身份断言。</p>
-  <p><b>使用边界与许可：</b>ModelScan 采用 Apache 2.0，<code>c2pa-rs</code> 采用 MIT / Apache 2.0 双许可，均可商用集成。静态扫描只排查已知危险反序列化操作，不能发现权重投毒或隐蔽后门；C2PA 清单容易在社交平台转码时被剥离，对外分发须配合软绑定水印与版本级 AI BOM 台账。</p>
+  <p>ModelScan（Apache 2.0）在不执行 <code>torch.load()</code> 反序列化的前提下，静态扫描 Pickle、H5、Keras 与 SavedModel 权重中的恶意代码指令；<code>c2pa-rs</code>（MIT / Apache 2.0 双许可）是内容真实性倡议（CAI）维护的 Rust / C / Python SDK，用于读写符合 C2PA 2.x 规范的硬绑定加密清单与身份断言。</p>
+  <p><b>使用边界：</b>静态扫描只排查已知危险反序列化操作，无法检测模型权重层面的隐蔽投毒或后门；C2PA 元数据在社交平台压缩转码时容易被剥离。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>两者均为宽松商用许可。对外分发 AI 生成图像、音频与视频时，单一 C2PA 清单易被剥离，建议与可见标识、隐式抗压缩水印及版本级 AI BOM 台账配合落实内容标识与溯源义务。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-supply">Ⅰ · 供应链安全与内容溯源</a> · <a href="blueprint.html#mod-guard">Ⅳ · 护栏与标识</a> · 延伸：<a href="genealogy.html#selection-notes">🧬 谱系 · 选型核对</a></p>
   <p class="sources">官方来源：<a href="https://github.com/protectai/modelscan" target="_blank" rel="noopener noreferrer">ModelScan ↗</a><a href="https://github.com/contentauth/c2pa-rs" target="_blank" rel="noopener noreferrer">c2pa-rs SDK ↗</a><a href="https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html" target="_blank" rel="noopener noreferrer">C2PA 2.4 规范解读 ↗</a></p>
 </article>
 </div>
 </section>
+
 <section class="st" id="s3" style="--tc: var(--p3)" aria-labelledby="s3-title">
-<h2 id="s3-title"><span class="stc">ST.03</span>推理机房<span class="st-count">5 条目</span></h2>
-<p class="stageintro">把权重变成可调用的服务；同时衡量首 token 延迟、生成速度、并发、显存和成本。对应蓝图 <a href="blueprint.html#pl3">Ⅲ 推理与服务</a>。</p>
-<p class="stage-note"><b>维护状态：</b>Hugging Face TGI 已进入维护模式，官方建议新部署评估 vLLM、SGLang 或本地推理引擎；现有部署是否迁移仍应核对功能与运维成本。<a href="https://huggingface.co/docs/text-generation-inference/index" target="_blank" rel="noopener noreferrer">TGI 官方说明 ↗</a></p>
+<h2 id="s3-title"><span class="stc">ST.03</span>推理机房<span class="st-count">7 条目</span></h2>
+<p class="stageintro">把模型变成可调用的服务：既包含企业最常用的云端托管平台与 AI 网关，也包含自建高吞吐推理引擎与本机运行器。对应蓝图 <a href="blueprint.html#pl3">Ⅲ 推理与服务</a>。</p>
+<p class="stage-note"><b>维护状态：</b>Hugging Face TGI 已进入维护模式，官方建议新自托管部署评估 vLLM、SGLang 或本地推理引擎；既有集群是否迁移仍应核对功能与运维成本。<a href="https://huggingface.co/docs/text-generation-inference/index" target="_blank" rel="noopener noreferrer">TGI 官方说明 ↗</a></p>
 <div class="tools">
-<article class="tool" id="t-vllm" aria-labelledby="t-vllm-title">
+<article class="tool" id="t-cloud-maas" data-scope="app" data-legal="1" data-tags="aws bedrock microsoft azure foundry google vertex ai 阿里云 百炼 火山方舟 火山引擎 云平台 托管 api maas 数据驻留 dpa 赔偿 商业调用 闭源模型 出境" aria-labelledby="t-cloud-maas-title">
+  <div class="th"><h3 id="t-cloud-maas-title">Bedrock / Microsoft Foundry / Vertex AI / 阿里云百炼 / 火山方舟</h3><span class="role">云端模型托管平台</span></div>
+  <p>公有云提供的企业级模型即服务（MaaS）控制台，将多家闭源与开源模型封装在统一账号、IAM 权限、VPC 私有网络与企业账单之下（Azure AI Foundry 已更名为 Microsoft Foundry）。</p>
+  <p><b>使用边界：</b>同一模型在原厂直连 API 与不同云托管平台上的上下文上限、功能发布节奏、跨区路由（如 Cross-Region Inference）与计费口径可能不同，选型时需核对目标地域的可用型号清单。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>企业商用接入外部模型的主流合规入口：须逐项核对数据处理协议（DPA）、数据驻留地域与是否允许跨区容灾路由、默认“输入输出不用于训练”的适用范围（注意免费体验层、反馈按钮或预览特性的例外条款）、滥用监测日志保留期，以及云厂商知识产权赔偿（IP Indemnity）的触发条件。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#pl3">Ⅲ · 推理与服务</a> · <a href="blueprint.html#mod-ttc">Ⅲ · 测试时算力</a> · 延伸：<a href="genealogy.html#selection-notes">🧬 谱系 · 选型核对清单</a></p>
+  <p class="sources">官方来源：<a href="https://docs.aws.amazon.com/bedrock/" target="_blank" rel="noopener noreferrer">Amazon Bedrock ↗</a><a href="https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry" target="_blank" rel="noopener noreferrer">Microsoft Foundry ↗</a><a href="https://docs.cloud.google.com/docs/ai-ml" target="_blank" rel="noopener noreferrer">Vertex AI ↗</a><a href="https://help.aliyun.com/zh/model-studio/application-faq" target="_blank" rel="noopener noreferrer">阿里云百炼 ↗</a><a href="https://www.volcengine.com/docs/82379/1302004" target="_blank" rel="noopener noreferrer">火山方舟 ↗</a></p>
+</article>
+<article class="tool" id="t-gateway" data-scope="app" data-legal="1" data-tags="litellm openrouter cloudflare ai gateway 网关 路由 中转 聚合 代理 限流 缓存 zdr 零留存 次级处理者 mit 企业版" aria-labelledby="t-gateway-title">
+  <div class="th"><h3 id="t-gateway-title">LiteLLM / OpenRouter / Cloudflare AI Gateway</h3><span class="role">AI 网关与多模型路由</span></div>
+  <p>位于应用与上游模型之间，把不同厂商接口统一为标准协议，集中处理预算限额、故障切换、缓存与审计日志。LiteLLM 常自托管部署于企业内网；OpenRouter 是托管式多供应商聚合路由；Cloudflare AI Gateway 提供边缘代理、速率限制与缓存观测。</p>
+  <p><b>使用边界：</b>兼容层通常优先覆盖通用对话接口，对各厂商最新的思考模式、结构化输出或原生工具参数可能存在字段裁剪与延迟。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>网关经手全量 Prompt 与模型回复——接入托管聚合商（如 OpenRouter）或云端网关会新增数据处理方与上游次级处理者，须显式开启 ZDR（零数据留存）与地域路由筛选并核查缓存/日志默认留存设置，否则也可能影响原厂直连条款下的企业赔偿。自托管 LiteLLM 须区分 <code>enterprise/</code> 目录外核心 MIT 与目录内商业授权（SSO / SCIM / 企业护栏）。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-pd">Ⅲ · Prefill / Decode</a> · <a href="blueprint.html#mod-ctx">Ⅳ · 上下文拼装</a> · <a href="blueprint.html#mod-guard">Ⅳ · 护栏与标识</a></p>
+  <p class="sources">官方来源：<a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener noreferrer">LiteLLM ↗</a><a href="https://github.com/BerriAI/litellm/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LiteLLM 许可 ↗</a><a href="https://openrouter.ai/docs/guides/privacy/data-collection" target="_blank" rel="noopener noreferrer">OpenRouter 隐私与 ZDR ↗</a><a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener noreferrer">Cloudflare AI Gateway ↗</a></p>
+</article>
+<article class="tool" id="t-vllm" data-scope="app" data-tags="vllm 推理引擎 pagedattention 连续批处理 压测 ttft tpot 自托管 apache" aria-labelledby="t-vllm-title">
   <div class="th"><h3 id="t-vllm-title">vLLM</h3><span class="role">推理 / 服务引擎</span></div>
-  <p>Apache 2.0 许可的高吞吐推理引擎，以 PagedAttention、连续批处理管理推理资源，覆盖前缀缓存、混合线性/稀疏注意力模型支持、结构化输出、量化与多种并行策略。</p>
-  <p><b>压测入口。</b> <code>vllm bench serve</code> 可记录首 token 延迟（TTFT）、后续每 token 耗时（TPOT）与吞吐。比较引擎时固定版本、模型、精度、输入输出长度和请求并发，并注明前缀缓存是冷启动还是已预热。</p>
-  <p class="map">原理在蓝图：<a href="blueprint.html#mod-kv">Ⅲ · KV 缓存</a> · <a href="blueprint.html#mod-pd">Ⅲ · Prefill / Decode</a> · <a href="blueprint.html#mod-cmem">Ⅱ · 条件记忆与稀疏路由</a></p>
+  <p>Apache 2.0 许可的高吞吐推理引擎，以 PagedAttention、连续批处理管理显存与吞吐，覆盖前缀缓存、混合线性 / 稀疏注意力模型支持、投机解码、结构化输出、量化与多种并行策略。</p>
+  <p><b>压测入口：</b><code>vllm bench serve</code> 可记录首 token 延迟（TTFT）、后续每 token 耗时（TPOT）与吞吐。比较引擎时应固定版本、模型、精度、输入输出长度与并发数，并注明前缀缓存是冷启动还是已预热。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-kv">Ⅲ · KV 缓存</a> · <a href="blueprint.html#mod-pd">Ⅲ · Prefill / Decode</a> · <a href="blueprint.html#mod-spec">Ⅲ · 吞吐工程</a> · <a href="blueprint.html#mod-cmem">Ⅱ · 条件记忆与稀疏路由</a></p>
   <p class="sources">官方来源：<a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener noreferrer">vLLM 官方仓库 ↗</a><a href="https://docs.vllm.ai/en/stable/benchmarking/cli/" target="_blank" rel="noopener noreferrer">vLLM 服务压测 ↗</a></p>
 </article>
-<article class="tool" id="t-sglang" aria-labelledby="t-sglang-title">
+<article class="tool" id="t-sglang" data-scope="app" data-tags="sglang radixattention 前缀缓存 推理引擎 pd分离 投机解码 循环推理 apache" aria-labelledby="t-sglang-title">
   <div class="th"><h3 id="t-sglang-title">SGLang</h3><span class="role">推理 / 服务框架</span></div>
-  <p>Apache 2.0 许可的语言与多模态服务框架，RadixAttention 与前缀缓存复用请求中的公共内容，支持从单设备到分布式 PD 分离与投机/循环推理优化。</p>
-  <p><b>前缀复用。</b> 系统提示、对话历史或文档前缀相同且命中缓存时，可减少重复预填充。压测时把高复用与低复用的请求分开统计，方便解释首 token 延迟的变化。</p>
-  <p class="map">原理在蓝图：<a href="blueprint.html#mod-kv">Ⅲ · KV 缓存</a> · <a href="blueprint.html#mod-cmem">Ⅱ · 条件记忆与稀疏路由</a> · <a href="blueprint.html#mod-loop">Ⅲ · 循环深度推理</a> · <a href="blueprint.html#mod-sample">Ⅲ · 采样</a></p>
+  <p>Apache 2.0 许可的语言与多模态服务框架，以 RadixAttention 与前缀缓存复用请求中的公共内容，支持从单机到分布式 PD 分离及投机 / 循环推理优化。</p>
+  <p><b>前缀复用：</b>系统提示、长文档或多轮历史前缀相同且命中缓存时，可显著减少重复预填充。压测时应把高复用与低复用请求分开统计，以便解释 TTFT 波动。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-kv">Ⅲ · KV 缓存</a> · <a href="blueprint.html#mod-spec">Ⅲ · 吞吐工程</a> · <a href="blueprint.html#mod-cmem">Ⅱ · 条件记忆与稀疏路由</a> · <a href="blueprint.html#mod-loop">Ⅲ · 循环深度推理</a> · <a href="blueprint.html#mod-sample">Ⅲ · 采样</a></p>
   <p class="sources">官方来源：<a href="https://docs.sglang.io/" target="_blank" rel="noopener noreferrer">SGLang 文档 ↗</a></p>
 </article>
-<article class="tool" id="t-trt" aria-labelledby="t-trt-title">
+<article class="tool" id="t-trt" data-scope="app" data-tags="tensorrt-llm nvidia 推理栈 fp8 量化 apache" aria-labelledby="t-trt-title">
   <div class="th"><h3 id="t-trt-title">TensorRT-LLM</h3><span class="role">NVIDIA 推理栈</span></div>
-  <p>NVIDIA 面向自家 GPU 的推理库，当前采用 PyTorch 原生架构，并提供高层 Python LLM API，覆盖多 GPU、多节点与量化等能力。</p>
-  <p><b>更新认知：</b>“换模型都要先编译 TensorRT engine”已无法描述当前架构。能否使用某种精度或优化，仍取决于模型、GPU 与功能支持矩阵。</p>
+  <p>Apache 2.0 许可的 NVIDIA GPU 推理库，当前采用 PyTorch 原生架构并提供高层 Python LLM API，覆盖多 GPU、多节点与低比特量化能力。</p>
+  <p><b>更新认知：</b>“换模型都要先编译 TensorRT engine”已无法概括当前架构，但是否支持某种精度、投机解码或算子优化，仍须核对模型与 GPU 支持矩阵。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-quant">Ⅲ · 量化</a> · <a href="blueprint.html#mod-gpu">0 · 为什么是 GPU</a></p>
   <p class="sources">官方来源：<a href="https://nvidia.github.io/TensorRT-LLM/overview.html" target="_blank" rel="noopener noreferrer">TensorRT-LLM 架构概览 ↗</a></p>
 </article>
-<article class="tool" id="t-llamacpp" aria-labelledby="t-llamacpp-title">
+<article class="tool" id="t-llamacpp" data-scope="app" data-tags="llama.cpp gguf 端侧 本地推理 cpu metal vulkan 量化 vlm mit" aria-labelledby="t-llamacpp-title">
   <div class="th"><h3 id="t-llamacpp-title">llama.cpp</h3><span class="role">跨硬件推理</span></div>
-  <p>C/C++ 模型推理实现，支持 CPU、Metal、CUDA、HIP、Vulkan 等后端，以及量化、CPU/GPU 混合执行和服务接口。</p>
-  <p><b>当前重点：</b>覆盖语言与受支持的视觉语言模型，也能部署到服务器。可运行的模型、上下文长度和并发，仍受内存、量化与后端能力约束。</p>
-  <p class="map">原理在蓝图：<a href="blueprint.html#mod-quant">Ⅲ · 量化</a></p>
+  <p>MIT 许可的 C/C++ 模型推理实现，支持 CPU、Apple Metal、CUDA、HIP、Vulkan 等后端，以及低比特量化、CPU/GPU 混合执行与内嵌 HTTP 服务接口。</p>
+  <p><b>使用边界：</b>已覆盖主流文本及受支持的视觉语言模型，也可用于小规模服务端部署；实际可承载的上下文长度与并发仍受内存带宽、量化位宽与后端算力约束。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-quant">Ⅲ · 量化</a> · <a href="blueprint.html#mod-vlm">Ⅴ · 视觉理解 VLM</a></p>
   <p class="sources">官方来源：<a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp 与后端列表 ↗</a></p>
 </article>
-<article class="tool" id="t-ollama" aria-labelledby="t-ollama-title">
+<article class="tool" id="t-ollama" data-scope="app" data-legal="1" data-tags="ollama 本地运行 cloud 云端路由 模型管理 mit 数据不出本地" aria-labelledby="t-ollama-title">
   <div class="th"><h3 id="t-ollama-title">Ollama</h3><span class="role">模型运行与服务入口</span></div>
-  <p>通过应用、CLI 和 API 管理模型与对话，既能在本机运行下载的模型，也可调用 Ollama 的云端模型。</p>
-  <p><b>关键区别：</b>带 <code>:cloud</code> 等云路由的模型由远端执行。需要本地处理时，应选择本地模型并核对云功能和外接工具的设置；“在电脑里打开”不能证明推理发生在本机。</p>
+  <p>MIT 许可的模型运行器，通过桌面应用、CLI 和兼容 API 管理模型与对话，既能在本机运行量化权重，也可路由调用 Ollama 云端托管模型。</p>
+  <p><b>使用边界：</b>定位偏个人开发、内网原型与中小并发场景；高并发多租户服务通常转向 vLLM 或 SGLang。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>带 <code>:cloud</code> 等后缀的云路由模型实际由远端服务器执行。“在员工电脑里打开 Ollama”不能自动证明数据不出本地——验收涉密或敏感文档离线处理时，须核查实际拉取的模型标签、云路由开关及外接搜索 / MCP 工具配置。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-quant">Ⅲ · 量化</a> · 延伸：<a href="genealogy.html">🧬 谱系 · 权重许可与获取方式</a></p>
   <p class="sources">官方来源：<a href="https://docs.ollama.com/cloud" target="_blank" rel="noopener noreferrer">Ollama 本地 / 云端路径 ↗</a></p>
 </article>
 </div>
 </section>
+
 <section class="st" id="s4" style="--tc: var(--p4)" aria-labelledby="s4-title">
-<h2 id="s4-title"><span class="stc">ST.04</span>组装车间<span class="st-count">7 条目</span></h2>
-<p class="stageintro">把模型、检索、工具、状态和隔离执行环境连接成应用。框架、协议、SDK、沙箱与观测平台各有职责。对应蓝图 <a href="blueprint.html#pl4">Ⅳ 系统组装</a>。</p>
+<h2 id="s4-title"><span class="stc">ST.04</span>组装车间<span class="st-count">11 条目</span></h2>
+<p class="stageintro">把模型、向量检索、工具协议、隔离沙箱、运行时护栏、业务自动化、多模态生成与全链路观测拼装成可用系统。对应蓝图 <a href="blueprint.html#pl4">Ⅳ 系统组装</a> 与 <a href="blueprint.html#pl5">Ⅴ 多模态</a>。</p>
 <div class="tools">
-<article class="tool" id="t-langgraph" aria-labelledby="t-langgraph-title">
+<article class="tool" id="t-langgraph" data-scope="app" data-tags="langchain langgraph agent 编排 状态图 持久化 人工介入 hitl mit" aria-labelledby="t-langgraph-title">
   <div class="th"><h3 id="t-langgraph-title">LangChain / LangGraph</h3><span class="role">Agent 编排</span></div>
-  <p>LangChain 提供模型与工具集成及高层 Agent 接口；LangGraph 提供更底层的有状态图执行、持久化和人工介入能力。</p>
-  <p><b>当前关系：</b>LangChain 的 Agent 构建在 LangGraph 之上；Deep Agents 再提供文件系统、上下文管理等配套能力。按需要控制的层级选用，持久化与恢复需要正确配置。</p>
+  <p>两者开源核心均为 MIT 许可：LangChain 提供模型、工具集成与高层 Agent 接口；LangGraph 提供底层的有状态图执行、检查点持久化与人工介入（HITL）中断恢复能力。</p>
+  <p><b>当前关系：</b>LangChain 的 Agent 构建在 LangGraph 之上；按需要精细控制的层级选用，状态持久化与失败恢复需显式配置检查点存储。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-orch">Ⅳ · 多智能体编排</a> · <a href="blueprint.html#mod-agent">Ⅳ · 工具与 Agent</a></p>
   <p class="sources">官方来源：<a href="https://docs.langchain.com/oss/python/langchain/overview" target="_blank" rel="noopener noreferrer">LangChain 与分层关系 ↗</a><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener noreferrer">LangGraph ↗</a></p>
 </article>
-<article class="tool" id="t-mcp" aria-labelledby="t-mcp-title">
+<article class="tool" id="t-vectordb" data-scope="app" data-legal="1" data-tags="milvus qdrant pgvector elasticsearch 向量数据库 检索 rag 混合检索 知识库 权限 rbac acl 越权 删除权 apache agpl sspl elastic" aria-labelledby="t-vectordb-title">
+  <div class="th"><h3 id="t-vectordb-title">Milvus / Qdrant / pgvector / Elasticsearch</h3><span class="role">向量数据库与混合检索</span></div>
+  <p>承载企业知识库的文本切片、Embedding 向量与结构化元数据，负责相似度检索与关键词混合召回。Milvus（Apache 2.0，LF AI &amp; Data 毕业项目）适合大规模分布式集群；Qdrant（Apache 2.0，Rust）强调带复杂元数据过滤的混合检索；pgvector（PostgreSQL 许可）作为扩展直接运行在 Postgres 内部；Elasticsearch 提供全文与向量一体化搜索。</p>
+  <p><b>使用边界：</b>向量检索召回率高度依赖切分策略、Embedding 模型选择与 BM25 / 重排（Rerank）组合；中小规模团队若已有 PostgreSQL，优先评估 <code>pgvector</code> 可减少一套独立数据库运维。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>向量库是企业 RAG 的核心持久化落盘点——若文档原有部门权限（RBAC / 文档级 ACL）未作为元数据强制同步到每次查询过滤条件，极易引发跨部门越权读取；落实数据保留期或“删除权”时须同时清理原文件切片与向量索引。许可上须注意 Elasticsearch 默认发行包受 Elastic License v2 约束（源码提供 ELv2 / SSPL / AGPL-3.0 三选一），与宽松 Apache 2.0 方案差异显著。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-rag">Ⅳ · RAG 供料线</a> · <a href="blueprint.html#mod-embed">Ⅱ · Embedding 查表</a> · <a href="blueprint.html#mod-ctxeng">Ⅳ · 上下文工程</a></p>
+  <p class="sources">官方来源：<a href="https://github.com/milvus-io/milvus" target="_blank" rel="noopener noreferrer">Milvus ↗</a><a href="https://github.com/qdrant/qdrant" target="_blank" rel="noopener noreferrer">Qdrant ↗</a><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener noreferrer">pgvector ↗</a><a href="https://www.elastic.co/pricing/faq/licensing" target="_blank" rel="noopener noreferrer">Elastic 许可说明 ↗</a></p>
+</article>
+<article class="tool" id="t-mcp" data-scope="app" data-legal="1" data-tags="mcp a2a 协议 工具调用 responses api oauth 权限 投毒 互操作" aria-labelledby="t-mcp-title">
   <div class="th"><h3 id="t-mcp-title">MCP / A2A</h3><span class="role">连接与协作协议</span></div>
-  <p>MCP 规范应用如何接入外部工具、资源和提示；A2A 让独立 Agent 发现彼此、委派任务与交换结果。两者解决不同层次的互操作。</p>
-  <p><b>协议版本。</b> MCP 规范 2026-07-28 与 A2A 规范分别约定连接和任务交换。接入时核对客户端与服务端支持的版本和认证方式。OpenAI Assistants API 的迁移目标是 Responses API，后者可配置 MCP 工具。</p>
+  <p>MCP 规范应用如何接入外部工具、资源和提示；A2A 让独立 Agent 发现彼此、委派任务与交换结果，两者分别解决“模型连工具”与“Agent 连 Agent”的互操作问题。</p>
+  <p><b>协议版本：</b>MCP 规范 2026-07-28 与 A2A 规范分别约定连接与任务交换格式；接入时应核对客户端与服务端支持的协议版本。OpenAI Assistants API 的官方迁移目标是 Responses API，后者原生支持配置 MCP 工具。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>引入第三方或社区 MCP Server 相当于赋予模型访问内部系统与文件的操作臂——须审查工具描述是否含提示注入（Tool Poisoning）、强制采用最小权限 OAuth Scope 并避免把高权限个人 API Token 明文写入本地客户端配置。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-proto">Ⅳ · 工具协议</a>（含报文显微镜实验室）</p>
   <p class="sources">官方来源：<a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener noreferrer">MCP 2026-07-28 规范 ↗</a><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">A2A 规范 ↗</a><a href="https://developers.openai.com/api/docs/assistants/migration" target="_blank" rel="noopener noreferrer">Assistants 迁移说明 ↗</a></p>
 </article>
-<article class="tool" id="t-agent-sdk" aria-labelledby="t-agent-sdk-title">
+<article class="tool" id="t-agent-sdk" data-scope="app" data-legal="1" data-tags="openai agents sdk claude agent sdk managed agents 自托管 会话 执行循环" aria-labelledby="t-agent-sdk-title">
   <div class="th"><h3 id="t-agent-sdk-title">OpenAI Agents SDK / Claude Agent SDK</h3><span class="role">Agent 执行与部署</span></div>
-  <p>OpenAI Agents SDK 在应用中运行 Agent 循环，组织工具、交接和追踪；Claude Agent SDK 将 Claude Code 的工具、循环与上下文管理提供为 Python / TypeScript 库。</p>
-  <p><b>自托管到哪一层。</b> Claude Managed Agents 区分自托管工具沙箱和自托管整套会话服务。后者于 11 月 12 日进入需申请访问的阶段，Agent、会话和历史可由使用方运行与存储，模型请求仍会发往配置的推理服务。</p>
+  <p>OpenAI Agents SDK 在应用中运行 Agent 循环，组织工具调用、多角色交接与追踪；Claude Agent SDK 将 Claude Code 的工具执行、循环与上下文管理封装为 Python / TypeScript 开发库。</p>
+  <p><b>自托管到哪一层：</b>Claude Managed Agents 区分“仅自托管工具沙箱”和“自托管整套会话服务”；后者已于 2026 年 11 月 12 日进入需申请访问阶段，允许由使用方运行与存储 Agent 会话和历史。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>“自托管 Agent 编排或会话状态”只代表工具执行与历史日志留在己方环境；只要底层仍调用外部闭源模型接口，每轮拼装后的上下文与工具返回结果仍会发送至所配置的推理服务端，须一并纳入数据出境与供应商合规审查。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-orch">Ⅳ · 多智能体编排</a> · <a href="blueprint.html#mod-agent">Ⅳ · 工具与 Agent</a> · <a href="blueprint.html#mod-sandbox">Ⅳ · Agent 沙箱与权限隔离</a></p>
   <p class="sources">官方来源：<a href="https://developers.openai.com/api/docs/guides/agents/sdk" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK ↗</a><a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener noreferrer">Claude Agent SDK ↗</a><a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener noreferrer">Managed Agents 部署方式 ↗</a><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted" target="_blank" rel="noopener noreferrer">自托管范围与访问条件 ↗</a></p>
 </article>
-<article class="tool" id="t-sandbox" aria-labelledby="t-sandbox-title">
+<article class="tool" id="t-sandbox" data-scope="app" data-legal="1" data-tags="e2b firecracker modal daytona 沙箱 microvm 隔离 执行环境 出网白名单 agpl apache" aria-labelledby="t-sandbox-title">
   <div class="th"><h3 id="t-sandbox-title">E2B / Firecracker / Modal（Agent 沙箱）</h3><span class="role">隔离执行环境</span></div>
   <p>Firecracker（Apache 2.0）基于 KVM、Jailer 与 seccomp 提供独立内核微虚拟机；E2B（Apache 2.0）在其上封装面向 Agent 的按会话创建、暂停与恢复沙箱；Modal Sandboxes 提供托管式无服务器 VM / gVisor 沙箱与出网域名 / CIDR 白名单。</p>
-  <p><b>隔离层级与开源分化：</b>执行不受信任的生成代码或运行多租户 Agent，应优先选独立内核 MicroVM 并显式收紧出网策略。同时核对仓库维护状态：同类项目 <code>daytonaio/daytona</code> 已于 2026 年 6 月将核心开发迁入私有库并于 10 月归档公开仓（遗留公开代码为 AGPL-3.0），计划自托管须单独评估许可与长期维护成本。</p>
+  <p><b>隔离层级：</b>普通容器共享宿主机内核，面对不受信任的生成代码或高权限多租户 Agent，应优先选用独立内核 MicroVM 并显式配置只读挂载与出网白名单。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>选型时须同步核查仓库维护状态与许可变更——同类项目 <code>daytonaio/daytona</code> 已于 2026 年 6 月将核心开发迁入私有库并于 10 月归档公开仓（遗留公开代码为 AGPL-3.0）；企业计划自托管须独立评估许可义务与长期安全补丁来源。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-sandbox">Ⅳ · Agent 沙箱与权限隔离</a> · <a href="blueprint.html#mod-agent">Ⅳ · 工具与 Agent</a></p>
   <p class="sources">官方来源：<a href="https://github.com/firecracker-microvm/firecracker" target="_blank" rel="noopener noreferrer">Firecracker ↗</a><a href="https://github.com/e2b-dev/e2b" target="_blank" rel="noopener noreferrer">E2B ↗</a><a href="https://modal.com/docs/guide/sandboxes" target="_blank" rel="noopener noreferrer">Modal Sandboxes ↗</a><a href="https://github.com/daytonaio/daytona" target="_blank" rel="noopener noreferrer">Daytona 归档说明 ↗</a></p>
 </article>
-<article class="tool" id="t-llamaindex" aria-labelledby="t-llamaindex-title">
+<article class="tool" id="t-guardrails" data-scope="app" data-legal="1" data-tags="nemo guardrails llama guard 内容安全 审核 护栏 输入过滤 输出过滤 越狱 注入 备案 apache" aria-labelledby="t-guardrails-title">
+  <div class="th"><h3 id="t-guardrails-title">NeMo Guardrails / Llama Guard / 云端内容安全 API</h3><span class="role">运行时输入输出护栏</span></div>
+  <p>在用户请求进入主模型前与模型回复展示前架设实时双闸，用于拦截提示注入、越权话题、PII 泄露与违规内容。NVIDIA NeMo Guardrails（Apache 2.0）提供可编程规则与 Agent 行为轨道；Meta Llama Guard 4（12B 多模态分类模型）可私有化部署做输入输出分类；云端内容安全 API 则由云厂商提供实时文本与图文审核。</p>
+  <p><b>使用边界：</b>规则与小分类器均可增加延迟并存在误拦（影响正常业务问答）与漏拦（面对隐晦改写或跨轮攻击），需按场景调优阈值并与权限隔离配合使用。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>自托管安全分类器受对应基座模型许可（如 Llama 社区许可）约束；接入第三方云端内容安全 API 则等同于为全部用户输入与回复新增一条外部传输通道，须单独纳入数据处理方与出境清单。技术护栏不自动等同于面向公众服务的法定内容审核与算法备案义务。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-guard">Ⅳ · 护栏与标识</a> · <a href="blueprint.html#mod-sandbox">Ⅳ · Agent 沙箱与权限隔离</a> · <a href="blueprint.html#mod-supply">Ⅰ · 供应链安全与内容溯源</a></p>
+  <p class="sources">官方来源：<a href="https://github.com/NVIDIA-NeMo/Guardrails" target="_blank" rel="noopener noreferrer">NVIDIA NeMo Guardrails ↗</a><a href="https://huggingface.co/meta-llama/Llama-Guard-4-12B" target="_blank" rel="noopener noreferrer">Llama Guard 4 模型卡 ↗</a></p>
+</article>
+<article class="tool" id="t-llamaindex" data-scope="app" data-legal="1" data-tags="llamaindex llamacloud llamaparse rag 检索 数据框架 workflows mit" aria-labelledby="t-llamaindex-title">
   <div class="th"><h3 id="t-llamaindex-title">LlamaIndex</h3><span class="role">数据与 Agent 框架</span></div>
-  <p>组织数据接入、解析、索引、检索与问答，也提供事件驱动的 Workflows 和 Agent，把 RAG 管线作为工具接入更长的任务。</p>
-  <p><b>使用边界：</b>文档解析、检索质量与引用正确性要分别评估。开源框架与 LlamaCloud 等托管服务有不同的部署和数据处理路径。</p>
-  <p class="map">原理在蓝图：<a href="blueprint.html#mod-rag">Ⅳ · RAG</a></p>
+  <p>MIT 许可的数据接入与检索框架，覆盖文档解析、索引构建、混合检索、问答与事件驱动 Workflows，可把 RAG 管线封装为工具交给上层 Agent 调用。</p>
+  <p><b>使用边界：</b>文档解析精度、向量召回质量与引用可验证性应分阶段评估，不能用端到端问答观感替代拆解测试。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>开源 Python / TypeScript 框架可本地运行，但若同时启用官方托管的 LlamaCloud 或 LlamaParse 解析服务，原始企业文档会上传至外部云端处理，采购与安全评审须将开源框架与托管云服务分开核准。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-rag">Ⅳ · RAG 供料线</a> · <a href="blueprint.html#mod-ctx">Ⅳ · 上下文拼装</a> · <a href="blueprint.html#mod-ctxeng">Ⅳ · 上下文工程</a></p>
   <p class="sources">官方来源：<a href="https://developers.llamaindex.ai/python/framework/" target="_blank" rel="noopener noreferrer">LlamaIndex 框架文档 ↗</a></p>
 </article>
-<article class="tool" id="t-dify" aria-labelledby="t-dify-title">
+<article class="tool" id="t-dify" data-scope="app" data-legal="1" data-tags="dify 可视化 工作流 知识库 应用平台 多租户 白标 apache 附加条款" aria-labelledby="t-dify-title">
   <div class="th"><h3 id="t-dify-title">Dify</h3><span class="role">可视化应用平台</span></div>
-  <p>以可视化工作流连接模型、知识库、工具与 Agent，可选择自托管或云服务，并提供应用发布与观测入口。</p>
-  <p><b>使用边界：</b>上线仍需要配置凭据、数据接入与运行环境。仓库采用附加条件的 Apache 2.0 许可，包含多租户服务及前端标识限制，部署前应阅读许可原文。</p>
-  <p class="map">原理在蓝图：<a href="blueprint.html#mod-agent">Ⅳ · 工具与 Agent</a></p>
+  <p>以可视化画布编排模型、知识库、工具与 Agent，支持自托管或官方云服务，并提供应用发布、API 暴露与基础日志观测入口。</p>
+  <p><b>使用边界：</b>低代码画布降低了原型搭建门槛，但生产上线仍须由工程团队配置凭据隔离、外部知识库同步、限流与高可用运行环境。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>仓库采用附带附加条件的 Apache 2.0 许可，对作为多租户 SaaS 商业服务运营及移除前端 Logo / 版权标识存在明确限制；面向外部客户交付或做白标二次开发前须阅读官方 LICENSE 原文。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-agent">Ⅳ · 工具与 Agent</a> · <a href="blueprint.html#mod-rag">Ⅳ · RAG 供料线</a></p>
   <p class="sources">官方来源：<a href="https://github.com/langgenius/dify" target="_blank" rel="noopener noreferrer">Dify 官方仓库 ↗</a><a href="https://github.com/langgenius/dify/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Dify 许可 ↗</a></p>
 </article>
-<article class="tool" id="t-obs" aria-labelledby="t-obs-title">
+<article class="tool" id="t-automation" data-scope="app" data-legal="1" data-tags="n8n coze 扣子 microsoft copilot studio 飞书 钉钉 低代码 零代码 自动化 工作流 办公 影子ai shadow ai webhook crm 财务 人事 sustainable use" aria-labelledby="t-automation-title">
+  <div class="th"><h3 id="t-automation-title">n8n / Coze（扣子）/ Copilot Studio / 飞书·钉钉 AI 工作流</h3><span class="role">业务自动化与低代码流</span></div>
+  <p>把大模型节点直接接入邮件、工单、表格、CRM、审批与即时通讯机器人，由业务、运营或法务同事拖拽触发自动流转。n8n 支持自托管并带丰富 SaaS 连接器；Copilot Studio 深度绑定 Microsoft 365 组织数据；扣子与飞书 / 钉钉 AI 工作流在国内办公自动化中极为常见。</p>
+  <p><b>使用边界：</b>适合清晰规则驱动的定时汇总、初筛与通知；涉及不可逆外部动作（发邮件、改库、付款审批）时应嵌入人工确认节点并限制重试副作用。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>非研发部门“影子 AI（Shadow AI）”的最高发区：员工常以个人账号或 Webhook 把内部合同台账、员工信息与财务表直连外部模型节点，绕过 IT 网关。许可方面须注意 <code>n8n</code> 采用 Sustainable Use License（Fair-code，非 OSI 开源），免费限于内部业务自用或非商业用途，禁止转售托管服务，<code>.ee</code> 企业功能须商业授权。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-agent">Ⅳ · 工具与 Agent</a> · <a href="blueprint.html#mod-orch">Ⅳ · 多智能体编排</a> · <a href="blueprint.html#mod-proto">Ⅳ · 工具协议</a></p>
+  <p class="sources">官方来源：<a href="https://github.com/n8n-io/n8n/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer">n8n 许可原文 ↗</a><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/" target="_blank" rel="noopener noreferrer">Microsoft Copilot Studio ↗</a></p>
+</article>
+<article class="tool" id="t-multimodal" data-scope="app" data-legal="1" data-tags="comfyui diffusers whisper cosyvoice 图像生成 视频生成 语音合成 声音克隆 tts asr 生图 生视频 配音 多模态 肖像权 声音权 版权 gpl apache mit" aria-labelledby="t-multimodal-title">
+  <div class="th"><h3 id="t-multimodal-title">ComfyUI / Diffusers / Whisper / CosyVoice</h3><span class="role">图像、视频与语音工具栈</span></div>
+  <p>覆盖非文本生成与识别的四类高频工程工具：ComfyUI（GPL-3.0）以节点图编排文生图与视频生成管线，广泛用于设计与营销团队本地或云端出图；Diffusers（Apache 2.0）是 PyTorch 扩散模型推理与微调标准库；Whisper（MIT）承担多语种语音转写；CosyVoice（Apache 2.0，<code>QwenAudio/CosyVoice</code>）提供多语种语音合成与少样本音色克隆。</p>
+  <p><b>使用边界：</b>ComfyUI 工作流常依赖大量社区自定义节点（Custom Nodes），存在第三方 Python 插件供应链与复现漂移问题；长视频生成与实时低延迟语音合成仍高度受制于显存和吞吐成本。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>“工具代码许可”与“所加载权重许可”彼此独立——例如部分热门开源生图、视频模型权重附带非商用限制、营收门槛或特定法域排除条款；使用 CosyVoice 或图生视频处理自然人音色、肖像时，须取得明确人格权授权并核查训练素材权属，对外发布应按规定叠加显式与隐式内容标识。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-vlm">Ⅴ · 视觉理解 VLM</a> · <a href="blueprint.html#mod-diff">Ⅴ · 扩散模型</a> · <a href="blueprint.html#mod-video">Ⅴ · 视频生成</a> · <a href="blueprint.html#mod-voice">Ⅴ · 语音栈</a> · <a href="blueprint.html#mod-supply">Ⅰ · 供应链与溯源</a></p>
+  <p class="sources">官方来源：<a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener noreferrer">ComfyUI ↗</a><a href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener noreferrer">Diffusers ↗</a><a href="https://github.com/openai/whisper" target="_blank" rel="noopener noreferrer">Whisper ↗</a><a href="https://github.com/QwenAudio/CosyVoice" target="_blank" rel="noopener noreferrer">CosyVoice ↗</a></p>
+</article>
+<article class="tool" id="t-obs" data-scope="app" data-legal="1" data-tags="langfuse langsmith opentelemetry 观测 追踪 trace 日志 脱敏 审计 mit 企业版" aria-labelledby="t-obs-title">
   <div class="th"><h3 id="t-obs-title">Langfuse / LangSmith</h3><span class="role">观测与应用评估</span></div>
-  <p>收集模型、检索和工具调用轨迹，将延迟、成本、反馈与评估数据连接起来。Langfuse 支持 OpenTelemetry；LangSmith 支持多种框架与部署方式。</p>
-  <p><b>观测边界与许可：</b>OpenTelemetry GenAI 语义约定描述调用、计时和用量字段，采集提示词与工具正文前须核对脱敏、访问权限与保留期。Langfuse 仓库 <code>ee/</code> 目录外为核心 MIT 许可（可免费商用自托管），SCIM 与扩展企业安全功能位于 <code>ee/</code> 需商业授权。</p>
+  <p>收集模型调用、检索片段与工具执行轨迹，将延迟、Token 成本、人工反馈与在线评估连接起来。Langfuse 原生支持 OpenTelemetry 接入；LangSmith 兼容多种框架并提供云端与混合部署选项。</p>
+  <p><b>观测边界：</b>OpenTelemetry GenAI 语义约定规范了调用耗时、模型名与用量字段，但追踪链路并不能自动替代业务指标验收。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>默认全量 Trace 极易把用户输入、RAG 内部文档原文、工具入参与个人敏感信息明文落盘，上线前须配置字段脱敏、最小访问权限与保留期自动清理。Langfuse 仓库 <code>ee/</code> 目录外为核心 MIT（可免费商用自托管），SCIM 与扩展企业安全能力位于 <code>ee/</code> 需商业授权。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-orch">Ⅳ · 多智能体编排</a> · <a href="blueprint.html#mod-sandbox">Ⅳ · Agent 沙箱与轨迹审计</a></p>
   <p class="sources">官方来源：<a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse ↗</a><a href="https://github.com/langfuse/langfuse/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Langfuse 许可 ↗</a><a href="https://docs.langchain.com/langsmith/observability" target="_blank" rel="noopener noreferrer">LangSmith Observability ↗</a><a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md" target="_blank" rel="noopener noreferrer">OpenTelemetry GenAI 调用轨迹 ↗</a></p>
 </article>
 </div>
 </section>
+
 <section class="st" id="sqc" style="--tc: var(--p1)" aria-labelledby="sqc-title">
 <h2 id="sqc-title"><span class="stc">ST.QC</span>质检站<span class="st-count">5 条目</span></h2>
-<p class="stageintro">分别检查模型答题、任务完成、安全红队、用户偏好与运行表现。它们互相补充，分数不能直接互换。对应蓝图 <a href="blueprint.html#mod-eval">Ⅰ 评估·红队·发布</a>。</p>
+<p class="stageintro">分别检查模型答题、任务完成、安全红队、实验追溯与人类偏好。它们互相补充，分数不能直接互换。对应蓝图 <a href="blueprint.html#mod-eval">Ⅰ 评估·红队·发布</a>。</p>
 <div class="tools">
-<article class="tool" id="t-harness" aria-labelledby="t-harness-title">
+<article class="tool" id="t-harness" data-scope="app" data-tags="lm-evaluation-harness opencompass 自动评测 基准 benchmark 回归 mit apache" aria-labelledby="t-harness-title">
   <div class="th"><h3 id="t-harness-title">lm-evaluation-harness / OpenCompass</h3><span class="role">自动评测框架</span></div>
-  <p>前者提供可复用的语言模型任务与评估后端；后者组织模型、数据集、提示模板和评测流程，也支持主观评价与代码任务。</p>
-  <p><b>如何读结果：</b>同时记录模型与数据版本、提示模板、few-shot 设置、推理预算和评分方法。框架能统一流程，不能消除数据污染或评判模型的偏差。</p>
+  <p>前者（MIT）提供可复用的语言模型标准任务与评测后端；后者（Apache 2.0）组织模型、中英文数据集、提示模板与评测流程，并支持主观评判与代码任务。</p>
+  <p><b>如何读结果：</b>复现或横向对比时须同时记录模型与数据版本、提示模板、few-shot 设置、推理预算和评分脚本；框架能统一流程，不能消除数据污染或评判模型偏差。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-eval">Ⅰ · 评估·红队·发布</a></p>
   <p class="sources">官方来源：<a href="https://github.com/EleutherAI/lm-evaluation-harness" target="_blank" rel="noopener noreferrer">lm-evaluation-harness ↗</a><a href="https://opencompass.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">OpenCompass ↗</a></p>
 </article>
-<article class="tool" id="t-agent-eval" aria-labelledby="t-agent-eval-title">
+<article class="tool" id="t-agent-eval" data-scope="app" data-tags="inspect ai swe-bench terminal-bench agent 评测 任务验收 基准 mit" aria-labelledby="t-agent-eval-title">
   <div class="th"><h3 id="t-agent-eval-title">Inspect AI / SWE-bench / Terminal-Bench</h3><span class="role">Agent 任务评测</span></div>
-  <p>SWE-bench 以真实仓库问题检验代码修复；Terminal-Bench 在可执行环境中考察终端任务，报告完成率，并展示成本等指标。</p>
-  <p><b>自定义验收。</b> Inspect AI 把评测写成样本集、求解器和评分器，可保存运行配置与日志。用同一套任务比较时，记录模型、Agent 实现、工具环境、预算和重试次数。</p>
+  <p>SWE-bench 以真实代码仓问题检验修复能力；Terminal-Bench 在可执行环境中考察终端运维任务完成率与成本；Inspect AI（MIT）把自定义评测写成样本集、求解器与评分器并输出完整日志。</p>
+  <p><b>自定义验收：</b>用同一套业务任务对比不同模型或 Agent 时，应固定工具环境、步数上限、推理预算与重试次数，避免仅凭公开榜单推断内部任务效果。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-eval">Ⅰ · 评估·红队·发布</a></p>
   <p class="sources">官方来源：<a href="https://www.swebench.com/" target="_blank" rel="noopener noreferrer">SWE-bench ↗</a><a href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a><a href="https://inspect.aisi.org.uk/tutorial.html" target="_blank" rel="noopener noreferrer">Inspect AI 自定义任务 ↗</a><a href="https://inspect.aisi.org.uk/eval-logs.html" target="_blank" rel="noopener noreferrer">Inspect AI 评测日志 ↗</a></p>
 </article>
-<article class="tool" id="t-redteam" aria-labelledby="t-redteam-title">
+<article class="tool" id="t-redteam" data-scope="app" data-legal="1" data-tags="promptfoo pyrit garak 红队 安全测试 漏洞扫描 注入 越狱 敏感泄露 mit apache" aria-labelledby="t-redteam-title">
   <div class="th"><h3 id="t-redteam-title">Promptfoo / PyRIT / garak</h3><span class="role">安全红队与漏洞扫描</span></div>
   <p>Promptfoo（MIT）将提示回归与 Agent 红队测试纳入 CI 流水线；PyRIT（<code>microsoft/PyRIT</code>，MIT）提供多轮自动化对抗编排与评分；garak（<code>NVIDIA/garak</code>，Apache 2.0）面向提示注入、越狱、幻觉与敏感信息泄漏执行探针扫描。</p>
-  <p><b>许可与治理提示：</b>三者均采用宽松开源许可；Promptfoo 已并入 OpenAI（官方仓库声明保持 MIT 开源），企业采购或接入托管能力时应独立评估数据流向与演进路线。自动化探针未报警只代表未触发已知用例，不能替代最小权限沙箱与人工红队复核。</p>
+  <p><b>使用边界：</b>自动化红队适合作为发布前回归门禁，覆盖常见攻击模板；复杂业务逻辑越权与多步社工诱导仍需结合场景定制用例与人工测试。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>三者均采用宽松开源许可；Promptfoo 并入 OpenAI 后官方仓库声明维持 MIT 开源，企业采购或接入其云托管能力时应独立核查数据流向。自动化探针未报警只代表未触发已知样例，不能作为系统绝对安全或免除沙箱隔离与人工复核的依据。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-eval">Ⅰ · 评估·红队·发布</a> · <a href="blueprint.html#mod-sandbox">Ⅳ · Agent 沙箱与权限隔离</a> · <a href="blueprint.html#mod-guard">Ⅳ · 护栏与标识</a></p>
   <p class="sources">官方来源：<a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener noreferrer">Promptfoo ↗</a><a href="https://github.com/microsoft/PyRIT" target="_blank" rel="noopener noreferrer">Microsoft PyRIT ↗</a><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">NVIDIA garak ↗</a></p>
 </article>
-<article class="tool" id="t-wandb" aria-labelledby="t-wandb-title">
+<article class="tool" id="t-wandb" data-scope="app" data-legal="1" data-tags="weights biases wandb 实验追踪 模型管理 日志 样本上传 私有部署" aria-labelledby="t-wandb-title">
   <div class="th"><h3 id="t-wandb-title">Weights &amp; Biases</h3><span class="role">实验与模型管理</span></div>
-  <p>W&amp;B Models 记录实验配置与指标，管理数据、模型版本和产物关系，并支持超参数搜索与协作。</p>
-  <p><b>如何使用：</b>把训练曲线、评测结果与对应检查点绑定，才能追溯哪组设置有效。指标采集、告警与上传范围需要配置，监控记录不等于质量通过。</p>
+  <p>W&amp;B Models 记录训练与微调配置、指标曲线、数据集与检查点血缘关系，支持超参数搜索与团队协作。</p>
+  <p><b>如何使用：</b>把训练曲线、评测分数与对应权重产物绑定，才能追溯哪组参数有效；有记录本身不等于达到上线质量标准。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>默认云端 SaaS 同步可能把超参、评测样例文本、报错堆栈乃至原始业务样本一并上传至外部平台；处理受控数据时应关闭样例表上传、配置上传白名单或评估私有化部署。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-train">Ⅰ · 预训练循环</a></p>
   <p class="sources">官方来源：<a href="https://docs.wandb.ai/models" target="_blank" rel="noopener noreferrer">W&amp;B Models ↗</a></p>
 </article>
-<article class="tool" id="t-arena" aria-labelledby="t-arena-title">
+<article class="tool" id="t-arena" data-scope="app" data-tags="arena lmarena 盲测 人类偏好 榜单 bradley-terry" aria-labelledby="t-arena-title">
   <div class="th"><h3 id="t-arena-title">Arena（LMArena）</h3><span class="role">人类偏好评测</span></div>
-  <p>通过匿名成对比较收集用户偏好；文本偏好榜使用 Bradley–Terry 模型聚合投票，并提供风格控制等方法。</p>
-  <p><b>如何读结果：</b>偏好得分反映特定用户与问题分布，不等于事实正确率或任务完成率。选型时结合样本量、不确定性及自己的任务集，避免把盲测称为“无法刷榜”。</p>
+  <p>通过匿名成对比较收集用户偏好，使用 Bradley–Terry 统计模型聚合投票，并提供风格控制（Style Control）等去偏视角。</p>
+  <p><b>如何读结果：</b>偏好得分反映特定用户群体与提问分布的观感，不等同于事实准确率、专业法规严谨度或工程任务完成率；选型应结合置信区间与自有测试集。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-eval">Ⅰ · 评估·红队·发布</a></p>
   <p class="sources">官方来源：<a href="https://arena.ai/faq" target="_blank" rel="noopener noreferrer">Arena 方法说明 ↗</a></p>
 </article>
 </div>
 </section>
+
 <section class="st" id="sdev" style="--tc: var(--ink-3)" aria-labelledby="sdev-title">
-<h2 id="sdev-title"><span class="stc">ST.DEV</span>你手边的工具<span class="st-count">2 条目</span></h2>
-<p class="stageintro">贯穿所有工位的开发工作台：记录改动、协作审查，让 Agent 的产出成为可检查的工程结果。</p>
+<h2 id="sdev-title"><span class="stc">ST.DEV</span>你手边的工具<span class="st-count">3 条目</span></h2>
+<p class="stageintro">贯穿研发与日常办公的直接入口：版本控制、编程 Agent，以及企业内网与员工电脑上最常打开的对话客户端。</p>
 <div class="tools">
-<article class="tool" id="t-git" aria-labelledby="t-git-title">
+<article class="tool" id="t-git" data-scope="dev" data-tags="git github 版本管理 代码仓 协作 pr 密钥" aria-labelledby="t-git-title">
   <div class="th"><h3 id="t-git-title">Git / GitHub</h3><span class="role">版本管理与协作</span></div>
-  <p>Git 在本地记录提交与分支；GitHub 提供远程仓库、Pull Request 等协作入口。代码、配置与评测方案可以在同一套版本记录中关联。</p>
-  <p><b>使用边界：</b>提交历史帮助追溯和回退，但不自动证明作者身份或内容正确。大权重、数据与运行产物应结合合适的存储方案管理。</p>
-  <p class="map">工程实践：<a href="progress.html">本站版本记录</a> · <a href="https://github.com/Slientvoice/ai-atlas">站点仓库</a></p>
+  <p>Git 在本地记录提交与分支历史；GitHub 提供远程仓库、Pull Request 审查与 CI 自动化，把代码、配置与评测基线收束在同一条变更轨迹中。</p>
+  <p><b>使用边界：</b>提交历史便于追溯与回滚，但不自动证明作者身份或逻辑正确；模型大权重、语料集与 API 密钥均不应直接提交进代码仓库。</p>
+  <p class="map">工程实践：<a href="progress.html">本站版本记录</a> · <a href="https://github.com/Slientvoice/ai-atlas" target="_blank" rel="noopener noreferrer">站点仓库 ↗</a></p>
   <p class="sources">官方来源：<a href="https://docs.github.com/en/get-started/using-git/about-git" target="_blank" rel="noopener noreferrer">Git 与 GitHub 的区别 ↗</a></p>
 </article>
-<article class="tool" id="t-ide" aria-labelledby="t-ide-title">
+<article class="tool" id="t-ide" data-scope="dev" data-legal="1" data-tags="claude code codex cursor copilot 编程 agent ide 终端 代码泄露 隐私模式 zdr 企业条款 ip赔偿" aria-labelledby="t-ide-title">
   <div class="th"><h3 id="t-ide-title">Claude Code / Codex / Cursor / Copilot</h3><span class="role">编程 Agent</span></div>
-  <p>这些工具通过终端、编辑器或云任务读取仓库、规划修改、编辑文件与运行检查；部分入口还能在分支上继续工作并创建 Pull Request。</p>
-  <p><b>使用边界：</b>具体权限、执行环境和仓库可见范围随产品入口而异。选择时核对本地或云端执行方式，并用差异审查、测试与实际运行验证结果。</p>
+  <p>通过终端、编辑器或云端沙箱读取整个代码仓库、规划改动、编辑文件并运行测试；部分入口还能自主创建分支并发起 Pull Request。</p>
+  <p><b>使用边界：</b>执行权限、沙箱位置（本地终端 vs 云端容器）与上下文索引范围随入口和配置而异；所有变更仍须通过代码差异审查、自动化测试与实机验证。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>编程 Agent 会批量读取源码与配置文件：采购须严格区分个人版与企业版条款（代码片段是否用于训练、ZDR 零数据留存、企业 IP 赔偿与索引隐私模式），在本地开启高危终端命令审批，并严防将生产密钥、客户合同样本或受控数据放进工作区。</p>
   <p class="map">原理在蓝图：<a href="blueprint.html#mod-agent">Ⅳ · 工具与 Agent</a> · <a href="blueprint.html#mod-sandbox">Ⅳ · Agent 沙箱与权限隔离</a> · <a href="blueprint.html#mod-proto">Ⅳ · 工具协议</a></p>
   <p class="sources">官方来源：<a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Claude Code ↗</a><a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener noreferrer">Codex CLI ↗</a><a href="https://cursor.com/docs" target="_blank" rel="noopener noreferrer">Cursor ↗</a><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent" target="_blank" rel="noopener noreferrer">Copilot cloud agent ↗</a></p>
 </article>
+<article class="tool" id="t-clients" data-scope="dev" data-legal="1" data-tags="open webui cherry studio 桌面客户端 自托管 聊天 套壳 办公 影子ai shadow ai api key 中转站 白标 品牌 agpl" aria-labelledby="t-clients-title">
+  <div class="th"><h3 id="t-clients-title">Open WebUI / Cherry Studio</h3><span class="role">桌面与自托管对话客户端</span></div>
+  <p>企业内搭建“统一对话门户”与员工个人最常安装的聚合客户端。Open WebUI 可自托管在内网对接 Ollama、vLLM 与各类兼容 API，提供账号管理、简易知识库与多模型切换；Cherry Studio 是跨平台桌面工作台，支持同时配置多家云端 API、本地 Ollama、内置知识库与 MCP 工具。</p>
+  <p><b>使用边界：</b>客户端本身不运行模型，响应质量、速率与数据流向完全取决于后台填写的 API 端点和已启用的插件 / MCP 连接。</p>
+  <p class="legal-note"><b>合规 / 许可提示：</b>两类风险并存——其一，员工在桌面端自行填入个人 API Key 或第三方中转站，会把未脱敏合同与内部资料直接带出公司内网（典型影子 AI）；其二，两者均非宽松开源：<code>Open WebUI</code> 采用自定 Open WebUI License（要求保留品牌标识，去标白标或超规模商用需企业授权），<code>Cherry Studio</code> 社区版为 AGPL-3.0（豁免公开源码义务须获取商业许可）。</p>
+  <p class="map">原理在蓝图：<a href="blueprint.html#mod-ctx">Ⅳ · 上下文拼装</a> · <a href="blueprint.html#mod-proto">Ⅳ · 工具协议</a> · <a href="blueprint.html#mod-rag">Ⅳ · RAG 供料线</a></p>
+  <p class="sources">官方来源：<a href="https://github.com/open-webui/open-webui/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Open WebUI 许可原文 ↗</a><a href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener noreferrer">Cherry Studio ↗</a></p>
+</article>
 </div>
 </section>
+
 <footer>
-  <p><span class="sn">现场 v4 · 2026-11-26 快照。</span>本页按问题与工位组织代表项目；平台、框架、协议与模型许可分别判断。公开基准与厂商功能介绍不构成本页的性能排名。</p>
-  <p class="refs">官方来源就近列于条目；规范与文档会继续更新。旧版本记录见 <a href="progress.html">版本记录</a>。<a href="#top">返回页首 ↑</a></p>
-  <div class="build">FIELD SHEET v4 · 2026-11-26 · 6 STATIONS + DEV · 33 ENTRIES</div>
+  <p><span class="sn">现场 v5 · 2026-12-07 快照。</span>本页按工位与问题组织代表工具；硬件栈、框架、协议、托管平台与模型许可须分别判断。公开基准与厂商说明不构成本页的性能排名，合规提示亦不构成针对个案的正式法律意见。</p>
+  <p class="refs">官方来源就近列于条目；许可条款与文档会持续变更，上线前请核对原文。旧版本记录见 <a href="progress.html">版本记录</a>。<a href="#top">返回页首 ↑</a></p>
+  <div class="build">FIELD SHEET v5 · 2026-12-07 · 6 STATIONS + DEV · 44 ENTRIES</div>
 </footer>
 </main>
 <script>
 // Native fragment links work without JavaScript, preserve history, and support Enter.
-// Flash is only a progressive enhancement, including repeated clicks on the same link.
-function highlightTarget() {
-  const target = document.getElementById(location.hash.slice(1));
-  if (!target || !target.classList.contains('tool')) return;
+// Search, filtering, and flash highlights are progressive enhancements.
+const cards = [...document.querySelectorAll('.tool')];
+const sections = [...document.querySelectorAll('section.st')];
+const queryInput = document.getElementById('tool-q');
+const statusEl = document.getElementById('finder-status');
+const emptyEl = document.getElementById('finder-empty');
+const clearBtn = document.getElementById('finder-clear');
+const resetBtn = document.getElementById('finder-reset');
+const filterBtns = [...document.querySelectorAll('.pill[data-filter]')];
+let activeFilter = 'all';
+
+const cardIndex = cards.map(card => ({
+  el: card,
+  scope: card.dataset.scope || '',
+  legal: card.dataset.legal === '1',
+  text: `${card.textContent} ${card.dataset.tags || ''}`.toLowerCase().replace(/\s+/g, ' ')
+}));
+
+function applyFilters() {
+  const raw = queryInput.value.trim().toLowerCase();
+  const terms = raw ? raw.split(/\s+/).filter(Boolean) : [];
+  let visibleCount = 0;
+
+  for (const item of cardIndex) {
+    let ok = true;
+    if (activeFilter === 'legal') ok = item.legal;
+    else if (activeFilter !== 'all') ok = item.scope === activeFilter;
+    if (ok && terms.length) {
+      ok = terms.every(term => item.text.includes(term));
+    }
+    item.el.hidden = !ok;
+    if (ok) visibleCount++;
+  }
+
+  for (const sec of sections) {
+    const visibleInSec = sec.querySelectorAll('.tool:not([hidden])').length;
+    sec.hidden = visibleInSec === 0;
+  }
+
+  const isFiltered = activeFilter !== 'all' || terms.length > 0;
+  clearBtn.hidden = !isFiltered;
+  emptyEl.hidden = visibleCount > 0;
+  statusEl.innerHTML = `显示 <b>${visibleCount}</b> / ${cards.length} 条`;
+}
+
+function resetFilters() {
+  activeFilter = 'all';
+  queryInput.value = '';
+  filterBtns.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === 'all')));
+  applyFilters();
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeFilter = btn.dataset.filter;
+    filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    applyFilters();
+  });
+});
+
+queryInput.addEventListener('input', applyFilters);
+clearBtn.addEventListener('click', resetFilters);
+resetBtn.addEventListener('click', resetFilters);
+
+function revealAndHighlight(hash) {
+  const id = (hash || location.hash).replace(/^#/, '');
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (target.hidden || target.closest('section.st')?.hidden) {
+    resetFilters();
+    target.scrollIntoView({ behavior: 'auto', block: 'start' });
+  }
+  if (!target.classList.contains('tool')) return;
   target.classList.remove('flash');
   void target.offsetWidth;
   target.classList.add('flash');
 }
+
 document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', () => requestAnimationFrame(highlightTarget));
+  link.addEventListener('click', () => {
+    const href = link.getAttribute('href');
+    requestAnimationFrame(() => revealAndHighlight(href));
+  });
 });
-window.addEventListener('hashchange', highlightTarget);
-document.querySelectorAll('.tool').forEach(card => {
+window.addEventListener('hashchange', () => revealAndHighlight(location.hash));
+cards.forEach(card => {
   card.addEventListener('animationend', () => card.classList.remove('flash'));
 });
-highlightTarget();
+
+applyFilters();
+revealAndHighlight(location.hash);
+
 const snapshotAge = Date.now() - Date.parse(document.querySelector('.meta time').dateTime);
 document.getElementById('snapshot-warning').hidden = snapshotAge <= 90 * 86400000;
 </script>
