@@ -169,7 +169,7 @@ export default function Portal() {
       <footer id="method" className="guide-footer">
         <div>
           <strong>{siteName}</strong>
-          <span className="footer-meta">蓝图 v0.37 · 现场 v5 · 谱系 v8</span>
+          <span className="footer-meta">蓝图 v0.37 · 现场 v5 · 谱系 v9</span>
         </div>
         <nav aria-label="其他资料">
           <a href={url("progress.html#review-status")}>来源与核对日期</a>

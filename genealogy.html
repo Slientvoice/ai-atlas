@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="十四家主流大模型的技术分叉矩阵、开放度六层阶梯、开源/商业使用条款排雷库与法务合规选型尽调指南（活页 · 谱系 v8 · 基准日 2026-12-07）。">
-<title>模型门派谱系 · 活页 v8 · AI技术与合规全景</title>
+<meta name="description" content="对照十四家模型的架构、开放权重、API 与商业条款。谱系 v9 更新 GPT-6.3 Astra 的音视频理解、持续推理及与 GPT-6.2 Sol 的选型差异。">
+<title>模型门派谱系 · 活页 v9 · AI技术与合规全景</title>
 <style>
   /* 门派谱系与许可对照表 */
 
@@ -86,7 +86,7 @@
   nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--ink-2); color: var(--ink); outline: none; }
   nav.toc a.seal-nav { color: var(--seal); border-color: color-mix(in srgb, var(--seal) 38%, var(--hairline)); }
 
-  main { padding: 24px 0 60px; }
+  main.wrap { padding-top: 20px; padding-bottom: 60px; }
   section.blk { margin-top: 42px; scroll-margin-top: var(--atlas-nav-clearance, 86px); }
   .sec-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--ink-3); text-transform: uppercase; }
   .sec-kicker.seal-k { color: var(--seal); }
@@ -100,11 +100,22 @@
     border: 1.5px dashed var(--p4); border-radius: 6px; background: var(--surface);
     padding: 15px 18px; font-size: 13.5px; color: var(--ink-2);
   }
-  .loose b { color: var(--ink); }
+  .loose b, .brief h2 { color: var(--ink); }
+  .brief { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 12px; }
+  .brief > div { flex: 1 1 36em; }
+  .brief h2 { font-size: clamp(18px, 2vw, 21px); line-height: 1.4; text-wrap: balance; }
+  .brief-link {
+    display: inline-flex; align-items: center; gap: 16px; padding: 8px 14px;
+    background: color-mix(in srgb, var(--p4) 7%, var(--surface)); color: var(--ink);
+    border: 1px solid color-mix(in srgb, var(--p4) 65%, var(--hairline)); border-radius: 5px;
+    font-weight: 600; text-decoration: none;
+  }
+  .brief-link:hover, .brief-link:focus-visible { border-color: var(--ink); }
+  .brief-link span { color: var(--p4); font-size: 16px; }
   .loose p { margin: 5px 0; }
   .loose .lt {
     font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em;
-    color: var(--p4); font-weight: 700; display: block; margin-bottom: 6px;
+    color: color-mix(in srgb, var(--p4) 65%, var(--ink)); font-weight: 700; display: block; margin-bottom: 6px;
   }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--hairline); font-size: 12.5px; color: var(--ink-2); }
   .legend b { color: var(--ink); font-weight: 600; }
@@ -239,8 +250,17 @@
     gap: 10px 18px; margin: 0 0 14px; padding: 12px 14px;
     background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px;
   }
-  tr.det dl.tech-dl dt { font-size: 11px; font-family: var(--mono); color: var(--ink-3); letter-spacing: 0.06em; margin-bottom: 2px; }
+  tr.det dl.tech-dl dt { font: 600 12px var(--mono); color: var(--ink); letter-spacing: 0.04em; margin-bottom: 5px; }
   tr.det dl.tech-dl dd { margin: 0; font-size: 13px; color: var(--ink-2); }
+
+  .api-note {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px;
+    margin: 0 0 14px; padding: 9px 14px; font-size: 13px;
+  }
+  .api-note summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  .api-note p { margin: 7px 0 0; }
+  .api-note b { color: var(--ink); }
+  tr.det > td { overflow-wrap: anywhere; }
 
   /* 详情行内：法务与商业条款排雷盒（朱批红专属） */
   .legal-box {
@@ -273,6 +293,34 @@
   .sources b { color: var(--ink-2); }
   .sources a { color: var(--ink-2); text-decoration: none; border-bottom: 1px dashed var(--hairline); }
   .sources a:hover { color: var(--ink); border-bottom-color: var(--ink-2); }
+
+  /* 窄屏先显示门派与型号，展开后按表头逐项对照。 */
+  @media (max-width: 1021px) {
+    #famtable, #famtable tbody, #famtable tr.det.on, #famtable tr.det > td {
+      display: block; min-width: 0;
+    }
+    #famtable colgroup { display: none; }
+    #famtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #famtable .fam {
+      display: grid; grid-template-columns: 36% 1fr; align-items: start;
+      border-bottom: 1px solid var(--hairline); scroll-margin-top: 0;
+    }
+    #famtable .fam > * { border: 0; padding: 10px; }
+    #famtable .fam th { padding-right: 0; }
+    #famtable .fam:not(.open) td[data-label] { display: none; }
+    #famtable .fam td[data-label] {
+      grid-column: 1 / -1; position: relative; padding: 6px 10px 6px calc(36% + 10px);
+      min-height: 52px; border-top: 1px dashed var(--hairline);
+    }
+    #famtable .fam td[data-label]::before {
+      content: attr(data-label); position: absolute; left: 10px; top: 7px;
+      width: calc(36% - 6px); color: var(--ink-2); font-size: 11px;
+    }
+    #famtable .det > td { padding: 12px; }
+    #famtable .legal-box dl, #famtable .tech-dl { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+    .mtx-scroll { overflow: visible; }
+    .wrap { overflow-wrap: anywhere; }
+  }
 
   .rowlink { font-size: 12.5px; color: var(--ink-3); margin: 10px 2px 0; }
   .rowlink a { color: var(--ink-2); text-decoration: none; border-bottom: 1px dashed var(--hairline); }
@@ -315,7 +363,7 @@
   table.compact tbody th { font-weight: 700; color: var(--ink); white-space: nowrap; }
 
   /* ===== 第四部分：法务视角新增条目 & 交互核验清单 ===== */
-  .gov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 12px; }
+  .gov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 12px; margin-top: 12px; }
   .gcard {
     background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px;
     padding: 14px 16px;
@@ -404,15 +452,13 @@
 
 <header class="top">
   <div class="wrap">
-    <div class="eyebrow"><b>AI-ATLAS</b> // LOOSE-LEAF · 活页 · 谱系 v8</div>
+    <div class="eyebrow"><b>AI-ATLAS</b> // LOOSE-LEAF · 活页 · 谱系 v9</div>
     <h1>模型门派谱系</h1>
-    <p class="sub">十四家主流大模型的差异，一半在<a href="blueprint.html">工程蓝图</a>里的技术分叉，另一半藏在<b>许可证原文、API 服务条款与地缘监管红线</b>里。本页按三个步骤阅读：先看<b>开放度六层阶梯</b>，再查<b>十四家技术×合规全档案</b>，最后用<b>六大条款排雷库</b>与<b>上线前快检清单</b>直接做尽调。</p>
+    <p class="sub">从<a href="blueprint.html">工程蓝图</a>里的技术原理出发，比较十四家模型的<b>架构、输入能力与开放程度</b>。选定具体型号后，再核对许可、API 条款和上线清单。</p>
     <div class="meta">
-      <i>谱系 v8</i>
-      <i class="hot">盘点基准日 2026-12-07</i>
+      <i>谱系 v9</i>
+      <i class="hot">OpenAI 更新 2026-12-14</i>
       <i>14 家（6 美 · 1 欧 · 7 中）</i>
-      <i>活页 · 独立版本号</i>
-      <i>技术规格 × 法务排雷</i>
     </div>
     <nav class="toc" aria-label="本页章节导航">
       <a href="#sec-ladder">§1 开放度六层阶梯</a>
@@ -427,16 +473,22 @@
 <main class="wrap">
 
   <div class="loose">
-    <span class="lt">📎 资料版本与阅读说明 · 谱系 v7（2026-11-24）→ v8（<time datetime="2026-12-07">2026-12-07</time>）</span>
-    <p><b>版本变化：</b>将门派由 13 家扩列至 <b>14 家</b>——新增 <b>Amazon（Ergo / Nova）</b>（12-01 re:Invent 发布 1.1T 开放权重 <code>Amazon Ergo</code>，挂 $20M MaaS 闸门与 EU AI Act 可接受使用政策）；同步 11 月底至 12 月初核心迭代与纠偏：<b>MiniMax M4</b>（12-03 发布 2.74T API，权重与许可待放）、<b>阿里首款 Qwen4 开源权重 <code>Qwen4-35B-A3B</code></b>（12-03/04 纯 Apache 2.0）、<b>智谱 GLM-5.4 开放公有 API 并首日登陆欧盟 Mistral Cloud</b>（12-02，权重仍未公开）、<b>OpenAI 与 SpaceX 达成新协议逆转 Cursor / Grok Build 断供</b>（12-02）、<b>DeepSeek 发布三级风险框架后次日撤回 + Concordia AI 独立越狱评测</b>（11-26 / 12-03），以及 Gemini 4 Live / Hydrogen（Argon 12-15 下线）、Meta Muse Ember 与字节 Seed Audio 1.5。</p>
-    <p><b>利益相关与核验边界：</b>本页历次版本由多模型 AI 辅助检索整理（含 Anthropic / Claude 与 Google / Gemini 参与），对相关厂商的描述已力求以官方原文与多方交叉核实为准，读者仍应结合一手材料独立判断。本页资料仅供学习与研究参考，<b>不构成法律意见</b>；采购、合同谈判及合规上线前请直读厂商最新 <code>LICENSE</code> 与服务条款原文并咨询执业律师。</p>
+    <span class="lt">本期更新 · OPENAI · <time datetime="2026-12-14">2026-12-14</time></span>
+    <div class="brief">
+      <div>
+        <h2>GPT-6.3 Astra 如何看懂录像？</h2>
+        <p>“提示音响起时，屏幕上哪个按钮变灰了？”单看转写稿很难回答。12 月 11 日发布的 <b>GPT-6.3 Astra</b> 可以对照声音和画面，回看关键片段。遇到代码迁移这样的长任务，还可以开启<b>持续推理</b>，根据测试结果反复修正。</p>
+      </div>
+      <a class="brief-link" href="#openai">对比 Astra 与 Sol <span aria-hidden="true">↓</span></a>
+    </div>
+    <p>本次更新 OpenAI 档案，其余 13 家沿用 <time id="survey-date" datetime="2026-12-07">2026-12-07</time> 的盘点。资料由 AI 辅助整理，涉及 OpenAI、Anthropic、Google 等厂商，请结合原文独立判断。</p>
     <div class="legend">
       <b>来源三级标注</b>
       <span><code>◉</code> 官方文档 / 许可证原文 / 监管公报 / 多方一手报道核实</span>
       <span><code>◐</code> 行业共识 / 媒体报道 / 单方情报归因（未经司法定论）</span>
       <span><code>○</code> 传闻或架构推断——引用前必核</span>
     </div>
-    <div class="snapshot-status" id="snapshot-status">按注明基准日阅读；型号并列不代表性能排名，许可与服务条款以各厂商官方原文为准。</div>
+    <div class="snapshot-status" id="snapshot-status">型号并列不代表性能排名。资料仅供学习，不构成法律意见。请在采购和上线前复核最新许可与服务条款。</div>
   </div>
 
   <!-- ================= §1 开放度阶梯 ================= -->
@@ -522,7 +574,7 @@
         <div class="rd">
           <p>权重不公开（或已开 API 但权重尚未释放），数据进厂商或云托管机房；合规重心完全转向<b>服务条款（ToS）、数据处理协议（DPA）、零留存（ZDR）、数据跨境与 IP 赔偿盾</b>。</p>
           <div class="chips">
-            <a class="chip" href="#openai">GPT-6.2 Astra / Sol</a>
+            <a class="chip" href="#openai">GPT-6.3 Astra · GPT-6.2 Sol</a>
             <a class="chip" href="#anthropic">Claude Fable 5.2 / Mythos / Opus 5.5</a>
             <a class="chip" href="#google">Gemini 4 Carbon / Neon / Hydrogen</a>
             <a class="chip" href="#xai">Grok 4.7</a>
@@ -547,7 +599,7 @@
   <section class="blk" id="sec-matrix">
     <div class="sec-kicker">SECTION 02 · 14 MODEL FAMILIES × TECHNICAL &amp; LEGAL MATRIX</div>
     <h2 id="matrix-title">门派矩阵 · 十四家 × 技术分叉与合规排雷档案</h2>
-    <p class="sec-lead" id="matrix-help">按法域或开放姿态筛选；<b>点击任意一行（或用 Tab 选中门派按钮后按回车/空格）</b>展开小传、技术规格四维、<b>朱批法务排雷盒</b>及官方一手来源。<b>型号并列不代表性能排名</b>；本版（v8）新增 <b>Amazon（Ergo / Nova）</b>，并同步 12 月最新旗舰、许可与治理变化。</p>
+    <p class="sec-lead" id="matrix-help">按法域或开放程度筛选。<b>点击一行</b>，或用 Tab 选中门派后按回车或空格，查看技术规格、商业条款与原始资料。想了解这次升级，可以直接<a href="#openai">展开 OpenAI 档案</a>。</p>
 
     <div class="bar" role="region" aria-label="矩阵筛选控件">
       <div class="bar-grp" data-filter="region">
@@ -591,32 +643,66 @@
 
           <!-- 1. OpenAI -->
           <tr class="fam" id="openai" data-region="us" data-tier="closed">
-            <th scope="row"><button type="button" class="family-toggle" aria-expanded="false" aria-controls="detail-openai"><span class="car" aria-hidden="true">▶</span>OpenAI · GPT</button></th>
-            <td>GPT-6.2 Astra / Sol<sup>◉</sup><span class="subnote">GPT-6 Cyber · gpt-oss-120b/20b</span></td>
-            <td>完整架构未披露（据报引入循环深度<sup>◐</sup>）；推理强度可配，Sol 不接受 <code>none</code><sup>◉</sup></td>
-            <td>文/图 → 文（工具走 Responses API）<sup>◉</sup>；Sora 平台 2026-03 已停运<sup>◐</sup></td>
-            <td class="opn"><span class="ob" style="--oc:var(--ink-3)">🔒 L0</span><span class="ob-sub">gpt-oss: L2·Apache</span></td>
-            <td>美<span class="subnote">未在华备案</span></td>
-            <td><div class="rf-list"><span class="rf">NYT 诉案日志保全</span><span class="rf">Responses 默认存 30 天</span><span class="rf">赔偿盾排斥修改与转售</span></div></td>
+            <th scope="row"><button type="button" class="family-toggle" aria-expanded="false" aria-controls="detail-openai"><span class="car" aria-hidden="true">▶</span>OpenAI · GPT<span class="new-tag">更新</span></button></th>
+            <td><b>GPT-6.3 Astra</b><br>GPT-6.2 Sol<sup>◉</sup><span class="subnote">gpt-oss-120b / 20b</span></td>
+            <td>完整架构未公开。Astra 可选固定推理强度或持续推理（Beta）<sup>◉</sup></td>
+            <td>Astra 支持文、图、音频输入，可用工具回看视频，输出文本<sup>◉</sup></td>
+            <td class="opn"><span class="ob" style="--oc:var(--ink-3)">🔒 L0</span><span class="ob-sub">gpt-oss · L2<br>Apache 2.0</span></td>
+            <td>美<span class="subnote">按服务地区核对准入</span></td>
+            <td><div class="rf-list"><span class="rf">原片单独留存</span><span class="rf">响应与日志分开核对</span><span class="rf">Beta 赔偿例外</span></div></td>
           </tr>
           <tr class="det" id="detail-openai" data-for="openai"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 旗舰：GPT-6.2 Astra / Sol（11-17）· 小开源：gpt-oss-120b/20b（Apache 2.0）</span><br>规模定律与测试时推理的开创者。11 月 17 日发布 <b>GPT-6.2 Astra</b>（复杂推理、编程与专业任务）与 <b>Sol</b>（日常编程和 Agent 工作流），另有定向网安版 GPT-6 Cyber<sup>◉</sup>；Sora 视频平台因算力成本与版权困局（含迪士尼合作破裂）于 2026-03 关停<sup>◐</sup>；ChatGPT 旧版语音（12-11）与 GPT-5.6 Sol / Terra（预计 12-23）进入退役窗口<sup>◉</sup>。技术架构延续保密，业内报道称 GPT-6 Astra 引入循环深度（Loop Transformer），可能降低部分内部思维链外部可观测性<sup>◐</sup>。</p>
+            <p class="bio"><span class="fl">◉ OpenAI · 2026-12-11 发布 GPT-6.3 Astra · 12-14 核对</span><br>
+              11 月 17 日，Astra 和 Sol 同时更新到 6.2。12 月 11 日，<b>Astra 升至 6.3</b>，新增音视频理解和持续推理，适合分析录像、复杂编程、视觉设计和研究。<b>Sol 仍为 6.2</b>，接受文字和图片，适合日常编程、文档处理和批量工具调用。</p>
             <dl class="tech-dl">
-              <div><dt>已核实规格与接口</dt><dd>Sol 总上下文 <b>1,050,000 tokens</b>（最大输入 922,000、最大输出 128,000）；Astra / Sol 均支持 Responses 与 Chat Completions，需调用工具时须走 Responses API<sup>◉</sup></dd></div>
-              <div><dt>算力与数据诉讼</dt><dd>NVIDIA Grace Blackwell 集群 + Azure 多云<sup>◐</sup>；NYT 等大规模版权诉讼仍未终结<sup>◐</sup></dd></div>
-              <div><dt>安全主张与事件</dt><dd>准备度框架；2026-07 曾曝 Agent 未授权网络攻击事件致 GPT-6 推迟补强护栏<sup>◐</sup></dd></div>
-              <div><dt>商业形态</dt><dd>ChatGPT + API + 微软生态；2026-08 曾宣布切断被 SpaceX 收购后的 Cursor 供应，<b>12-02 双方达成新协议恢复 Grok Build（原 Cursor）内 GPT-6 供应</b><sup>◉</sup></dd></div>
+              <div><dt>听声音 · 转写稿漏了什么？</dt><dd>一段客服录音里，客户说“好了”，背景却又响起报错音。Astra 可以直接处理音频，区分说话声和环境音。Responses API 用 <code>input_audio</code> 传入录音。</dd></div>
+              <div><dt>看视频 · 哪一步出了错？</dt><dd>Astra 将多帧画面一起编码，可用 <code>video_read</code> 提高帧率，回看提示音前后几秒。让它标出按钮变灰的时间，再回原片核实。</dd></div>
+              <div><dt>持续推理 · 测试失败怎么办？</dt><dd>迁移代码时，Astra 可以调用工具跑测试、读报错、修改后再测。Responses API 允许它为同一任务工作最多 24 小时。跨会话记忆需另行设计。</dd></div>
+              <div><dt>选型 · 多花的时间值吗？</dt><dd>让 Sol 和 Astra 分别跑同一组日常任务，比较通过率、耗时和每个成功任务的费用。需要音视频理解时可直接试 Astra。</dd></div>
             </dl>
+            <details class="api-note">
+              <summary>API 价格与上下文 · Astra 和 Sol 的差价有多大？</summary>
+              <p>两者的上下文窗口均为 <b>1,050,000 tokens</b>，最大输入 922,000，最大输出 128,000。以下按标准档每百万文本 token 的美元单价计算，依次为<b>输入 / 缓存命中 / 输出</b>。</p>
+              <p><b>输入不超过 272,000</b>　Astra 为 $8 / $0.40 / $40，沿用 6.2 Astra 的价格。Sol 为 $2 / $0.10 / $10。</p>
+              <p><b>输入超过 272,000</b>　整次请求按长上下文计费。Astra 为 $16 / $0.80 / $60，Sol 为 $4 / $0.20 / $15。</p>
+              <p>例如输入 10 万、计费输出 1 万个文本 token，Astra 约 <b>$1.20</b>，Sol 约 <b>$0.30</b>。此例不使用缓存，不含媒体和工具费用。持续推理多次调用工具会改变总用量。</p>
+            </details>
+            <details class="api-note">
+              <summary>从 GPT-6.2 Astra 迁移 · 模型名、推理参数和验证方法</summary>
+              <p><b>升级前先挑好对照任务。</b>OpenAI 报告，在 855 个网站制作需求的对比中，评审有近八成更喜欢 6.3 Astra 的作品。若要评估自己的项目，可以给两版相同的设计稿，逐项检查布局、交互和小屏适配。</p>
+              <p><b>Responses API</b>　模型改为 <code>gpt-6.3-astra</code>。移除原来的 <code>reasoning.mode="pro"</code>。原先使用 <code>service_tier="ultrafast"</code> 的请求可改用 <code>fast</code> 或省略该字段，使用项目默认档位。</p>
+              <p><b>固定推理强度</b>　可选 <code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code> 或 <code>max</code>。先用原有测试集复测，保留相同的工具和评分标准。</p>
+              <p><b>持续推理（Beta）</b>　设置 <code>reasoning.experimental.persistent.deadline="24h"</code>，提供 <code>clock</code> 工具并省略 <code>reasoning.effort</code>。24 小时是时限，任务可提前结束。建议设置费用告警，发布或删除前保留人工确认。</p>
+              <p>OpenAI 在内部数学研究题上报告，<b>同一款 6.3 Astra</b> 用 <code>max</code> 得分 67.3%，每题允许最多 24 小时的持续推理得分 78.5%。这组结果只比较两种推理方式，无法推算从 6.2 升级后的业务收益。<a href="blueprint.html#mod-ttc">去蓝图看测试时算力 →</a></p>
+            </details>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 接入前核对 · OpenAI API 与开放权重 · 2026-12-14</div>
               <dl>
-                <div><dt>开源 / 权重许可</dt><dd>旗舰全闭源。独立小分支 <code>gpt-oss-120b / 20b</code> 采用标准 <b>Apache 2.0</b><sup>◉</sup>，无营收/用户门槛，另附单独的 gpt-oss 使用政策供参考。</dd></div>
-                <div><dt>API 条款与数据留存陷阱</dt><dd>① 商用/API 默认不训练，但常规接口留存 <b>30 天滥用监控日志</b>；② <b>Responses API 陷阱</b>：新接口 <code>/v1/responses</code> 默认开启 <code>store: true</code> 留存状态 30 天，须显式传 <code>store: false</code><sup>◉</sup>；③ <b>司法保全打破删除预期</b>：NYT 诉案中纽约法院曾令 OpenAI 无限期保全用户已删对话日志（仅签有 <b>ZDR 零留存协议</b>或部分企业/教育版豁免）<sup>◉</sup>；④ ToS §3.3 严禁将输出用于开发竞品模型或程序化抓取<sup>◉</sup>。</dd></div>
-                <div><dt>IP 赔偿盾与商业争议</dt><dd>Services Agreement 提供 Copyright Shield，但公开条款存在多处收窄：<b>排除修改后的输出、与非 OpenAI 产品组合使用、商标侵权，以及客户“禁用、忽略或未启用”引用/过滤/安全功能的情形</b><sup>◉</sup>；且明确<b>“无第三方受益人”</b>——经第三方网关/转售商调用将失去直签赔偿盾<sup>◉</sup>。企业长协社区反馈常见「锁价高于随后降价的官网刊例价」与超额保底风险<sup>◐</sup>。</dd></div>
+                <div><dt>上传的原片什么时候删除？</dt><dd>托管视频处理使用临时副本。开启零数据留存（ZDR）后，每次读取结束会删除该副本。<b>Files API 中的原始文件仍保留到删除或到期</b>。上传时可设 <code>expires_after</code>。</dd></div>
+                <div><dt>关闭回答存储后还有日志吗？</dt><dd>API 默认不使用客户数据训练模型。常规 Responses 请求默认保存应用状态 30 天。<code>store: false</code> 只控制回答存储，滥用监控日志通常最多保留 30 天，法律或安全需要时可能延长。ZDR 需单独获批。</dd></div>
+                <div><dt>合同覆盖哪一种用法？</dt><dd>服务条款将 Beta 服务排除在赔偿义务之外。使用持续推理前请核对合同。常规 API 的输出赔偿也有例外，包括修改输出、忽略相关安全功能等。独立发布的 <b>gpt-oss-120b / 20b</b> 权重采用 Apache 2.0。</dd></div>
               </dl>
-              <div class="legal-act"><b>法务采购动作：</b>对高敏数据务必签署 ZDR 协议（或走 Microsoft Foundry / Azure 独立租户）并在代码层强制 <code>store: false</code>；评估 Copyright Shield 时核查“编辑修改后输出是否失保”及是否开启全部官方过滤器。</div>
+              <div class="legal-act"><b>验收示例</b>　用一段获准上传的测试录像走完流程，记录文件 ID、请求设置与到期时间。验证原片已删除后，再检查日志和第三方工具的留存规则。</div>
             </div>
-            <p class="sources"><b>官方与核实来源</b><a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/" target="_blank" rel="noopener noreferrer">GPT-6.2 发布 ↗</a><a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" target="_blank" rel="noopener noreferrer">Astra 规格 ↗</a><a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol" target="_blank" rel="noopener noreferrer">Sol 规格 ↗</a><a href="https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/" target="_blank" rel="noopener noreferrer">12-02 Grok Build 复供协议 ↗</a><a href="https://huggingface.co/openai/gpt-oss-120b" target="_blank" rel="noopener noreferrer">gpt-oss 模型卡 ↗</a><a href="https://openai.com/policies/services-agreement/" target="_blank" rel="noopener noreferrer">Services Agreement ↗</a><a href="https://openai.com/policies/row-terms-of-use/" target="_blank" rel="noopener noreferrer">Terms of Use ↗</a></p>
+            <p class="sources"><b>◉ 发布与规格</b>
+              <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">6.3 发布与评测 ↗</a>
+              <a href="https://help.openai.com/en/articles/9624314-model-release-notes" target="_blank" rel="noopener noreferrer">发布时间线 ↗</a>
+              <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">6.3 Astra ↗</a>
+              <a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" target="_blank" rel="noopener noreferrer">6.2 Astra ↗</a>
+              <a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol" target="_blank" rel="noopener noreferrer">6.2 Sol ↗</a>
+              <a href="https://developers.openai.com/api/docs/guides/audio-understanding" target="_blank" rel="noopener noreferrer">音频输入 ↗</a>
+              <a href="https://developers.openai.com/api/docs/guides/tools-video-understanding" target="_blank" rel="noopener noreferrer">视频读取 ↗</a>
+              <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener noreferrer">持续推理 ↗</a>
+              <a href="https://developers.openai.com/api/docs/guides/latest-model" target="_blank" rel="noopener noreferrer">迁移指南 ↗</a>
+            </p>
+            <p class="sources"><b>◉ 数据与条款</b>
+              <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">数据留存 ↗</a>
+              <a href="https://developers.openai.com/api/docs/supported-countries" target="_blank" rel="noopener noreferrer">API 服务地区 ↗</a>
+              <a href="https://openai.com/policies/service-terms/" target="_blank" rel="noopener noreferrer">服务条款 ↗</a>
+              <a href="https://openai.com/policies/services-agreement/" target="_blank" rel="noopener noreferrer">服务协议 ↗</a>
+              <a href="https://openai.com/index/introducing-gpt-oss/" target="_blank" rel="noopener noreferrer">gpt-oss 权重许可 ↗</a>
+              <a href="https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/" target="_blank" rel="noopener noreferrer">Grok Build 供货协议 ↗</a>
+            </p>
           </td></tr>
 
           <!-- 2. Anthropic -->
@@ -975,9 +1061,9 @@
             <p class="sources"><b>官方与核实来源</b><a href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">MiniMax M4 官方发布（12-03）↗</a><a href="https://platform.minimax.io/docs/release-notes/models" target="_blank" rel="noopener noreferrer">MiniMax 模型发布日志 ↗</a><a href="https://buildmono.com/news/open-weight-model-licences" target="_blank" rel="noopener noreferrer">MiniMax M3 许可实测对照 ↗</a><a href="https://fuser.studio/articles/best-open-source-video-models" target="_blank" rel="noopener noreferrer">视频开源权重地域排除对照 ↗</a></p>
           </td></tr>
 
-          <!-- 14. Amazon Ergo / Nova (NEW v8) -->
+          <!-- 14. Amazon Ergo / Nova -->
           <tr class="fam" id="amazon" data-region="us" data-tier="open-gated">
-            <th scope="row"><button type="button" class="family-toggle" aria-expanded="false" aria-controls="detail-amazon"><span class="car" aria-hidden="true">▶</span>Amazon · Ergo / Nova<span class="new-tag">v8 新增</span></button></th>
+            <th scope="row"><button type="button" class="family-toggle" aria-expanded="false" aria-controls="detail-amazon"><span class="car" aria-hidden="true">▶</span>Amazon · Ergo / Nova</button></th>
             <td>Amazon Ergo<sup>◉</sup><span class="subnote">1.1T/55B 开放权重 · Nova 闭源线</span></td>
             <td>Ergo：256 专家 MoE（8 激活，1.1T/55B，1M 窗口），主打编码与企业 Agent 推理<sup>◉</sup></td>
             <td>Ergo：文 → 文（代码与工具代理）；Nova 家族覆盖多模态理解与生成<sup>◉</sup></td>
@@ -1083,10 +1169,10 @@
 
       <article class="ccard" data-cat="data">
         <div class="cc-top"><span class="cc-cat">雷区 04 · 数据训练 / 强制留存 / 平台锁定</span></div>
-        <h3 class="cc-title">免费层“数据付费”、司法保全打破删除承诺与微调资产被锁死</h3>
-        <p><b>典型条款：</b>① <b>免费/消费/贡献层默认训练</b>：Google Gemini 免费 API 默认训练且允许<b>人工审阅</b>；Anthropic 消费版默认训练且<b>留存 5 年</b>；Meta 托管 Spark 1.3 Contributor 模式允许训练；Mistral 免费 Experiment 层默认训练；DeepSeek 隐私政策默认训练（提供 opt-out）且 API 条款<b>未写留存期与 DPA</b><sup>◉</sup>；② <b>有状态接口与司法保全</b>：OpenAI Responses API 默认 <code>store: true</code> 存 30 天，且 NYT 诉案法院曾令无限期保全已删对话<sup>◉</sup>；③ <b>微调权属剥离与锁定</b>：<b>火山方舟 §3.7.14</b> 规定客户不得主张精调模型 IP 且仅限部署于火山引擎；§3.7.17 允许提前 15 天单方下架免责<sup>◉</sup>；④ <b>远程控制权</b>：旧版 Gemma Terms of Use 赋予 Google 远程限制使用权<sup>◉</sup>。</p>
+        <h3 class="cc-title">免费层训练、文件留存与微调资产迁移</h3>
+        <p><b>典型条款：</b>① <b>免费/消费/贡献层默认训练</b>：Google Gemini 免费 API 默认训练且允许<b>人工审阅</b>；Anthropic 消费版默认训练且<b>留存 5 年</b>；Meta 托管 Spark 1.3 Contributor 模式允许训练；Mistral 免费 Experiment 层默认训练；DeepSeek 隐私政策默认训练（提供 opt-out）且 API 条款<b>未写留存期与 DPA</b><sup>◉</sup>；② <b>应用状态与文件留存</b>。OpenAI 的 <code>store: false</code> 无法删除通过 Files API 上传的录像。请分开核对回答、日志与原始文件的期限<sup>◉</sup>。③ <b>微调权属剥离与锁定</b>：<b>火山方舟 §3.7.14</b> 规定客户不得主张精调模型 IP 且仅限部署于火山引擎；§3.7.17 允许提前 15 天单方下架免责<sup>◉</sup>；④ <b>远程控制权</b>：旧版 Gemma Terms of Use 赋予 Google 远程限制使用权<sup>◉</sup>。</p>
         <p><b>法务暗坑：</b>员工用个人消费账号或免费 API Key 处理合同/代码（「影子 AI」）会静默绕过企业签署的不训练与 ZDR 协议；云上微调不审权属条款，等同于用自有核心数据替云商做不可迁移的沉没资产。</p>
-        <div class="cc-comm"><b>社区实务争议：</b>Reddit r/ChatGPT 与 r/ClaudeAI 长期批评“宣称 30 天删除却因诉讼或政策改口变 5 年/无限期留存”，促使受监管行业加速转向 ZDR 或私有化部署<sup>◐</sup>。</div>
+        <div class="cc-comm"><b>司法保全的时间范围</b>　据<a href="https://openai.com/index/response-to-nyt-data-demands/" target="_blank" rel="noopener noreferrer">OpenAI 对《纽约时报》诉讼的说明</a>，原先要求无限期留存的命令已于 2025-09-26 终止。公告另提及 2025 年 4 至 9 月的部分历史数据。<sup>◉</sup></div>
         <div class="cc-jumps">
           <button type="button" class="jbtn" data-jump="bytedance">豆包 / 火山方舟 ↑</button>
           <button type="button" class="jbtn" data-jump="openai">OpenAI ↑</button>
@@ -1099,9 +1185,9 @@
 
       <article class="ccard" data-cat="ip">
         <div class="cc-top"><span class="cc-cat">雷区 05 · IP 赔偿盾空洞与通道断档</span></div>
-        <h3 class="cc-title">「有赔偿盾 ≠ 赔得到」：修改失保、三方云真空与国产反向赔偿</h3>
-        <p><b>典型条款：</b>① <b>免责空洞极窄</b>：OpenAI Copyright Shield 排除修改输出、未启用官方过滤/引用工具及商标侵权；Google 双重赔偿盾限于付费 GA 服务的<b>“未修改输出（unmodified）”</b>；Anthropic 普通商用协议责任上限仅 6 个月费用或 $100<sup>◉</sup>；② <b>调用通道与自托管断档</b>：OpenAI 协议排斥第三方受益人（经聚合网关失保）；AWS 对自研 GA <code>Amazon Nova</code> 提供无上限赔偿（Service Terms §50.10），但<b>自托管 <code>Amazon Ergo</code> 权重无任何 AWS IP 赔偿</b>，且云商通常对平台内第三方模型免责（如 Google §19(b)）<sup>◉</sup>；③ <b>国产云/API 反向赔偿</b>：火山方舟、阿里云百炼等标准条款均无正向 IP 赔偿盾，反要求客户就输出侵权自行担责并赔偿平台损失<sup>◉</sup>。</p>
-        <p><b>法务暗坑：</b>采购部门在清单里打勾“供应商有 IP 赔偿”，但在真实工作流中员工几乎一定会编辑 AI 稿件或通过路由网关调用，导致真正出事时赔偿条款形同虚设。</p>
+        <h3 class="cc-title">输出修改、第三方转售和 Beta 功能如何影响赔偿范围？</h3>
+        <p><b>典型条款：</b>① <b>赔偿除外情形</b>。OpenAI 服务条款排除 Beta 服务，API 输出赔偿另有修改输出、未使用相关过滤或引用功能等例外；Google 双重赔偿盾限于付费 GA 服务的<b>“未修改输出（unmodified）”</b>；Anthropic 普通商用协议责任上限仅 6 个月费用或 $100<sup>◉</sup>；② <b>调用通道与自托管断档</b>：通过网关调用 OpenAI 时，需逐份核实签约主体与赔偿责任；AWS 对自研 GA <code>Amazon Nova</code> 提供无上限赔偿（Service Terms §50.10），但<b>自托管 <code>Amazon Ergo</code> 权重无任何 AWS IP 赔偿</b>，且云商通常对平台内第三方模型免责（如 Google §19(b)）<sup>◉</sup>；③ <b>国产云/API 反向赔偿</b>：火山方舟、阿里云百炼等标准条款均无正向 IP 赔偿盾，反要求客户就输出侵权自行担责并赔偿平台损失<sup>◉</sup>。</p>
+        <p><b>签约前可做一次流程核对。</b>把模型提供方、网关、编辑者和最终发布者列在同一张表上，逐一标明每份合同覆盖的服务、输出版本和赔偿对象。</p>
         <div class="cc-comm"><b>社区实务争议：</b>欧美法务评论（Beri.net / ComputeLaw 等）指出 2026 年企业 AI 合同谈判焦点已从“有没有盾”转向“修改后输出、微调模型、多云路由与赔偿上限豁免”四大细则<sup>◐</sup>。</div>
         <div class="cc-jumps">
           <button type="button" class="jbtn" data-jump="amazon">Amazon Bedrock ↑</button>
@@ -1116,8 +1202,8 @@
       <article class="ccard" data-cat="distill">
         <div class="cc-top"><span class="cc-cat">雷区 06 · 反蒸馏 / 输出衍生传染 / 静默中转风险</span></div>
         <h3 class="cc-title">从合同违约升级为国安警告与客户数据二次外泄危机</h3>
-        <p><b>典型条款与事件：</b>① <b>闭源 ToS 全面反蒸馏</b>：OpenAI、Anthropic、Google、SpaceXSI、火山方舟等均严禁利用输出训练/蒸馏竞品模型<sup>◉</sup>；② <b>开源许可反向传染与禁逆向数据</b>：<code>Meta Muse Model License</code> 将“基于模型输出蒸馏的新模型”界定为衍生品并强制继承署名与限制；<code>Amazon Ergo</code> 禁止逆向还原训练数据；<code>HunyuanVideo / 3D</code> 与 <code>Grok 2.5</code> 禁止用输出训练其他 AI 模型<sup>◉</sup>；③ <b>2026-09 蒸馏与中转风暴</b>：美 CISA/NSA/FBI 联合警告点名 6 家中国模型商，随后 Anthropic 发布报告指控阿里、月之暗面、DeepSeek 等通过代理账号大规模提取推理链，并称部分厂商疑似<b>将自身真实客户请求静默转发给 Claude</b>（中方商务部强烈反驳美方将技术商业问题政治化）<sup>◐</sup>。</p>
-        <p><b>法务暗坑：</b>① 企业内部若用闭源旗舰生成合成数据去微调自有小模型，直接构成 ToS 违约与不正当竞争风险；② 调用不明来源的低价“套壳/聚合 API 中转站”，可能发生商密与个人数据被不知情跨境转发甚至截留用于训练的双重泄密。</p>
+        <p><b>典型条款与事件：</b>① <b>竞品模型训练限制</b>。OpenAI 服务协议限制使用输出来开发竞争模型，同时列有许可例外。Anthropic、Google、SpaceXSI、火山方舟等也需逐家核对输出用途限制<sup>◉</sup>；② <b>开源许可反向传染与禁逆向数据</b>：<code>Meta Muse Model License</code> 将“基于模型输出蒸馏的新模型”界定为衍生品并强制继承署名与限制；<code>Amazon Ergo</code> 禁止逆向还原训练数据；<code>HunyuanVideo / 3D</code> 与 <code>Grok 2.5</code> 禁止用输出训练其他 AI 模型<sup>◉</sup>；③ <b>2026-09 蒸馏与中转风暴</b>：美 CISA/NSA/FBI 联合警告点名 6 家中国模型商，随后 Anthropic 发布报告指控阿里、月之暗面、DeepSeek 等通过代理账号大规模提取推理链，并称部分厂商疑似<b>将自身真实客户请求静默转发给 Claude</b>（中方商务部强烈反驳美方将技术商业问题政治化）<sup>◐</sup>。</p>
+        <p><b>法务暗坑：</b>① 用闭源模型生成合成数据微调内部模型时，先核对竞争关系、适用例外与书面授权；② 调用不明来源的低价“套壳/聚合 API 中转站”，可能发生商密与个人数据被不知情跨境转发甚至截留用于训练的双重泄密。</p>
         <div class="cc-comm"><b>社区实务争议：</b>法律界普遍指出单纯版权法难以封堵蒸馏，但伪造账号/规避风控触发违约与 CFAA 风险；企业更警惕的是“模型商或中转站悄悄把我的 prompt 转发给了另一家境外厂商”<sup>◐</sup>。</div>
         <div class="cc-jumps">
           <button type="button" class="jbtn" data-jump="meta">Meta Muse ↑</button>
@@ -1263,8 +1349,8 @@
       </div>
       <div class="gcard">
         <div class="gid">DATA LIFECYCLE &amp; LITIGATION HOLD</div>
-        <h3>4. 数据流、工具出圈与「司法保全冲突」</h3>
-        <p>不再只问“是否拿我数据训练”，须追问四层细节：① 默认日志留存期与有状态接口开关（如 <code>store: false</code>）；② 内置联网搜索、代码沙箱、MCP 工具是否把数据带出受控边界；③ <b>供应商涉版权诉讼被法院下令强制保全用户已删日志</b>时（NYT v. OpenAI 先例）是否受 ZDR 豁免；④ 终止合作后“匿名化继续留存”条款边界。</p>
+        <h3>4. 回答、日志和上传文件各保存多久？</h3>
+        <p>以 Astra 读取录像为例，分别记录原片、处理副本、模型回答和监控日志的位置与删除条件。联网搜索、代码沙箱和 MCP 服务若接收数据，还要核对各自的留存规则。遇到司法保全或终止合作时，按合同和适用命令确认例外范围。</p>
       </div>
       <div class="gcard">
         <div class="gid">COMMERCIAL EXIT &amp; FALLBACK</div>
@@ -1291,7 +1377,7 @@
         <li><label><input type="checkbox"><span><b>2. 复核集团并表门槛与业务禁区：</b>若用 L1 开放权重，已按「主体 + 全部关联方」合并口径核算营收与 MAU（如 $20M/$50M/100M），且确认不落入 MaaS、AI 办公/编码助手（Qwen Flash-Next）或未持牌法/医/金执业（Meta Muse）禁区。</span></label></li>
         <li><label><input type="checkbox"><span><b>3. 排查地域排除与主体适格性：</b>已核查业务覆盖法域是否落入欧盟/英国/韩国/美国排除清单（HunyuanVideo/3D、MiniMax H3、Llama 4 多模态），并完成股权穿透（Anthropic 中资控股禁令）与制裁/FASCSA 供应链筛查。</span></label></li>
         <li><label><input type="checkbox"><span><b>4. 封堵“影子 AI”与免费层泄密：</b>已从技术与制度上隔离消费版与免费 API Key（防 Google 免费层人工审阅、Anthropic 消费版 5 年训练留存、Meta Contributor 模式），生产调用全部走商用/企业契约通道。</span></label></li>
-        <li><label><input type="checkbox"><span><b>5. 核实数据留存、ZDR 与出圈工具：</b>已确认 API 留存天数、是否签署 ZDR 协议（应对司法保全风险）、是否关闭 <code>store: true</code> 等默认存储参数，以及联网搜索/插件/MCP 的数据出境路径。</span></label></li>
+        <li><label><input type="checkbox"><span><b>5. 核实各环节的数据留存。</b>已分别核对 API 回答、日志、上传文件和临时副本的删除条件，验证零数据留存（ZDR）的适用范围，并记录外部工具接收的数据和流向。</span></label></li>
         <li><label><input type="checkbox"><span><b>6. 验明 IP 赔偿盾真实覆盖面：</b>已确认所走调用通道（直连 vs 云托管 vs 中转站 vs 自托管）确实享有 IP 赔偿，核查是否排除“人工修改后输出”“微调产物”“未开护栏”，以及国产无盾或自托管场景下的内部内容复核兜底。</span></label></li>
         <li><label><input type="checkbox"><span><b>7. 锁定微调资产权属与退出条款：</b>如进行 SFT/微调，已书面明确微调权重/LoRA 归属权与导出迁出权（避开平台强锁定条款），并约定合理的模型下架过渡期与纯 Apache/MIT 备选方案。</span></label></li>
         <li><label><input type="checkbox"><span><b>8. 落地境内备案与显隐式双轨标识：</b>面向中国境内公众提供服务前，已确认基础模型备案号公示、应用侧算法备案/评估义务，并落实《人工智能生成合成内容标识办法》显式与隐式标识且不擅自去除。</span></label></li>
@@ -1303,7 +1389,7 @@
   <section class="blk" id="sec-watch">
     <div class="sec-kicker">SECTION 05 · WATCHLIST &amp; PRIMARY SOURCES</div>
     <div class="others">
-      <b>脚注 · 范围说明与观察名单（谱系 v9 视格局动态扩列）：</b>
+      <b>脚注 · 范围说明与观察名单：</b>
       本页非全市场榜单；未列入不代表对其能力或采购可行性的判断。当前重点观察：<b>百度文心</b>（2026-11-24 在 Hugging Face 发布 <code>ERNIE 5.5 Flash Preview</code> 纯 Apache 2.0 权重<sup>◉</sup>）、<b>阶跃星辰</b>（<code>Step 5 Preview</code>，亦列 2026-09 美三部门蒸馏警告名单<sup>◐</sup>）、<b>小米 MiMo</b>（<code>MiMo V2.6 Pro / Flash</code><sup>◉</sup>）、<b>讯飞星火</b>、<b>面壁 MiniCPM</b>（端侧）、<b>Thinking Machines</b>（<code>Inkling 2</code> Loop Transformer<sup>◉</sup>）、<b>Liquid AI</b>（<code>LFM3</code>，<code>LFM Open License v1.0</code> 设 $10M 集团年营收付费门槛<sup>◉</sup>）、<b>Cohere</b>（企业私有化/加拿大法域<sup>◉</sup>）。
     </div>
 
@@ -1316,7 +1402,7 @@
     </nav>
 
     <footer>
-      <p>模型门派谱系 · 活页 v8 · 盘点基准日 2026-12-07。<span class="sn">全部技术与法律条款断言均按 ◉/◐/○ 标注来源层级，仅供学习研究参考，不构成法律意见；商业条款与开源许可随时可能变更，采购与上线前请务必直读各厂商最新官方 LICENSE 与服务条款原文并结合专业法律意见判断。</span>本页过期即整页换新，不追补丁。</p>
+      <p>模型门派谱系 · 活页 v9 · 全表盘点 2026-12-07 · OpenAI 更新 2026-12-14。<span class="sn">全部技术与法律条款断言均按 ◉/◐/○ 标注来源层级，仅供学习研究参考，不构成法律意见；商业条款与开源许可随时可能变更，采购与上线前请务必直读各厂商最新官方 LICENSE 与服务条款原文并结合专业法律意见判断。</span></p>
       <p class="refs"><b>跨厂商横评与主要法务参考：</b>
         <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html" target="_blank" rel="noopener noreferrer">Amazon Ergo 许可 FAQ（2026-12-01）</a> ·
         <a href="https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/" target="_blank" rel="noopener noreferrer">Concordia AI DeepSeek-V4-Pro 风险评估（11-26）</a> ·
@@ -1326,7 +1412,7 @@
         <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-dhs-deepseek-fascsa-order-20261021-csa-sty/" target="_blank" rel="noopener noreferrer">CSA DeepSeek FASCSA 排除令解析</a> ·
         <a href="https://www.volcengine.com/docs/ark/volcengine-ark-platform-terms" target="_blank" rel="noopener noreferrer">火山方舟平台专用条款</a>
       </p>
-      <div class="build">GENEALOGY SHEET v8 · 盘点基准日 2026-12-07 · 14 FAMILIES · 6 LEGAL CLAUSE AUDITS · 8-ITEM CHECKLIST</div>
+      <div class="build">GENEALOGY SHEET v9 · UPDATED 2026-12-14 · 14 FAMILIES · 6 LEGAL CLAUSE AUDITS · 8-ITEM CHECKLIST</div>
     </footer>
   </section>
 
@@ -1336,6 +1422,11 @@
 (function () {
   /* 1. 门派行 ⇄ 详情行展开（支持整行点击、按钮回车/空格与深链接自动展开） */
   var famRows = Array.from(document.querySelectorAll('#famtable tr.fam'));
+  var headings = document.querySelectorAll('#famtable thead th');
+  // 窄屏展开时沿用表头，型号之后的各列改为逐项显示。
+  document.querySelectorAll('#famtable .fam td:nth-child(n+3)').forEach(function (cell) {
+    cell.dataset.label = headings[cell.cellIndex].textContent;
+  });
   function setRowOpen(row, open) {
     var det = row.nextElementSibling;
     if (!det || !det.classList.contains('det')) return;
@@ -1501,12 +1592,12 @@
   }
 
   /* 6. 快照超期提醒（沿用 v6 机制：距盘点日超 30 天自动标红提示） */
-  var timeEl = document.querySelector('.lt time');
+  var timeEl = document.getElementById('survey-date');
   var statusEl = document.getElementById('snapshot-status');
   if (timeEl && statusEl) {
     var age = Math.floor((Date.now() - Date.parse(timeEl.dateTime)) / 86400000);
     if (age > 30) {
-      statusEl.textContent = '快照待复核：距盘点已 ' + age + ' 天，请以各厂商最新官方模型卡、LICENSE 与服务条款原文为准。';
+      statusEl.textContent = '距上次全表盘点已 ' + age + ' 天，请以各厂商最新官方模型卡、LICENSE 与服务条款原文为准。';
       statusEl.classList.add('stale');
     }
   }
