@@ -4,11 +4,11 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 
 const steps = [
-  { name: "分词", en: "TOKENIZE", title: "文本 → Token", text: "分词器把文本切成 token，并映射为编号。一个 token 不一定对应一个汉字或一个词。" },
-  { name: "向量", en: "EMBEDDING", title: "Token → 向量表示", text: "把 token 编号映射为向量，配合位置信息进入模型。图中的色块代表向量维度。" },
-  { name: "注意力", en: "ATTENTION", title: "在上下文中建立联系", text: "因果注意力在当前位置及之前的位置间聚合信息。矩阵中的空白表示未来位置被遮罩。" },
-  { name: "前馈", en: "FEED-FORWARD", title: "逐位置变换，再层层处理", text: "前馈网络对每个位置的表示做非线性变换；注意力与前馈网络在多个 Transformer 块中重复。" },
-  { name: "预测", en: "NEXT TOKEN", title: "表示 → 下一个 Token", text: "将最后位置的表示投影到词表，经 softmax 得到概率，再按解码策略选取下一个 token。" },
+  { name: "分词", module: "mod-tok", en: "TOKENIZE", title: "文本 → Token", text: "分词器把文本切成 token，并映射为编号。一个 token 不一定对应一个汉字或一个词。" },
+  { name: "向量", module: "mod-embed", en: "EMBEDDING", title: "Token → 向量表示", text: "把 token 编号映射为向量，配合位置信息进入模型。图中的色块代表向量维度。" },
+  { name: "注意力", module: "mod-attn", en: "ATTENTION", title: "在上下文中建立联系", text: "因果注意力在当前位置及之前的位置间聚合信息。矩阵中的空白表示未来位置被遮罩。" },
+  { name: "前馈", module: "mod-ff", en: "FEED-FORWARD", title: "逐位置变换，再层层处理", text: "前馈网络对每个位置的表示做非线性变换；注意力与前馈网络在多个 Transformer 块中重复。" },
+  { name: "预测", module: "mod-lmh", en: "NEXT TOKEN", title: "表示 → 下一个 Token", text: "将最后位置的表示投影到词表，经 softmax 得到概率，再按解码策略选取下一个 token。" },
 ];
 
 // Original, schematic SVG: this is an explanatory diagram, not a live model run.
@@ -74,8 +74,8 @@ export default function ModelCutaway({ base }: { base: string }) {
     </div>
     <div className="home-model-detail" id="model-step-detail">
       <div aria-live="polite" aria-atomic="true"><h3>{step.title}</h3><p>{step.text}</p></div>
-      <a className="home-detail-link" href={`${base}/blueprint.html#pl2`}>深入模型本体 <span aria-hidden="true">↗</span></a>
+      <a className="home-detail-link" href={`${base}/blueprint.html#${step.module}`}>打开{step.name}实验 <span aria-hidden="true">↗</span></a>
     </div>
-    <p className="home-map-footnote">分词与数值仅为示意；省略位置编码、归一化和残差连接等细节。</p>
+    <p className="home-map-footnote">分词和数值为教学示例。图中省略了位置编码、归一化和残差连接。</p>
   </div>;
 }

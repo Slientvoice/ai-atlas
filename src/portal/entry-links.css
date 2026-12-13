@@ -1,0 +1,134 @@
+/* The same line weight and palette as the seven-layer key. */
+.guide-main .entry-link, .vol-actions .vol-toggle {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; gap: 12px; white-space: nowrap; overflow: hidden;
+  border: 0; border-radius: 10px; padding: 0; background: transparent;
+  font: 600 15px/1.45 var(--sans); color: var(--entry-ink,#2249a6);
+  transition: background-color .2s, color .2s;
+}
+.pano-actions { display: flex; align-items: center; gap: 14px; margin-top: 21px; }
+.pano-actions .guide-action {
+  background: rgb(255 255 255 / .5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .75);
+  padding-inline: 16px 12px; min-height: 46px; border-radius: 11px; font-size: 16px;
+}
+.pano-actions .guide-action:is(:hover,:focus-visible) { background: rgb(255 255 255 / .8); }
+.pano-actions .case-link, .vol-actions .vol-toggle {
+  gap: 7px; cursor: pointer; color: #394d70; font-weight: 500;
+}
+.pano-actions .case-link { padding-inline: 7px; }
+.contract-copy .guide-action { margin-top: 16px; padding-inline: 12px; margin-left: -12px; }
+:is(.pano-actions .case-link,.contract-copy .guide-action):is(:hover,:focus-visible) {
+  color: #2249a6; background: rgb(255 255 255 / .42);
+}
+
+/* One continuous link per volume, except for the local blueprint drawer. */
+.vol-toolchain { --entry-ink: #076459; }
+.vol-genealogy { --entry-ink: #f1f5ff; }
+.vol-actions {
+  display: flex; background: rgb(255 255 255 / .26); margin: 8px calc(-1 * var(--pad-x)) 0;
+  border-top: 1px solid var(--rule);
+}
+.vol-genealogy .vol-actions { background: rgb(205 223 255 / .065); }
+.vol-actions :is(.guide-action,.vol-toggle) { min-height: 58px; border-radius: 0; outline-offset: -6px; }
+.vol-actions .guide-action { flex: 1; }
+.vol-actions .guide-action:only-child {
+  justify-content: space-between; gap: 16px; padding-inline: var(--pad-x);
+}
+.vol-actions .vol-toggle { flex: 0 0 46%; font-size: 14px; gap: 5px; }
+.vol-actions .vol-toggle::before {
+  content: ""; position: absolute; left: 0; top: calc(50% - 10px); width: 1px; height: 20px; background: var(--rule);
+}
+.vol-actions :is(.entry-link,.vol-toggle):is(:hover,:focus-visible,[aria-expanded=true]) { background: var(--highlight); }
+.guide-main .entry-link:active { background: color-mix(in srgb, currentColor 9%, transparent); }
+.guide-main .entry-link:focus-visible { outline-color: var(--entry-ink,#2249a6); }
+
+/* Each SVG sits in a reserved area. Nothing moves under or over the label. */
+.entry-art {
+  display: block; flex: none; width: 48px; overflow: hidden; pointer-events: none;
+  --cue: 0s; --ease: cubic-bezier(.3,.02,.19,1);
+}
+.entry-art svg {
+  display: block; width: 100%; height: auto;
+  fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round;
+}
+.entry-case .entry-art { order: -1; width: 20px; }
+.entry-journey .entry-art { width: 66px; }
+.entry-blueprint .entry-art { width: 50px; }
+.vol-actions .guide-action:only-child .entry-art { width: clamp(90px,40%,126px); }
+.entry-ghost { opacity: .32; stroke-width: 1.15; }
+.entry-track { opacity: .55; stroke-width: 1.3; }
+.entry-map .entry-track { opacity: .82; }
+.entry-genealogy .entry-track { opacity: .48; }
+.entry-signal { stroke-dasharray: 18 110; stroke-dashoffset: 22; stroke-width: 2.5; }
+.entry-dot, .entry-stop { fill: currentColor; stroke: none; }
+.entry-leaf { fill: #edf2ff; }
+.entry-node { fill: #333f69; stroke-width: 1.35; }
+.entry-station { fill: #edf7f9; stroke-width: 1.45; }
+.entry-layer:first-child, .entry-stop:nth-of-type(3) { opacity: .55; }
+.entry-layer:nth-child(2), .entry-stop:nth-of-type(2) { opacity: .8; }
+.entry-station,.entry-node,.entry-stop,.entry-leaf {
+  transform-box: fill-box; transform-origin: center;
+}
+.entry-leaf { transform-origin: left center; }
+
+/* A single staggered pass on reveal, replayed by pointer or keyboard.
+   The static artwork above remains complete without motion or scripting. */
+@media (prefers-reduced-motion: no-preference) {
+  .entry-arrival:not(:hover,:focus-visible) .entry-art { --cue: .14s; }
+  .entry-case.entry-arrival:not(:hover,:focus-visible) .entry-art { --cue: .68s; }
+  .entry-blueprint.entry-arrival:not(:hover,:focus-visible) .entry-art { --cue: .35s; }
+  .entry-toolchain.entry-arrival:not(:hover,:focus-visible) .entry-art { --cue: .8s; }
+  .entry-genealogy.entry-arrival:not(:hover,:focus-visible) .entry-art { --cue: 1.25s; }
+  .entry-link:is(.entry-arrival,:hover,:focus-visible) .entry-signal {
+    animation: entry-travel 1s cubic-bezier(.32,.05,.53,.96) var(--cue) both;
+  }
+  .entry-link:is(.entry-arrival,:hover,:focus-visible) .entry-tip { animation: entry-point .58s var(--ease) calc(var(--cue) + .75s) both; }
+  .entry-link:is(.entry-arrival,:hover,:focus-visible) .entry-leaf { animation: entry-turn 1.05s ease-in-out var(--cue) both; }
+  .entry-link:is(.entry-arrival,:hover,:focus-visible) .entry-layer { animation: entry-stack .8s var(--ease) calc(var(--cue) + var(--at,0s)) both; }
+  .entry-layer:nth-child(2) { --at:.13s; }
+  .entry-layer:nth-child(3) { --at:.26s; }
+  .entry-link:is(.entry-arrival,:hover,:focus-visible) .entry-station { animation: entry-process .54s var(--ease) calc(var(--cue) + var(--at,.07s)) both; }
+  .entry-station:nth-of-type(2) { --at:.3s; }
+  .entry-station:nth-of-type(3) { --at:.52s; }
+  .entry-genealogy .entry-art .entry-signal:nth-of-type(4) { animation-delay: calc(var(--cue) + .13s); animation-duration: .61s; }
+  .entry-genealogy .entry-art .entry-signal:nth-of-type(6) { animation-delay: calc(var(--cue) + .29s); animation-duration: .71s; }
+  .entry-link:is(.entry-arrival,:hover,:focus-visible) :is(.entry-node,.entry-stop) {
+    animation: entry-light .54s ease-in-out calc(var(--cue) + var(--at,0s)) both;
+  }
+  .entry-node:nth-of-type(2) { --at: .28s; }
+  .entry-node:nth-of-type(3) { --at: .37s; }
+  .entry-node:nth-of-type(4) { --at: .5s; }
+  .entry-node:nth-of-type(5) { --at: .72s; }
+  .entry-stop:nth-of-type(2) { --at: .23s; }
+  .entry-stop:nth-of-type(3) { --at: .48s; }
+}
+@keyframes entry-travel { from {stroke-dashoffset:22} to {stroke-dashoffset:-104} }
+@keyframes entry-point { 0%,100% {transform:none} 40% {transform:translateX(3px)} }
+@keyframes entry-turn { 0%,100% {transform:none} 48% {transform:scaleX(-1)} }
+@keyframes entry-stack { 0%,100% {transform:none} 42% {transform:translateY(-4px); opacity:1; stroke-width:2} }
+@keyframes entry-process {
+  0% { transform:none; }
+  45% { transform:rotate(45deg) scale(1.2); fill:currentColor; }
+  100% { transform:rotate(90deg); }
+}
+@keyframes entry-light { 0%,100% {transform:none} 48% {transform:scale(1.65); fill:currentColor; opacity:1} }
+@media(max-width:760px) {
+  .pano-actions { margin-top: 16px; }
+  .vol-actions .entry-link.entry-arrival:not(:hover,:focus-visible) .entry-art { --cue: .15s; }
+}
+@media(max-width:404px), (min-width:761px) and (max-width:850px) {
+  .pano-actions { gap: 9px; }
+  .pano-actions .guide-action { padding-inline:12px 9px; gap:8px; font-size:15px; }
+  .pano-actions .case-link { padding-inline:4px; font-size:14px; gap:5px; }
+}
+@media(max-width:359px), (min-width:1040px) and (max-width:1119px) {
+  .vol-actions .guide-action { font-size:14px; gap:7px; }
+  .vol-actions .vol-toggle { font-size:13px; gap:3px; }
+  .entry-blueprint .entry-art { width:44px; }
+}
+@media(max-width:359px) {
+  .pano-actions { gap:7px; }
+  .pano-actions .guide-action { font-size:14px; gap:5px; padding-inline:9px 6px; }
+  .entry-map .entry-art { width:39px; }
+  .entry-case .entry-art { width:17px; }
+}

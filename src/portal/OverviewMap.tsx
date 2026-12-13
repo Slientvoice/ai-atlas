@@ -6,16 +6,16 @@ import ModelCutaway from "./ModelCutaway";
 import GlassSurface from "./GlassSurface";
 
 const planes = [
-  { code: "P0", name: "物理底座", short: "算力 · 显存 · 互联", count: 5, color: "#536579", description: "GPU、显存墙、数值格式与集群互联：理解整个系统的资源边界。" },
-  { code: "P1", name: "训练流水线", short: "语料 · 学习 · 供应链", count: 10, color: "#9b7025", description: "从语料处理、预训练、SFT 与偏好优化到评测、供应链安全与内容溯源，理解模型如何获得能力与出处凭证。" },
-  { code: "P2", name: "模型本体", short: "表示 · 注意力 · 稀疏记忆", count: 11, color: "#365fd3", description: "走进 Token、Embedding、Attention、MoE 与条件记忆稀疏路由，拆开模型内部的信息流。" },
-  { code: "P3", name: "推理服务", short: "缓存 · 量化 · 循环深度", count: 7, color: "#7158ba", description: "从 Prefill、KV Cache、采样量化到测试时算力与循环深度推理，理解模型如何高效生成答案。" },
-  { code: "P4", name: "系统组装", short: "检索 · 协议 · 隔离沙箱", count: 8, color: "#148065", description: "用 Context、RAG、Agent、MCP 与隔离沙箱连接模型、知识与工具，形成可控可用的系统。" },
-  { code: "P5", name: "多模态", short: "图像 · 视频 · 语音", count: 6, color: "#b5583b", description: "从视觉语言到扩散、视频与语音，理解模型如何跨越文本之外的媒介。" },
-  { code: "P6", name: "具身与世界", short: "世界模型 · VLA", count: 2, color: "#9b4f79", description: "从世界模型到视觉—语言—动作，理解预测、行动与环境之间的关系。" },
+  { code: "P0", name: "物理底座", short: "算力 · 显存 · 互联", count: 5, color: "#536579", description: "比较 GPU 的计算速度和显存带宽，看看哪些任务受算力限制，哪些受数据搬运速度限制。" },
+  { code: "P1", name: "训练流水线", short: "语料 · 学习 · 供应链", count: 10, color: "#9b7025", description: "从清洗语料到训练和评测，看看模型如何学会预测下一个词元，再通过微调和偏好优化学习遵循指令。" },
+  { code: "P2", name: "模型本体", short: "表示 · 注意力 · 稀疏记忆", count: 11, color: "#365fd3", description: "跟着一段文字，看词元如何变成向量，注意力如何汇集上文信息，模型又如何预测下一个词元。" },
+  { code: "P3", name: "推理服务", short: "缓存 · 量化 · 循环深度", count: 7, color: "#7158ba", description: "从等待第一个字到整段回答生成，看看缓存、量化与采样策略如何影响速度、显存和输出。" },
+  { code: "P4", name: "系统组装", short: "检索 · 协议 · 隔离沙箱", count: 8, color: "#148065", description: "模型怎样查阅合同、调用工具？从检索到权限控制，看应用如何把模型接入真实业务。" },
+  { code: "P5", name: "多模态", short: "图像 · 视频 · 语音", count: 6, color: "#b5583b", description: "从识别一张照片到生成一段视频，看视觉、语音和文本如何在模型中结合。" },
+  { code: "P6", name: "具身与世界", short: "世界模型 · VLA", count: 2, color: "#9b4f79", description: "看机器人怎样把视觉信息和语言指令转成动作，以及怎样用世界模型预测动作的结果。" },
 ] as const;
 
-export default function OverviewMap({ base }: { base: string }) {
+export default function OverviewMap({ base, onClose }: { base: string; onClose: () => void }) {
   const [selected, setSelected] = useState(4);
   const [view, setView] = useState<"system" | "model">("system");
   const plane = planes[selected];
@@ -37,11 +37,14 @@ export default function OverviewMap({ base }: { base: string }) {
   return (
     <GlassSurface className="home-overview" id="engineering-map" aria-labelledby="overview-title">
       <div className="home-map-heading">
-        <div><h3 id="overview-title">工程关系图</h3></div>
-        <div className="home-map-views" role="group" aria-label="全景图视图">
-          <button type="button" aria-pressed={view === "system"} aria-controls="overview-content" onClick={() => setView("system")}>系统关系</button>
-          <button type="button" aria-pressed={view === "model"} aria-controls="overview-content" onClick={() => setView("model")}>模型剖面 <span aria-hidden="true">↗</span></button>
+        <h3 id="overview-title">工程蓝图预览</h3>
+        <div className="home-map-views" role="group" aria-label="工程图示">
+          <button type="button" aria-pressed={view === "system"} aria-controls="overview-content" onClick={() => setView("system")}>系统关系图</button>
+          <button type="button" aria-pressed={view === "model"} aria-controls="overview-content" onClick={() => setView("model")}>模型剖面</button>
         </div>
+        <button type="button" className="drawer-close" onClick={onClose} aria-label="收起工程图示">
+          收起 <span aria-hidden="true">×</span>
+        </button>
       </div>
       <div className="home-overview-content" id="overview-content">
       {view === "model" ? <ModelCutaway base={base} /> : <>
@@ -69,7 +72,7 @@ export default function OverviewMap({ base }: { base: string }) {
         </div>
         <a className="home-detail-link" href={`${base}/blueprint.html#pl${selected}`}>深入{plane.name}<span aria-hidden="true">↗</span></a>
       </div>
-      <p className="home-map-footnote">这是一张工程关系图；一次请求通常调用已训练的模型。</p>
+      <p className="home-map-footnote">训练让模型获得能力。日常问答通常直接调用已训练的模型。</p>
       </>}
       </div>
     </GlassSurface>

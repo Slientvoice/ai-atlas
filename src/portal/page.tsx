@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import LayerAtlas from "./LayerAtlas";
 import { AtlasFlowAtmosphere } from "./AmbientEffects";
 import SiteNavigation from "./SiteNavigation";
 import { siteName } from "../../assets/site-navigation.mjs";
 import OverviewMap from "./OverviewMap";
+import EntryLink from "./EntryLink";
 import "./home.css";
 import "./field-guide.css";
+import "./entry-links.css";
 
 declare const __ATLAS_STATIC_BASE__: string;
 const base = typeof __ATLAS_STATIC_BASE__ === "undefined" ? "https://slientvoice.github.io/ai-atlas" : __ATLAS_STATIC_BASE__;
@@ -13,23 +15,68 @@ const url = (file: string) => base + "/" + file;
 
 export const metadata = {
   title: siteName + " · AI Atlas",
-  description: "沿七个技术层理解 AI 系统，并查工程蓝图、工业现场工具词典、模型门派谱系与合同问答九站。",
+  description: "从七层地图看懂 AI 系统，动手做实验、查工具、比较模型。也可以从一次合同问答开始，跟着一句话走完九站。",
 };
 
 const journeyStops = [
-  ["01", "抵达机房", "thread.html#st1"],
-  ["02", "切分句子", "thread.html#st2"],
-  ["03", "编号向量", "thread.html#st3"],
-  ["04", "层间注意", "thread.html#st4"],
-  ["05", "合同检索", "thread.html#st5"],
-  ["06", "路径判断", "thread.html#st6"],
-  ["07", "逐词生成", "thread.html#st7"],
-  ["08", "出门安检", "thread.html#st8"],
-  ["09", "回到界面", "thread.html#st9"],
+  "抵达机房", "切分句子", "转成向量",
+  "计算注意力", "检索合同", "选择路径",
+  "逐步生成", "检查输出", "显示回答",
+];
+
+const volumes = [
+  {
+    id: "blueprint", title: "工程蓝图", count: "49 个实验",
+    description: ["在浏览器里做实验、调整参数，", "观察模型如何学习和生成回答。"],
+    topics: [
+      ["模型如何利用上文？", "注意力", "mod-attn"],
+      ["怎样从文档里找答案？", "RAG", "mod-rag"],
+      ["如何限制智能体的权限？", "沙箱", "mod-sandbox"],
+    ],
+    action: "进入工程蓝图",
+    icon: <path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V15" />,
+  },
+  {
+    id: "toolchain", title: "工业现场", count: "44 个条目",
+    description: ["从训练到部署，按任务查找工具，", "了解各自的适用场景和许可。"],
+    topics: [
+      ["在本机运行模型", "Ollama", "t-ollama"],
+      ["从知识库找相关段落", "向量数据库", "t-vectordb"],
+      ["搭建问答工作流", "Dify", "t-dify"],
+    ],
+    action: "查阅工具词典",
+    icon: <><rect x="2.5" y="3.5" width="19" height="7" rx="2" /><rect x="2.5" y="13.5" width="19" height="7" rx="2" /><path d="M6 7h.5m3 0H10m-4 10h.5m3 0h.5m5-10h3m-3 10h3"/></>,
+  },
+  {
+    id: "genealogy", title: "模型门派谱系", count: "14 个家族",
+    description: ["比较不同模型的架构与能力，", "核对商用许可和 API 数据留存条款。"],
+    topics: [
+      ["模型架构与开放权重", "DeepSeek", "deepseek"],
+      ["不同版本的商用许可", "Qwen", "qwen"],
+      ["API 调用与数据留存", "OpenAI", "openai"],
+    ],
+    action: "对比模型家族",
+    icon: <><circle cx="12" cy="5" r="3" /><circle cx="5" cy="19" r="3" /><circle cx="19" cy="19" r="3" /><path d="M12 8v4m-7 4v-4h14v4"/></>,
+  },
 ] as const;
 
 export default function Portal() {
   const [diagramOpen, setDiagramOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const preview = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (diagramOpen) {
+      preview.current?.focus({ preventScroll: true });
+      preview.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [diagramOpen]);
+
+  function closeDiagram() {
+    setDiagramOpen(false);
+    trigger.current?.focus({ preventScroll: true });
+    trigger.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
 
   return <div className="home-v2 field-guide" id="top">
     <AtlasFlowAtmosphere />
@@ -38,116 +85,80 @@ export default function Portal() {
     <main className="guide-main" id="routes" tabIndex={-1}>
       <section className="glass panorama" id="overview" aria-labelledby="panorama-title">
         <div className="pano-copy">
-          <p className="kicker">七个技术层 · 28 个节点</p>
-          <h1 id="panorama-title"><a href={url("index-map.html")}>{siteName}</a></h1>
-          <p className="lead">从算力到产品，沿七个技术层拆解 AI 系统。<br/>逐层标注数据授权、模型许可与输出责任。</p>
-          <a className="pano-link" href={url("index-map.html#map")}>打开全景地图</a>
+          <p className="kicker"><span>AI ATLAS</span>7 个技术层 · 28 个节点</p>
+          <h1 id="panorama-title"><a href={url("index-map.html")}><span>AI</span> 技术与合规全景</a></h1>
+          <p className="lead">从算力到产品，看懂 AI 系统如何运转。<br/>逐层了解数据来源、模型许可与内容标识。</p>
+          <div className="pano-actions">
+            <EntryLink kind="map" href={url("index-map.html#map")}>打开全景地图</EntryLink>
+            <EntryLink kind="case" href={url("thread.html")}>从案例入门</EntryLink>
+          </div>
         </div>
         <LayerAtlas base={base}/>
+        <nav className="compact-volumes" aria-label="参考书直达">
+          {volumes.map(volume => <a key={volume.id} href={url(volume.id + ".html")}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{volume.icon}</svg>
+            {volume.title}
+          </a>)}
+        </nav>
       </section>
 
-      <section className="volumes-stage" id="volumes" aria-label="三本核心活页">
-        <div className="volumes-grid">
-          <article className="glass vol-card vol-blueprint">
-            <div className="vol-top">
-              <span className="vol-code">01 · 原理与实验</span>
-              <span className="vol-ver">v0.37 · 49 实验</span>
-            </div>
-            <h2><a href={url("blueprint.html")}>工程蓝图</a></h2>
-            <p className="vol-desc">按七个工程平面拆开算力、训练、模型结构、推理调度与 Agent 系统，附 49 个浏览器本地交互实验。</p>
-            <dl className="vol-index">
-              <div><dt>P0–P1</dt><dd>GPU · 屋顶线 · 预训练 · 供应链</dd></div>
-              <div><dt>P2–P3</dt><dd>注意力 · MoE · KV 缓存 · 循环深度</dd></div>
-              <div><dt>P4–P6</dt><dd>RAG · MCP · 沙箱 · 多模态 · 具身</dd></div>
-            </dl>
-            <div className="vol-actions">
-              <a className="text-action" href={url("blueprint.html")}>进入工程蓝图 <span aria-hidden="true">→</span></a>
-              <button
-                type="button"
-                className="vol-toggle"
-                aria-expanded={diagramOpen}
-                aria-controls="blueprint-preview"
-                onClick={() => setDiagramOpen((open) => !open)}
-              >
-                {diagramOpen ? "收起工程图示" : "预览关系图与剖面"}
-                <span aria-hidden="true">{diagramOpen ? "⌃" : "⌄"}</span>
-              </button>
-            </div>
-          </article>
-
-          <article className="glass vol-card vol-toolchain">
-            <div className="vol-top">
-              <span className="vol-code">02 · 工具参考词典</span>
-              <span className="vol-ver">v5 · 44 条目</span>
-            </div>
-            <h2><a href={url("toolchain.html")}>工业现场</a></h2>
-            <p className="vol-desc">按六道工位与工作台收录真实在用的硬件栈、托管云、网关、向量库、低代码与桌面端，逐条核对许可与来源。</p>
-            <dl className="vol-index">
-              <div><dt>ST.00–02</dt><dd>算力栈 · 文档清洗 · 权重验签</dd></div>
-              <div><dt>ST.03–04</dt><dd>云端 MaaS · 网关 · 向量库 · 沙箱</dd></div>
-              <div><dt>QC · DEV</dt><dd>红队评测 · 编程 Agent · 桌面端</dd></div>
-            </dl>
-            <div className="vol-actions">
-              <a className="text-action" href={url("toolchain.html")}>查阅工具词典 <span aria-hidden="true">→</span></a>
-              <a className="vol-subaction" href={url("toolchain.html#finder")}>按关键词检索</a>
-            </div>
-          </article>
-
-          <article className="glass vol-card vol-genealogy">
-            <div className="vol-top">
-              <span className="vol-code">03 · 许可与条款档案</span>
-              <span className="vol-ver">v8 · 14 家族</span>
-            </div>
-            <h2><a href={url("genealogy.html")}>模型门派谱系</a></h2>
-            <p className="vol-desc">逐家对照国内外 14 个模型家族的权重开放度、营收闸门、地域排除、API 留存条款与知识产权赔偿边界。</p>
-            <dl className="vol-index">
-              <div><dt>美 · 6 家</dt><dd>OpenAI · Anthropic · Google · Meta · Grok · Amazon</dd></div>
-              <div><dt>欧 · 1 家</dt><dd>Mistral AI（EU AI Act 参照）</dd></div>
-              <div><dt>中 · 7 家</dt><dd>DeepSeek · Qwen · Kimi · GLM · 豆包 · 混元 · MiniMax</dd></div>
-            </dl>
-            <div className="vol-actions">
-              <a className="text-action" href={url("genealogy.html#matrix-title")}>对照 14 家档案 <span aria-hidden="true">→</span></a>
-              <a className="vol-subaction" href={url("genealogy.html#selection-notes")}>选型核对项</a>
-            </div>
-          </article>
-        </div>
-
-        {diagramOpen && (
-          <div className="glass blueprint-drawer" id="blueprint-preview">
-            <div className="drawer-head">
-              <span className="kicker">工程蓝图 · 交互预览</span>
-              <button
-                type="button"
-                className="drawer-close"
-                onClick={() => setDiagramOpen(false)}
-                aria-label="收起工程图示"
-              >
-                收起 <span aria-hidden="true">×</span>
-              </button>
-            </div>
-            <OverviewMap base={base}/>
-          </div>
-        )}
+      <section className="volumes-stage" id="volumes" aria-label="三本参考书">
+        {volumes.map(volume => {
+          const page = url(volume.id + ".html");
+          return <Fragment key={volume.id}>
+            <article className={"glass vol-card vol-" + volume.id} id={volume.id}>
+              <header className="vol-top">
+                <svg viewBox="0 0 24 24" aria-hidden="true">{volume.icon}</svg>
+                <h2><a href={page}>{volume.title}</a></h2>
+                <span>{volume.count}</span>
+              </header>
+              <p className="vol-desc">{volume.description.map(line => <span key={line}>{line}</span>)}</p>
+              <ul className="vol-index">
+                {volume.topics.map(([topic, label, fragment]) => (
+                  <li key={fragment}><a href={page + "#" + fragment}>
+                    <span>{topic}</span><small>{label}</small>
+                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg>
+                  </a></li>
+                ))}
+              </ul>
+              <div className="vol-actions">
+                <EntryLink kind={volume.id} href={page}>{volume.action}</EntryLink>
+                {volume.id === "blueprint" &&
+                  <button type="button" className="vol-toggle" ref={trigger}
+                    aria-expanded={diagramOpen} aria-controls="blueprint-preview"
+                    onClick={() => diagramOpen ? closeDiagram() : setDiagramOpen(true)}>
+                    {diagramOpen ? "收起图示" : "关系图与剖面"}
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+                  </button>}
+              </div>
+            </article>
+            {volume.id === "blueprint" &&
+              <div className="glass blueprint-drawer" id="blueprint-preview" hidden={!diagramOpen}
+                ref={preview} role="region" aria-label="工程蓝图预览" tabIndex={-1}
+                onKeyDown={event => { if (event.key === "Escape") closeDiagram(); }}>
+                {diagramOpen && <OverviewMap base={base} onClose={closeDiagram}/>}
+              </div>}
+          </Fragment>;
+        })}
       </section>
 
       <section className="glass contract-entry" id="start" aria-labelledby="contract-title">
         <div className="contract-copy">
-          <p className="kicker">入门读本 · 一句话的旅程</p>
-          <h2 id="contract-title"><a href={url("thread.html")}>从一个合同开始</a></h2>
-          <p>若不想先翻术语，可以从一句真实提问读起——“帮我看看这份合同里的解约条款。”沿着这次请求走完九站，看文本如何切分、系统如何检索权限内条款，以及最终回答怎么落到屏幕。</p>
-          <a className="text-action" href={url("thread.html")}>从第一站开始跟读 <span aria-hidden="true">→</span></a>
+          <p className="kicker"><span>一句话的旅程</span>合同问答 · 九站入门</p>
+          <h2 id="contract-title"><a href={url("thread.html")}><span>“帮我看看这份</span><wbr/><span>合同里的解约条款。”</span></a></h2>
+          <p>回答里的“提前 30 日”从哪来？跟着这次提问，看系统如何检索第 12.2 条，模型又如何依据原文作答。</p>
+          <EntryLink kind="journey" href={url("thread.html#st1")}>从第一站开始</EntryLink>
         </div>
         <div className="contract-aside">
           <figure className="contract-excerpt">
-            <figcaption>合同节选 <span>教学示例</span></figcaption>
-            <p><b>12.2</b> 任一方均可<mark>提前 30 日以书面形式通知</mark>对方解除本合同。</p>
+            <figcaption>示例合同 · 第 12.2 条</figcaption>
+            <p>任一方均可<mark>提前 30 日以书面形式通知</mark>对方解除本合同。</p>
           </figure>
           <ol className="journey-rail" aria-label="合同问答九站目录">
-            {journeyStops.map(([num, label, target]) => (
-              <li key={target}>
-                <a href={url(target)}>
-                  <span>{num}</span>
-                  <b>{label}</b>
+            {journeyStops.map((label, index) => (
+              <li key={label}>
+                <a href={url("thread.html#st" + (index + 1))}>
+                  <span>0{index + 1}</span>{label}
                 </a>
               </li>
             ))}
