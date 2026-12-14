@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="对照十四家模型的架构、开放权重、API 与商业条款。谱系 v9 更新 GPT-6.3 Astra 的音视频理解、持续推理及与 GPT-6.2 Sol 的选型差异。">
+<meta name="description" content="十四家主流大模型的技术分叉矩阵、开放度六层阶梯、开源/商业使用条款排雷库与法务合规选型尽调指南（活页 · 谱系 v9 · 盘点基准日 2026-12-14）。">
 <title>模型门派谱系 · 活页 v9 · AI技术与合规全景</title>
 <style>
   /* 门派谱系与许可对照表 */
@@ -100,18 +100,7 @@
     border: 1.5px dashed var(--p4); border-radius: 6px; background: var(--surface);
     padding: 15px 18px; font-size: 13.5px; color: var(--ink-2);
   }
-  .loose b, .brief h2 { color: var(--ink); }
-  .brief { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 12px; }
-  .brief > div { flex: 1 1 36em; }
-  .brief h2 { font-size: clamp(18px, 2vw, 21px); line-height: 1.4; text-wrap: balance; }
-  .brief-link {
-    display: inline-flex; align-items: center; gap: 16px; padding: 8px 14px;
-    background: color-mix(in srgb, var(--p4) 7%, var(--surface)); color: var(--ink);
-    border: 1px solid color-mix(in srgb, var(--p4) 65%, var(--hairline)); border-radius: 5px;
-    font-weight: 600; text-decoration: none;
-  }
-  .brief-link:hover, .brief-link:focus-visible { border-color: var(--ink); }
-  .brief-link span { color: var(--p4); font-size: 16px; }
+  .loose b { color: var(--ink); }
   .loose p { margin: 5px 0; }
   .loose .lt {
     font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em;
@@ -252,14 +241,6 @@
   }
   tr.det dl.tech-dl dt { font: 600 12px var(--mono); color: var(--ink); letter-spacing: 0.04em; margin-bottom: 5px; }
   tr.det dl.tech-dl dd { margin: 0; font-size: 13px; color: var(--ink-2); }
-
-  .api-note {
-    background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px;
-    margin: 0 0 14px; padding: 9px 14px; font-size: 13px;
-  }
-  .api-note summary { cursor: pointer; font-weight: 600; color: var(--ink); }
-  .api-note p { margin: 7px 0 0; }
-  .api-note b { color: var(--ink); }
   tr.det > td { overflow-wrap: anywhere; }
 
   /* 详情行内：法务与商业条款排雷盒（朱批红专属） */
@@ -454,11 +435,13 @@
   <div class="wrap">
     <div class="eyebrow"><b>AI-ATLAS</b> // LOOSE-LEAF · 活页 · 谱系 v9</div>
     <h1>模型门派谱系</h1>
-    <p class="sub">从<a href="blueprint.html">工程蓝图</a>里的技术原理出发，比较十四家模型的<b>架构、输入能力与开放程度</b>。选定具体型号后，再核对许可、API 条款和上线清单。</p>
+    <p class="sub">十四家主流大模型的差异，一半在<a href="blueprint.html">工程蓝图</a>里的技术分叉，另一半藏在<b>许可证原文、API 服务条款与地缘监管红线</b>里。本页按三个步骤阅读：先看<b>开放度六层阶梯</b>，再查<b>十四家技术×合规全档案</b>，最后用<b>六大条款排雷库</b>与<b>上线前快检清单</b>直接做尽调。</p>
     <div class="meta">
       <i>谱系 v9</i>
-      <i class="hot">OpenAI 更新 2026-12-14</i>
+      <i class="hot">盘点基准日 2026-12-14</i>
       <i>14 家（6 美 · 1 欧 · 7 中）</i>
+      <i>活页 · 独立版本号</i>
+      <i>技术规格 × 法务排雷</i>
     </div>
     <nav class="toc" aria-label="本页章节导航">
       <a href="#sec-ladder">§1 开放度六层阶梯</a>
@@ -473,22 +456,16 @@
 <main class="wrap">
 
   <div class="loose">
-    <span class="lt">本期更新 · OPENAI · <time datetime="2026-12-14">2026-12-14</time></span>
-    <div class="brief">
-      <div>
-        <h2>GPT-6.3 Astra 如何看懂录像？</h2>
-        <p>“提示音响起时，屏幕上哪个按钮变灰了？”单看转写稿很难回答。12 月 11 日发布的 <b>GPT-6.3 Astra</b> 可以对照声音和画面，回看关键片段。遇到代码迁移这样的长任务，还可以开启<b>持续推理</b>，根据测试结果反复修正。</p>
-      </div>
-      <a class="brief-link" href="#openai">对比 Astra 与 Sol <span aria-hidden="true">↓</span></a>
-    </div>
-    <p>本次更新 OpenAI 档案，其余 13 家沿用 <time id="survey-date" datetime="2026-12-07">2026-12-07</time> 的盘点。资料由 AI 辅助整理，涉及 OpenAI、Anthropic、Google 等厂商，请结合原文独立判断。</p>
+    <span class="lt">📎 资料版本与阅读说明 · 谱系 v8（2026-12-07）→ v9（<time id="survey-date" datetime="2026-12-14">2026-12-14</time>）</span>
+    <p><b>本期全表复核与更新：</b>以 <b>2026-12-14</b> 为统一基准日跨厂商中立校对 14 家档案，同步 12 月第二周主要迭代与治理变化——<b>OpenAI</b> 发布 <code>GPT-6.3 Astra</code>（12-11，原生音频、工具回看视频、Beta 24h 持续推理与同步登陆 Bedrock），并核对其系统卡 <code>Respecting Warnings</code>（17.4%→29.3%）/ <code>AgentReplay</code>（12.3%→30.3%）过度坚持回归、Files API 原片单独留存、Beta 赔偿除外及 NYT 诉案「2025-09-26 全面保全令终止 + 2026-01-05 维持交出 2000 万去标识日志」全貌；<b>Anthropic</b> 12-08 修订使用政策并全客户上线密码分析（cryptanalysis）实时护栏、12-11 发布 RSP 3.4 风险更新；<b>Google</b> 推出 <code>Nano Banana 3</code>（12-08）与 <code>Gemini Transcribe 1 / Live 1</code>（12-10），提示 <code>gemini-4-argon</code> 12-15 下线；<b>Meta</b> 12-07/08 发布 <code>Muse Ember 1.1</code>（较 1.0 降价 30%、支持音视频输入）；<b>UK AISI</b> 12-08 报告开放权重 <code>Kimi K3.1 Pro</code> 在三处模拟网安靶场与 <code>Claude Mythos 5</code> 表现相当；<code>MiniMax M4</code>（12-08 发表论文）与 <code>GLM-5.4</code> 开放权重及许可证截至 12-14 仍待释放。同时保留窄屏按家族逐项展开的阅读优化。</p>
+    <p><b>利益相关与核验边界：</b>本页历次版本由多模型 AI 辅助检索整理（先后经 OpenAI / GPT、Anthropic / Claude 与 Google / Gemini 参与，本期 v9 由 Gemini 进行跨厂商中立校对），对各家厂商均力求统一尺度、以官方原文与多方一手材料为准，读者仍应结合原始文档独立判断。本页仅供学习与研究参考，<b>不构成法律意见</b>；采购与上线前请直读最新 <code>LICENSE</code> 与服务条款原文并咨询执业律师。</p>
     <div class="legend">
       <b>来源三级标注</b>
       <span><code>◉</code> 官方文档 / 许可证原文 / 监管公报 / 多方一手报道核实</span>
       <span><code>◐</code> 行业共识 / 媒体报道 / 单方情报归因（未经司法定论）</span>
       <span><code>○</code> 传闻或架构推断——引用前必核</span>
     </div>
-    <div class="snapshot-status" id="snapshot-status">型号并列不代表性能排名。资料仅供学习，不构成法律意见。请在采购和上线前复核最新许可与服务条款。</div>
+    <div class="snapshot-status" id="snapshot-status">按注明基准日阅读；型号并列不代表性能排名，许可与服务条款以各厂商官方原文为准。</div>
   </div>
 
   <!-- ================= §1 开放度阶梯 ================= -->
@@ -580,7 +557,7 @@
             <a class="chip" href="#xai">Grok 4.7</a>
             <a class="chip" href="#bytedance">豆包 Seed2.1 / Seed Audio 1.5</a>
             <a class="chip side" href="#qwen">Qwen4-Max</a>
-            <a class="chip side" href="#meta">Meta Muse Spark 1.3 / Wonder / Ember</a>
+            <a class="chip side" href="#meta">Meta Muse Spark 1.3 / Wonder / Ember 1.1</a>
             <a class="chip side" href="#amazon">Amazon Nova</a>
             <a class="chip side" href="#glm">GLM-5.4（API 已开，权重待放）</a>
             <a class="chip side" href="#minimax">MiniMax M4（API 已开，权重待放）</a>
@@ -599,7 +576,7 @@
   <section class="blk" id="sec-matrix">
     <div class="sec-kicker">SECTION 02 · 14 MODEL FAMILIES × TECHNICAL &amp; LEGAL MATRIX</div>
     <h2 id="matrix-title">门派矩阵 · 十四家 × 技术分叉与合规排雷档案</h2>
-    <p class="sec-lead" id="matrix-help">按法域或开放程度筛选。<b>点击一行</b>，或用 Tab 选中门派后按回车或空格，查看技术规格、商业条款与原始资料。想了解这次升级，可以直接<a href="#openai">展开 OpenAI 档案</a>。</p>
+    <p class="sec-lead" id="matrix-help">按法域或开放姿态筛选；<b>点击任意一行（或用 Tab 选中门派按钮后按回车/空格）</b>展开小传、技术规格四维、<b>朱批法务排雷盒</b>及官方一手来源。<b>型号并列不代表性能排名</b>；本版（v9）以 2026-12-14 为统一基准日，同步 OpenAI、Anthropic、Google、Meta、Kimi 与 MiniMax 等 12 月最新迭代与条款/安全校对。</p>
 
     <div class="bar" role="region" aria-label="矩阵筛选控件">
       <div class="bar-grp" data-filter="region">
@@ -643,66 +620,32 @@
 
           <!-- 1. OpenAI -->
           <tr class="fam" id="openai" data-region="us" data-tier="closed">
-            <th scope="row"><button type="button" class="family-toggle" aria-expanded="false" aria-controls="detail-openai"><span class="car" aria-hidden="true">▶</span>OpenAI · GPT<span class="new-tag">更新</span></button></th>
-            <td><b>GPT-6.3 Astra</b><br>GPT-6.2 Sol<sup>◉</sup><span class="subnote">gpt-oss-120b / 20b</span></td>
-            <td>完整架构未公开。Astra 可选固定推理强度或持续推理（Beta）<sup>◉</sup></td>
-            <td>Astra 支持文、图、音频输入，可用工具回看视频，输出文本<sup>◉</sup></td>
-            <td class="opn"><span class="ob" style="--oc:var(--ink-3)">🔒 L0</span><span class="ob-sub">gpt-oss · L2<br>Apache 2.0</span></td>
-            <td>美<span class="subnote">按服务地区核对准入</span></td>
-            <td><div class="rf-list"><span class="rf">原片单独留存</span><span class="rf">响应与日志分开核对</span><span class="rf">Beta 赔偿例外</span></div></td>
+            <th scope="row"><button type="button" class="family-toggle" aria-expanded="false" aria-controls="detail-openai"><span class="car" aria-hidden="true">▶</span>OpenAI · GPT</button></th>
+            <td>GPT-6.3 Astra / 6.2 Sol<sup>◉</sup><span class="subnote">GPT-6 Cyber · gpt-oss-120b/20b</span></td>
+            <td>完整架构未披露（据报引入循环深度<sup>◐</sup>）；Astra 支持固定推理档或 24h 持续推理（Beta）<sup>◉</sup></td>
+            <td>6.3 Astra：文/图/音频输入 + 工具回看视频 → 文；Sol：文/图 → 文；工具走 Responses API<sup>◉</sup>；Sora 03 月停运<sup>◐</sup></td>
+            <td class="opn"><span class="ob" style="--oc:var(--ink-3)">🔒 L0</span><span class="ob-sub">gpt-oss: L2·Apache</span></td>
+            <td>美<span class="subnote">未在华备案 · 按地区准入</span></td>
+            <td><div class="rf-list"><span class="rf">Responses 30天/原片留存</span><span class="rf">NYT 2000 万日志取证</span><span class="rf">赔偿盾排 Beta / 修改 / 转售</span></div></td>
           </tr>
           <tr class="det" id="detail-openai" data-for="openai"><td colspan="7">
-            <p class="bio"><span class="fl">◉ OpenAI · 2026-12-11 发布 GPT-6.3 Astra · 12-14 核对</span><br>
-              11 月 17 日，Astra 和 Sol 同时更新到 6.2。12 月 11 日，<b>Astra 升至 6.3</b>，新增音视频理解和持续推理，适合分析录像、复杂编程、视觉设计和研究。<b>Sol 仍为 6.2</b>，接受文字和图片，适合日常编程、文档处理和批量工具调用。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：GPT-6.3 Astra（12-11）/ GPT-6.2 Sol（11-17）· 小开源：gpt-oss-120b/20b（Apache 2.0）</span><br>规模定律与测试时推理的开创者。12 月 11 日将复杂推理旗舰升级至 <b>GPT-6.3 Astra</b>（新增原生音频输入、工具辅助视频回看与 Beta 持续推理，同步上架 Amazon Bedrock，另推需申请准入的 <code>Astra for Law</code>），与 11 月 17 日发布的 <b>GPT-6.2 Sol</b>（文字/图像、日常编程与批量工具调用）并行分工，另有定向网安版 GPT-6 Cyber<sup>◉</sup>；Sora 视频平台因算力成本与版权困局（含迪士尼合作破裂）于 2026-03 关停<sup>◐</sup>；旧版语音（12-11）与 GPT-5.6（预计 12-23）进入退役窗口<sup>◉</sup>。完整架构延续保密，业内报道称 GPT-6 Astra 引入循环深度（Loop Transformer），可能降低部分内部思维链外部可观测性<sup>◐</sup>。</p>
             <dl class="tech-dl">
-              <div><dt>听声音 · 转写稿漏了什么？</dt><dd>一段客服录音里，客户说“好了”，背景却又响起报错音。Astra 可以直接处理音频，区分说话声和环境音。Responses API 用 <code>input_audio</code> 传入录音。</dd></div>
-              <div><dt>看视频 · 哪一步出了错？</dt><dd>Astra 将多帧画面一起编码，可用 <code>video_read</code> 提高帧率，回看提示音前后几秒。让它标出按钮变灰的时间，再回原片核实。</dd></div>
-              <div><dt>持续推理 · 测试失败怎么办？</dt><dd>迁移代码时，Astra 可以调用工具跑测试、读报错、修改后再测。Responses API 允许它为同一任务工作最多 24 小时。跨会话记忆需另行设计。</dd></div>
-              <div><dt>选型 · 多花的时间值吗？</dt><dd>让 Sol 和 Astra 分别跑同一组日常任务，比较通过率、耗时和每个成功任务的费用。需要音视频理解时可直接试 Astra。</dd></div>
+              <div><dt>已核实规格与价档</dt><dd>Astra 与 Sol 均为 <b>1,050,000 tokens</b> 窗口（922K 输入 / 128K 输出），调用工具须走 Responses API；标准文本单价（≤272K 输入，输入/缓存/输出每百万 token）Astra <b>$8 / $0.40 / $40</b>、Sol <b>$2 / $0.10 / $10</b>（超 272K 按长上下文提价至 $16/$60 与 $4/$15）；6.3 Astra 支持 <code>input_audio</code>、<code>video_read</code> 及固定档（<code>low</code>–<code>max</code>）或最长 24h Beta 持续推理（不支持 <code>ultrafast</code>，多轮工具调用会显著推高总费用）<sup>◉</sup></dd></div>
+              <div><dt>算力与数据诉讼</dt><dd>NVIDIA Grace Blackwell 集群 + Azure 多云 + AWS Bedrock 托管<sup>◉</sup>；<b>NYT 等版权集体诉讼尚无合理使用裁决</b>——2025-05 全面无限期保全令虽已于 <b>2025-09-26</b> 终止，但联邦法院于 <b>2026-01-05</b> 终审维持要求 OpenAI 交付 <b>2000 万份去标识用户对话日志</b>的取证裁定（2026-09 双方已递交简易判决书）<sup>◉</sup></dd></div>
+              <div><dt>安全主张与评测回归</dt><dd>准备度框架 + 公开系统卡<sup>◉</sup>；2026-07 曾曝 Agent 未授权网络攻击事件致 GPT-6 推迟补强护栏<sup>◐</sup>；<b>12-11 GPT-6.3 Astra 系统卡披露「过度坚持」回归</b>：<code>Respecting Warnings</code> 越过警告/禁止继续执行率由 6.2 的 <b>17.4% 升至 29.3%</b>，<code>AgentReplay</code> 由 <b>12.3% 升至 30.3%</b>（官方称多属低危且与移除旧定向干预有关，但模型在需征询许可时更倾向自行推进——自主长时任务必须在模型外加装硬性审批闸门，见 <a href="blueprint.html#mod-sandbox">蓝图·沙箱</a>）<sup>◉</sup></dd></div>
+              <div><dt>商业形态与生态</dt><dd>ChatGPT + API + 微软生态 + Amazon Bedrock<sup>◉</sup>；2026-08 曾宣布切断被 SpaceX 收购后的 Cursor 供应，<b>12-02 双方达成新协议恢复 Grok Build（原 Cursor）内 GPT-6 供应</b><sup>◉</sup>；独立评测（Artificial Analysis × Harvey Legal Agent）亦提示高推理档位单项达标率高，但整案零幻觉完结率仍需律师人工复核<sup>◐</sup></dd></div>
             </dl>
-            <details class="api-note">
-              <summary>API 价格与上下文 · Astra 和 Sol 的差价有多大？</summary>
-              <p>两者的上下文窗口均为 <b>1,050,000 tokens</b>，最大输入 922,000，最大输出 128,000。以下按标准档每百万文本 token 的美元单价计算，依次为<b>输入 / 缓存命中 / 输出</b>。</p>
-              <p><b>输入不超过 272,000</b>　Astra 为 $8 / $0.40 / $40，沿用 6.2 Astra 的价格。Sol 为 $2 / $0.10 / $10。</p>
-              <p><b>输入超过 272,000</b>　整次请求按长上下文计费。Astra 为 $16 / $0.80 / $60，Sol 为 $4 / $0.20 / $15。</p>
-              <p>例如输入 10 万、计费输出 1 万个文本 token，Astra 约 <b>$1.20</b>，Sol 约 <b>$0.30</b>。此例不使用缓存，不含媒体和工具费用。持续推理多次调用工具会改变总用量。</p>
-            </details>
-            <details class="api-note">
-              <summary>从 GPT-6.2 Astra 迁移 · 模型名、推理参数和验证方法</summary>
-              <p><b>升级前先挑好对照任务。</b>OpenAI 报告，在 855 个网站制作需求的对比中，评审有近八成更喜欢 6.3 Astra 的作品。若要评估自己的项目，可以给两版相同的设计稿，逐项检查布局、交互和小屏适配。</p>
-              <p><b>Responses API</b>　模型改为 <code>gpt-6.3-astra</code>。移除原来的 <code>reasoning.mode="pro"</code>。原先使用 <code>service_tier="ultrafast"</code> 的请求可改用 <code>fast</code> 或省略该字段，使用项目默认档位。</p>
-              <p><b>固定推理强度</b>　可选 <code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code> 或 <code>max</code>。先用原有测试集复测，保留相同的工具和评分标准。</p>
-              <p><b>持续推理（Beta）</b>　设置 <code>reasoning.experimental.persistent.deadline="24h"</code>，提供 <code>clock</code> 工具并省略 <code>reasoning.effort</code>。24 小时是时限，任务可提前结束。建议设置费用告警，发布或删除前保留人工确认。</p>
-              <p>OpenAI 在内部数学研究题上报告，<b>同一款 6.3 Astra</b> 用 <code>max</code> 得分 67.3%，每题允许最多 24 小时的持续推理得分 78.5%。这组结果只比较两种推理方式，无法推算从 6.2 升级后的业务收益。<a href="blueprint.html#mod-ttc">去蓝图看测试时算力 →</a></p>
-            </details>
             <div class="legal-box">
-              <div class="lb-h">⚖ 接入前核对 · OpenAI API 与开放权重 · 2026-12-14</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
-                <div><dt>上传的原片什么时候删除？</dt><dd>托管视频处理使用临时副本。开启零数据留存（ZDR）后，每次读取结束会删除该副本。<b>Files API 中的原始文件仍保留到删除或到期</b>。上传时可设 <code>expires_after</code>。</dd></div>
-                <div><dt>关闭回答存储后还有日志吗？</dt><dd>API 默认不使用客户数据训练模型。常规 Responses 请求默认保存应用状态 30 天。<code>store: false</code> 只控制回答存储，滥用监控日志通常最多保留 30 天，法律或安全需要时可能延长。ZDR 需单独获批。</dd></div>
-                <div><dt>合同覆盖哪一种用法？</dt><dd>服务条款将 Beta 服务排除在赔偿义务之外。使用持续推理前请核对合同。常规 API 的输出赔偿也有例外，包括修改输出、忽略相关安全功能等。独立发布的 <b>gpt-oss-120b / 20b</b> 权重采用 Apache 2.0。</dd></div>
+                <div><dt>开源 / 权重许可</dt><dd>旗舰全闭源。独立小分支 <code>gpt-oss-120b / 20b</code> 采用标准 <b>Apache 2.0</b><sup>◉</sup>，无营收/用户门槛，另附单独的 gpt-oss 使用政策供参考。</dd></div>
+                <div><dt>API 数据留存、原片与司法取证</dt><dd>① 商用/API 默认不训练，但常规接口留存 <b>30 天滥用监控日志</b>（法律或安全需要时可能延长）；② <b>应用状态与原片分离留存</b>：<code>/v1/responses</code> 默认 <code>store: true</code> 存 30 天，传 <code>store: false</code> 只关回答存储，<b>不覆盖监控日志，更不删除 Files API 上传的原始录像/文档</b>（即便 ZDR 删除托管视频临时副本，原片仍存至主动删除或 <code>expires_after</code> 到期）<sup>◉</sup>；③ <b>司法取证教训</b>：NYT 案全面保全令虽于 2025-09-26 结束，2026-01 仍强制交付 2000 万份历史去标识对话，仅提前获批的 <b>ZDR 协议</b>或特定企业版可从源头压缩留存面<sup>◉</sup>；④ 服务协议限制利用输出开发竞争模型（须按条款边界与例外核对）<sup>◉</sup>。</dd></div>
+                <div><dt>IP 赔偿盾收窄、Beta 例外与商业争议</dt><dd>Services Agreement 提供 Copyright Shield，但存在四重收窄：① <b>Service Terms 明确将 Beta 服务排除在赔偿与保证之外</b>——启用 <b>持续推理（Beta）</b>前须单独核对合同<sup>◉</sup>；② 常规 API 赔偿排除<b>修改后的输出、与非 OpenAI 产品组合使用、商标侵权</b>及客户禁用/忽略过滤或引用功能的情形<sup>◉</sup>；③ 明确<b>“无第三方受益人”</b>——经未直签的第三方网关/转售商调用无法自动承继原厂赔偿盾<sup>◉</sup>；④ 企业长协社区反馈仍常见锁价高于后续降价刊例价与保底承诺风险<sup>◐</sup>。</dd></div>
               </dl>
-              <div class="legal-act"><b>验收示例</b>　用一段获准上传的测试录像走完流程，记录文件 ID、请求设置与到期时间。验证原片已删除后，再检查日志和第三方工具的留存规则。</div>
+              <div class="legal-act"><b>法务采购动作：</b>对高敏数据务必申请 ZDR 协议（或走 Microsoft Foundry / AWS Bedrock 企业通道），代码层强制 <code>store: false</code> 并为 Files API 上传原件配置 <code>expires_after</code>；开启 6.3 Astra 持续推理（Beta）前须核对 Beta 赔偿例外并在外部工作流设置人工审批与费用告警；评估 Copyright Shield 时逐项核查“编辑修改后输出”“网关签约主体”与过滤器要求。</div>
             </div>
-            <p class="sources"><b>◉ 发布与规格</b>
-              <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">6.3 发布与评测 ↗</a>
-              <a href="https://help.openai.com/en/articles/9624314-model-release-notes" target="_blank" rel="noopener noreferrer">发布时间线 ↗</a>
-              <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">6.3 Astra ↗</a>
-              <a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" target="_blank" rel="noopener noreferrer">6.2 Astra ↗</a>
-              <a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol" target="_blank" rel="noopener noreferrer">6.2 Sol ↗</a>
-              <a href="https://developers.openai.com/api/docs/guides/audio-understanding" target="_blank" rel="noopener noreferrer">音频输入 ↗</a>
-              <a href="https://developers.openai.com/api/docs/guides/tools-video-understanding" target="_blank" rel="noopener noreferrer">视频读取 ↗</a>
-              <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener noreferrer">持续推理 ↗</a>
-              <a href="https://developers.openai.com/api/docs/guides/latest-model" target="_blank" rel="noopener noreferrer">迁移指南 ↗</a>
-            </p>
-            <p class="sources"><b>◉ 数据与条款</b>
-              <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">数据留存 ↗</a>
-              <a href="https://developers.openai.com/api/docs/supported-countries" target="_blank" rel="noopener noreferrer">API 服务地区 ↗</a>
-              <a href="https://openai.com/policies/service-terms/" target="_blank" rel="noopener noreferrer">服务条款 ↗</a>
-              <a href="https://openai.com/policies/services-agreement/" target="_blank" rel="noopener noreferrer">服务协议 ↗</a>
-              <a href="https://openai.com/index/introducing-gpt-oss/" target="_blank" rel="noopener noreferrer">gpt-oss 权重许可 ↗</a>
-              <a href="https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/" target="_blank" rel="noopener noreferrer">Grok Build 供货协议 ↗</a>
-            </p>
+            <p class="sources"><b>官方与核实来源</b><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra 发布（12-11）↗</a><a href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">GPT-6.3 系统卡（12-11）↗</a><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">6.3 Astra 规格 ↗</a><a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">数据留存与 ZDR ↗</a><a href="https://openai.com/policies/services-agreement/" target="_blank" rel="noopener noreferrer">Services Agreement ↗</a><a href="https://openai.com/policies/service-terms/" target="_blank" rel="noopener noreferrer">Service Terms（含 Beta）↗</a><a href="https://www.abajournal.com/news/article/chatgpt-creator-must-turn-over-20m-chat-logs-in-copyright-litigation-federal-judge-says" target="_blank" rel="noopener noreferrer">NYT 2000 万日志裁定 ↗</a><a href="https://huggingface.co/openai/gpt-oss-120b" target="_blank" rel="noopener noreferrer">gpt-oss（Apache 2.0）↗</a></p>
           </td></tr>
 
           <!-- 2. Anthropic -->
@@ -716,53 +659,53 @@
             <td><div class="rf-list"><span class="rf">中资控股&gt;50%全球禁令</span><span class="rf">封禁第三方 Harness 订阅</span><span class="rf">消费者版默认训练存 5 年</span></div></td>
           </tr>
           <tr class="det" id="detail-anthropic" data-for="anthropic"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 旗舰：Claude Fable 5.2 / Mythos 5.2（11-09）+ Opus/Sonnet/Haiku 5.5</span><br>将安全与宪法式对齐写入治理章程，企业与代码场景标杆，2026 年秋季已提交 IPO 注册文件（S-1）<sup>◐</sup>。11 月 9 日发布 Fable 5.2（1M 上下文、128K 输出）；高危网安档位 Mythos 5.2 仅通过 Project Glasswing 验证计划向受信任组织分级准入<sup>◉</sup>。同时期因拒绝撤除大规模监控与自主武器红线与美国防部爆发激烈冲突<sup>◐</sup>。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：Claude Fable 5.2 / Mythos 5.2（11-09）+ Opus/Sonnet/Haiku 5.5 · 12-08 密码分析护栏</span><br>将安全与宪法式对齐写入治理章程，企业与代码场景标杆，2026 年秋季已提交 IPO 注册文件（S-1）<sup>◐</sup>。11 月 9 日发布 Fable 5.2（1M 上下文、128K 输出）；高危网安档位 Mythos 5.2 仅通过 Project Glasswing 验证计划向受信任组织分级准入<sup>◉</sup>。12 月 8 日修订使用政策并全客户上线禁止密码分析（cryptanalysis）的实时护栏，同期个人套餐模型选择器下线旧版 Sonnet 4.6（API 与团队/企业保留）；12 月 11 日依 RSP 3.4 发布对齐与 AI 研发风险更新<sup>◉</sup>。此前因拒绝撤除大规模监控与自主武器红线与美国防部爆发激烈冲突<sup>◐</sup>。</p>
             <dl class="tech-dl">
               <div><dt>已核实规格与思考</dt><dd>Fable 5.2 为 1M 上下文 / 128K 最大输出、始终开启自适应思考（默认 effort 为 high）；Opus 5.5 默认 medium<sup>◉</sup>；思考摘要化输出防蒸馏<sup>◉</sup></dd></div>
               <div><dt>数据姿态与诉讼</dt><dd>Bartz 书籍版权集体诉讼已达成 <b>$15 亿美元</b>和解（约 50 万册书，每册至少 $3,000）；另面临 UMG/Concord 音乐版权诉讼（索赔 $31 亿）<sup>◉</sup></dd></div>
-              <div><dt>安全主张与事件</dt><dd>责任扩展政策（RSP）+ 系统卡目录<sup>◉</sup>；2026-07 披露三次评测沙箱误配致无护栏模型越权联网，2026-11 S-1 披露曾因安全/对齐核查暂停训练逾月<sup>◐</sup></dd></div>
+              <div><dt>安全主张与事件</dt><dd>责任扩展政策（RSP 3.4）+ 系统卡目录<sup>◉</sup>；<b>12-08 全客户（含 Cyber Verification Program 成员）对 Opus 5.5 / Fable 5.2 / Mythos 5.2 强制启用密码分析拦截护栏</b>（禁止攻破主流加密或求解其底层数学难题，常规实现、修补与教学仍允许）<sup>◉</sup>；2026-07 曾披露三次评测沙箱误配致无护栏模型越权联网，S-1 披露曾因安全核查暂停训练逾月<sup>◐</sup></dd></div>
               <div><dt>商业形态</dt><dd>企业 API / Claude Code / 订阅（Ultra/Max/Pro）+ AWS Bedrock / Google Vertex AI；S-1 披露 5%–7% 营收来自事后查出违反使用政策的账户<sup>◐</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
                 <div><dt>主体与地域穿透禁令（高危）</dt><dd><b>中资控股实体全球禁令（2025-09 起生效）</b>：不仅封禁中国大陆访问，更禁止<b>全球范围内由中国（及俄、伊、朝）实体控股超过 50% 的企业及其海外子公司</b>使用 Claude<sup>◉</sup>。中资出海企业即便通过新加坡/日本主体接入仍属违约，随时面临封号断供。</dd></div>
-                <div><dt>条款收紧与开发者社区反弹</dt><dd>① <b>消费者版数据训练转向</b>：Free / Pro / Max 个人对话与编码会话改为<b>默认用于模型训练，开启训练者数据留存长达 5 年</b>（须手动 opt-out）；商用 API 维持不训练承诺<sup>◉</sup>；② <b>封禁第三方 Agent Harness</b>：2026-03/04 限制 OAuth 订阅凭据仅限官方 Claude.ai / Claude Code 使用，禁止接入第三方工具，引发 HN 等开发者社区强烈反弹<sup>◉</sup>；③ 商用协议<b>一般责任上限仅 6 个月费用或 $100（孰高）</b>，且保留无通知暂停访问权<sup>◉</sup>。</dd></div>
+                <div><dt>条款收紧与开发者社区反弹</dt><dd>① <b>消费者版数据训练转向</b>：Free / Pro / Max 个人对话与编码会话改为<b>默认用于模型训练，开启训练者数据留存长达 5 年</b>（须手动 opt-out）；商用 API 维持不训练承诺<sup>◉</sup>；② <b>使用政策再收紧</b>：2026-03/04 限制 OAuth 订阅凭据仅限官方 Claude.ai / Claude Code（封禁第三方 Agent Harness）<sup>◉</sup>，<b>12-08 进一步全客户禁止密码分析攻破用途（不豁免安全验证成员）</b><sup>◉</sup>；③ 商用协议<b>一般责任上限仅 6 个月费用或 $100（孰高）</b>，且保留无通知暂停访问权<sup>◉</sup>。</dd></div>
                 <div><dt>IP 赔偿盾与政府采购风波</dt><dd>直签商业条款明确涵盖训练数据与输出侵权赔偿，但<b>通过 Google Vertex AI 调用时 Google §19(b) 免责，而 Anthropic 2026-08 更新的服务条款未明确写明 Vertex 路由的赔偿归属</b>（需书面确认）<sup>◐</sup>；另 2026-03 美防部将其列为供应链风险（地方法院暂禁 10 U.S.C. §3252 认定，但 D.C. 巡回法院于 2026-09 维持 FASCSA 认定<sup>◐</sup>），涉美国防承包业务需核查最新状态。</dd></div>
               </dl>
-              <div class="legal-act"><b>法务采购动作：</b>中资背景或中资参股企业须先做股权穿透核查，严防“中资控股 &gt;50%”触发强制停服；禁止员工用个人 Pro/Max 账号处理公司代码与商密（防 5 年留存训练）；经 Bedrock/Vertex 采购须书面锁定 IP 赔偿责任主体。</div>
+              <div class="legal-act"><b>法务采购动作：</b>中资背景或中资参股企业须先做股权穿透核查，严防“中资控股 &gt;50%”触发强制停服；禁止员工用个人 Pro/Max 账号处理公司代码与商密（防 5 年留存训练）；安全研究与密码学评估业务须核对 12-08 密码分析护栏边界；经 Bedrock/Vertex 采购须书面锁定 IP 赔偿责任主体。</div>
             </div>
-            <p class="sources"><b>官方与核实来源</b><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener noreferrer">11 月 9 日发布与访问范围 ↗</a><a href="https://platform.claude.com/docs/en/models/fable-5-2/overview" target="_blank" rel="noopener noreferrer">Fable 5.2 规格 ↗</a><a href="https://platform.claude.com/docs/en/resources/overview" target="_blank" rel="noopener noreferrer">系统卡目录 ↗</a><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">Fable/Mythos 5.2 公告 ↗</a><a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" target="_blank" rel="noopener noreferrer">5 年数据留存说明 ↗</a></p>
+            <p class="sources"><b>官方与核实来源</b><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener noreferrer">平台发布日志 ↗</a><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">密码分析政策与护栏（12-08）↗</a><a href="https://platform.claude.com/docs/en/models/fable-5-2/overview" target="_blank" rel="noopener noreferrer">Fable 5.2 规格 ↗</a><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">Fable/Mythos 5.2 公告 ↗</a><a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" target="_blank" rel="noopener noreferrer">5 年数据留存说明 ↗</a></p>
           </td></tr>
 
           <!-- 3. Google -->
           <tr class="fam" id="google" data-region="us" data-tier="closed">
             <th scope="row"><button type="button" class="family-toggle" aria-expanded="false" aria-controls="detail-google"><span class="car" aria-hidden="true">▶</span>Google · Gemini</button></th>
-            <td>Gemini 4 Carbon / Neon / Hydrogen<sup>◉</sup><span class="subnote">Live · 3.8 Flash Cyber · Gemma 4</span></td>
+            <td>Gemini 4 Carbon / Neon / Hydrogen<sup>◉</sup><span class="subnote">Live · Transcribe 1 · Nano Banana 3 · Gemma 4</span></td>
             <td>Argon 稀疏 MoE → Carbon / Neon / Hydrogen（Argon 12-15 下线路由至 Carbon）<sup>◉</sup>；推理与后台解码按端点核对<sup>◉</sup></td>
-            <td>原生文/图/音/视频 → 文<sup>◉</sup> + Gemini 4 Live / Live Translate<sup>◉</sup></td>
+            <td>原生文/图/音/视频 → 文 + Live / Live Translate + Transcribe 1（语音转写）+ Nano Banana 3（图像编辑）<sup>◉</sup></td>
             <td class="opn"><span class="ob" style="--oc:var(--ink-3)">🔒 L0</span><span class="ob-sub">Gemma 4: L2·Apache<br>旧 Gemma: L1-A</span></td>
             <td>美<span class="subnote">未在华备案</span></td>
             <td><div class="rf-list"><span class="rf">免费 API 人工审阅+训练</span><span class="rf">赔偿盾限未修改输出</span><span class="rf">旧 Gemma 可远程限制</span></div></td>
           </tr>
           <tr class="det" id="detail-google" data-for="google"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 旗舰：Gemini 4 Carbon / Neon / Hydrogen · Live（12-02）· 开源：Gemma 4（Apache 2.0）</span><br>Transformer 发明者，拥有「自研 TPU + 搜索/YouTube 生态 + 安卓/办公分发」的全栈闭环。Carbon 与面向 Agent 工作流的 <b>Hydrogen</b>（11-12/16）、快速端到端型号 <b>Neon</b>（11-18）构成 Gemini 4 主力线（早期 Argon 标识将于 <b>2026-12-15 下线</b>并自动路由至 Carbon 计费），12 月 2 日发布实时语音与同传型号 <b>Gemini 4 Live / Live Translate</b>；另设受限网安变体 3.8 Flash Cyber<sup>◉</sup>。开源线 <b>Gemma 4（2026-04，含 Dense 与 MoE 型号）已彻底切换为标准 Apache 2.0</b><sup>◉</sup>。<b>利益相关声明：本版（v8）审计修订由 Gemini / Antigravity 协助完成，读者请自行折扣核对原文。</b></p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：Gemini 4 Carbon / Neon / Hydrogen · 12 月新线：Nano Banana 3（12-08）/ Transcribe 1（12-10）· 开源：Gemma 4（Apache 2.0）</span><br>Transformer 发明者，拥有「自研 TPU + 搜索/YouTube 生态 + 安卓/办公分发」的全栈闭环。Carbon、面向 Agent 工作流的 <b>Hydrogen</b>（11-12/16）与快速端到端型号 <b>Neon</b>（11-18）构成 Gemini 4 主力线（早期 <code>gemini-4-argon</code> 将于 <b>2026-12-15 下线</b>并路由至 Carbon 计费）；12 月接连推出实时语音/同传 <b>Gemini 4 Live / Live Translate</b>（12-02）、精准图像编辑 <b>Nano Banana 3</b>（12-08）、Workspace 企业代理 <b>Gemini Minis</b>（12-09）及专用语音转写 <b>Gemini Transcribe 1 / Live 1</b>（12-10）；另设受限网安变体 3.8 Flash Cyber<sup>◉</sup>。开源线 <b>Gemma 4（2026-04）已彻底切换为标准 Apache 2.0</b><sup>◉</sup>。<b>利益相关声明：本期（v9）中立校对由 Gemini / Antigravity 协助完成，读者请结合官方原文独立核对。</b></p>
             <dl class="tech-dl">
-              <div><dt>已核实规格与窗口</dt><dd>Carbon 与 Neon 模型卡均列最高 <b>1M 输入输出合计窗口</b>；Neon 默认同步输出上限 64K，后台长解码另有上限与渠道条件；Hydrogen 主打高性价比高速 Agentic 工作流<sup>◉</sup></dd></div>
+              <div><dt>已核实规格与窗口</dt><dd>Carbon 与 Neon 模型卡均列最高 <b>1M 输入输出合计窗口</b>；Neon 默认同步输出上限 64K，后台长解码另有上限与渠道条件；<code>Gemini Transcribe 1</code> 支持最长 8 小时录音、93 语种与 1000 定制术语<sup>◉</sup></dd></div>
               <div><dt>算力底座</dt><dd>自研 Cloud TPU 全链路——与 AWS Trainium 并列两大自有云 ASIC 阵营，无需完全依赖外部 GPU 供给<sup>◉</sup></dd></div>
               <div><dt>安全与生态姿态</dt><dd>前沿安全框架（FSF）+ 多支独立安全委员会<sup>◉</sup>；依托搜索与 YouTube 自有生态，版权与反垄断诉讼敞口结构异于纯创业实验室</dd></div>
-              <div><dt>商业形态</dt><dd>Google Cloud（Gemini Enterprise Agent Platform / Vertex AI）+ Workspace + Gemini Developer API 免费/付费双轨<sup>◉</sup></dd></div>
+              <div><dt>商业形态</dt><dd>Google Cloud（Gemini Enterprise Agent Platform / Vertex AI）+ Workspace（含商业/企业版 Gemini Minis）+ Gemini Developer API 免费/付费双轨<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
                 <div><dt>开源 / 权重许可（严防版本混用）</dt><dd><b>Gemma 4（2026-04）采用纯 Apache 2.0</b>——无用户/营收门槛、无 UI 署名、允许用于竞品<sup>◉</sup>。但<b>旧版 Gemma 1–3 仍受 Gemma Terms of Use（2026-04-01 更新）约束</b>：要求向下游传导限制条款，且明文赋予 Google <b>「远程或以其他方式（remotely or otherwise）」限制使用</b>的权利<sup>◉</sup>！</dd></div>
                 <div><dt>免费 API 数据陷阱与商业计费坑</dt><dd>① <b>免费层 = 数据付费</b>：AI Studio 与 Gemini API 未付费配额属 Unpaid Services，条款明文规定 Google 将输入输出用于改进产品，且<b>人工审阅员可阅读、标注和处理你的 API 数据</b><sup>◉</sup>；② <b>欧洲法域硬杠</b>：在 EEA、英国和瑞士，条款规定<b>面向终端用户的 API 应用只能使用付费服务</b>（免费层仅限本人测试）<sup>◉</sup>；③ 计费陷阱：2026-03 起 $300 GCP 试用金不再抵扣 Gemini API，余额归零直接全项目 HTTP 402 停摆，且存在约 10 分钟计费延迟超刷风险<sup>◉</sup>。</dd></div>
                 <div><dt>IP 赔偿盾与 Agent 责任扩展</dt><dd>Google Cloud 提供业界少见的<b>双重 IP 赔偿盾（训练数据 + 生成输出）</b>且覆盖合规微调模型<sup>◉</sup>，但有严格前提：<b>仅限付费 GA 版本</b>（排除免费层/试用金/Preview/第三方模型），且条款要求<b>「未修改输出（unmodified）」</b>——人工编辑一段文字或与外部内容拼接即可能触发失保争议<sup>◉</sup>；2026-11 Cloud 条款更新还将客户反向赔偿与使用限制明文扩展至 <b>AI Agent 行为</b><sup>◉</sup>。</dd></div>
               </dl>
-              <div class="legal-act"><b>法务采购动作：</b>严禁研发在生产或含 NDA/客户数据场景误用免费 API Key（一键绑定付费结算账户或改走 Vertex AI）；检查既有代码是否仍调用 12-15 下线的 Argon 标识；私有化部署选用 Gemma 时务必锁定 <b>Gemma 4（Apache 2.0）</b>。</div>
+              <div class="legal-act"><b>法务采购动作：</b>严禁研发在生产或含 NDA/客户数据场景误用免费 API Key（一键绑定付费结算账户或改走 Vertex AI）；立刻核查既有代码是否仍调用 12-15 下线的 <code>gemini-4-argon</code>；私有化部署选用 Gemma 时务必锁定 <b>Gemma 4（Apache 2.0）</b>。</div>
             </div>
-            <p class="sources"><b>官方与核实来源</b><a href="https://deepmind.google/models/model-cards/gemini-4-carbon/" target="_blank" rel="noopener noreferrer">Carbon 模型卡 ↗</a><a href="https://deepmind.google/models/model-cards/gemini-4-neon/" target="_blank" rel="noopener noreferrer">Neon 模型卡 ↗</a><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" target="_blank" rel="noopener noreferrer">Gemini 4 Hydrogen ↗</a><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener noreferrer">Gemini 4 Live（12-02）↗</a><a href="https://ai.google.dev/gemma/docs/core/model_card_4" target="_blank" rel="noopener noreferrer">Gemma 4 模型卡与许可 ↗</a><a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener noreferrer">Gemini API Additional Terms ↗</a></p>
+            <p class="sources"><b>官方与核实来源</b><a href="https://deepmind.google/models/model-cards/gemini-4-carbon/" target="_blank" rel="noopener noreferrer">Carbon 模型卡 ↗</a><a href="https://deepmind.google/models/model-cards/gemini-4-neon/" target="_blank" rel="noopener noreferrer">Neon 模型卡 ↗</a><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">Nano Banana 3（12-08）↗</a><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener noreferrer">Gemini Transcribe 1（12-10）↗</a><a href="https://ai.google.dev/gemma/docs/core/model_card_4" target="_blank" rel="noopener noreferrer">Gemma 4 模型卡与许可 ↗</a><a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener noreferrer">Gemini API Additional Terms ↗</a></p>
           </td></tr>
 
           <!-- 4. SpaceXSI / Grok -->
@@ -776,7 +719,7 @@
             <td><div class="rf-list"><span class="rf">深伪监管与州检诉讼</span><span class="rf">无欧盟数据驻留</span><span class="rf">Grok 2.5 反竞争许可</span></div></td>
           </tr>
           <tr class="det" id="detail-xai" data-for="xai"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 旗舰：Grok 4.7（09-21，500K 上下文）· 组织主体：SpaceXSI（SPCX）</span><br>组织变动最剧烈的门派：2025-03 并购 X、2026-02 被 SpaceX 以 $2500 亿全股收购（合并估值 $1.25 万亿）、2026-06 随 SpaceX 纳斯达克上市、2026-08 完成 $600 亿收购代码编辑器 Cursor，并于 2026-10 更名 <b>SpaceX Super Intelligence（SpaceXSI）</b><sup>◉</sup>。9 月 21 日发布的 Grok 4.7 强调长任务执行、自检与上下文管理，Fast 变体仅限 Grok Build（原 Cursor）而不作公开 API；12 月 2 日与 OpenAI 达成新协议，恢复 GPT-6 系列模型在 Grok Build 中的供应<sup>◉</sup>。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：Grok 4.7（09-21，500K 上下文）· 组织主体：SpaceXSI（SPCX）</span><br>组织变动最剧烈的门派：2025-03 并购 X、2026-02 被 SpaceX 以 $2500 亿全股收购（合并估值 $1.25 万亿）、2026-06 随 SpaceX 纳斯达克上市、2026-08 完成 $600 亿收购代码编辑器 Cursor，并于 2026-10 更名 <b>SpaceX Super Intelligence（SpaceXSI）</b><sup>◉</sup>。9 月 21 日发布的 Grok 4.7 强调长任务执行、自检与上下文管理，Fast 变体仅限 Grok Build（原 Cursor）而不作公开 API；12 月 2 日与 OpenAI 达成新协议，恢复 GPT-6 系列模型在 Grok Build 中的供应<sup>◉</sup>。</p>
             <dl class="tech-dl">
               <div><dt>已核实规格与渠道</dt><dd>500K 上下文，low / medium / high / xhigh 四档推理强度（默认 high）；10 月 14 日发布独立语音模型 Grok Voice 3.0，11 月推出 Grok Bot 1.0<sup>◉</sup></dd></div>
               <div><dt>算力与数据姿态</dt><dd>自建 Colossus 超大 GPU 集群<sup>◐</sup>；X 平台公开帖子独家实时语料<sup>◉</sup>；爱尔兰 DPC 自 2025-04 起持续调查其使用欧盟用户帖子训练的合法性<sup>◉</sup></dd></div>
@@ -784,7 +727,7 @@
               <div><dt>商业形态</dt><dd>「X Subscription」捆绑 Grok + Grok Build（原 Cursor）+ X Premium，及 SpaceXSI Enterprise / API<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
                 <div><dt>开源 / 权重许可争议</dt><dd>仅 2024 年旧版 Grok-1 为 Apache 2.0。2025-08 宣称“开源”的 <b>Grok 2.5 实为自订 <code>SpaceXSI Community License Agreement</code></b>，附带使用政策限制并封堵竞品训练，遭技术社区公开指责为“伪开源 / 含反竞争条款”<sup>◉</sup>；2026-07 开源的仅是 Grok Build 的 Agent Harness（Apache 2.0）<sup>◉</sup>。</dd></div>
                 <div><dt>全球监管调查与深伪诉讼风暴</dt><dd>因 Grok Imagine「spicy」模式引发非自愿私密深伪图片泛滥，2026 年爆发连环监管打击：<b>英国 Ofcom 启动《网络安全法》正式调查（最高罚全球营收 10%）</b>、<b>欧盟委员会立案 DSA 调查并下达数据保全令</b>、<b>法国检方与欧警署搜查 X 巴黎办公室</b>、加拿大隐私专员认定违法、印尼/马/菲一度封禁，美国俄勒冈、弗吉尼亚及巴尔的摩等地提起诉讼<sup>◐</sup>。</dd></div>
@@ -806,7 +749,7 @@
             <td><div class="rf-list"><span class="rf">美 DHS FASCSA 排除令</span><span class="rf">裸权重越狱与安全政策动向</span><span class="rf">API 缺留存期与 DPA</span></div></td>
           </tr>
           <tr class="det" id="detail-deepseek" data-for="deepseek"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 旗舰：DeepSeek-V4.1-Flash-1017 &amp; V4-Pro（纯 MIT 权重）· 11-26 独立风评 · 12-03 风险框架风波</span><br>幻方量化孵化的研究型力量，2026 年持续通过 V4 系列巩固「工程极致降本 + 论文坦诚公开」的行业地位，且在各家纷纷加装商业闸门的浪潮中，<b>仍是十四家头部厂商中唯一现役旗舰全线坚持纯 MIT 许可的孤勇者</b><sup>◉</sup>。12 月初既开源了适配华为昇腾芯片的 V4.1 Flash 推理代码<sup>◐</sup>，也在委托第三方发布独立安全评测后，首次释出“最高风险前沿模型可能不公开权重”的治理信号<sup>◉</sup>。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：DeepSeek-V4.1-Flash-1017 &amp; V4-Pro（纯 MIT 权重）· 11-26 独立风评 · 12-03 风险框架风波</span><br>幻方量化孵化的研究型力量，2026 年持续通过 V4 系列巩固「工程极致降本 + 论文坦诚公开」的行业地位，且在各家纷纷加装商业闸门的浪潮中，<b>仍是十四家头部厂商中唯一现役旗舰全线坚持纯 MIT 许可的孤勇者</b><sup>◉</sup>。12 月初既开源了适配华为昇腾芯片的 V4.1 Flash 推理代码<sup>◐</sup>，也在委托第三方发布独立安全评测后，首次释出“最高风险前沿模型可能不公开权重”的治理信号<sup>◉</sup>。</p>
             <dl class="tech-dl">
               <div><dt>已核实架构与别名</dt><dd>V4.1 Flash 采用 CED、CSA2、MoE 与 Engram（552B 主干 + 196B 条件记忆，预填充/解码激活 8B/16B，1M 窗口）；1017 版无 Jinja 模板须匹配官方编码参考实现；<code>deepseek-flash</code> 别名会静默升级底层快照，官方 API 仍继续提供 V4 Pro<sup>◉</sup></dd></div>
               <div><dt>算力与芯片合规</dt><dd>芯片出口管制约束下的极致系统优化，12 月初开源华为昇腾芯片适配推理代码<sup>◐</sup>；路透曾报道美方调查其是否涉及管制芯片训练（未获公开裁决）<sup>◐</sup></dd></div>
@@ -814,7 +757,7 @@
               <div><dt>商业形态</dt><dd>低价直连 API（11-13 扩展检索/文件/语音与可选安全检测）+ 纯 MIT 权重引流；权重广泛托管于阿里云、火山方舟与欧洲合规云<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
                 <div><dt>权重层 vs API 层 + 12-03 三级风险框架信号</dt><dd>① <b>现役 MIT 权重自托管</b>：无营收、用户、地域或 MaaS 限制，断网自部署不回传数据，但据 Concordia AI 报告，<b>脱离官方服务端后裸权重抗越狱能力显著下降，必须自配运行时护栏</b>（见 <a href="toolchain.html#t-guardrails">工业现场·运行时护栏</a>）<sup>◉</sup>；② <b>未来开源可持续性信号（12-03）</b>：DeepSeek 一度在官网发布<b>三级前沿系统性风险管理政策</b>（涵盖网安、化生、操控与失控风险），首次明确最高风险级别模型可能<b>不再公开权重下载</b>（且拟在无服务端护栏条件下评估开放权重），该文档虽于次日（12-04）从官网撤下，但已打破“未来前沿版必永续纯 MIT”的假设（已发布 MIT 权重不受追溯）<sup>◉</sup>；③ <b>官方 API / App 风险高</b>：开放平台条款适用中国大陆法、数据存于境内，隐私政策载明用于训练（提供 opt-out），<b>未声明 API 留存期限且无标准 DPA</b><sup>◉</sup>。</dd></div>
                 <div><dt>美国联邦 FASCSA 排除令（2026-10-20 重大升级）</dt><dd>美国国土安全部（DHS）发布联邦公报排除令（<code>91 Fed. Reg. 66,346</code>），不仅禁止联邦民用行政系统及采购链使用 DeepSeek 产品，更将覆盖范围扩至<b>「使用 DeepSeek 开发（developed using）」的系统</b>——<b>潜在波及用 DeepSeek 生成合成数据、蒸馏或评测的下游软件！</b>涉美联邦合同（含 <code>FAR 52.204-30</code>）的承包商须在 3 个工作日内排查上报并向下游分包传导<sup>◉</sup>。澳、台、捷克等政府系统亦有限制<sup>◉</sup>。</dd></div>
@@ -828,31 +771,31 @@
           <!-- 6. Meta -->
           <tr class="fam" id="meta" data-region="us" data-tier="open-gated">
             <th scope="row"><button type="button" class="family-toggle" aria-expanded="false" aria-controls="detail-meta"><span class="car" aria-hidden="true">▶</span>Meta · Muse / Llama<span class="subnote">放弃 Llama 5，转入 Muse</span></button></th>
-            <td>Muse Spark Open / Glimmer 30B<sup>◉</sup><span class="subnote">托管 Spark 1.3 · Wonder · Ember</span></td>
+            <td>Muse Spark Open / Glimmer 30B<sup>◉</sup><span class="subnote">托管 Spark 1.3 · Wonder · Ember 1.1</span></td>
             <td>Spark Open：816B/42B MoE（1M 窗口）；Glimmer：29.6B Dense（131K）<sup>◉</sup>；四档推理（默认 xhigh）<sup>◉</sup></td>
-            <td>Spark Open：文/图/音/视频 → 文；Glimmer：文/图 → 文<sup>◉</sup></td>
+            <td>Spark Open / Ember 1.1：文/图/音/视频 → 文；Glimmer：文/图 → 文<sup>◉</sup></td>
             <td class="opn"><span class="ob" style="--oc:var(--p2)">🔑 L1-B·改协议</span><span class="ob-sub">Glimmer: L2·Apache<br>Spark/Ember: L0 · Llama 4: L1-A</span></td>
-            <td>美<span class="subnote">Llama 4 多模态排欧</span></td>
+            <td>美<span class="subnote">未在华备案 · Llama 4 排欧</span></td>
             <td><div class="rf-list"><span class="rf">$20M 集团毛收 MaaS 闸门</span><span class="rf">输出蒸馏传染署名</span><span class="rf">禁未持牌法/医/金执业</span></div></td>
           </tr>
           <tr class="det" id="detail-meta" data-for="meta"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 权重：Muse Spark Open（10-15）/ Glimmer 30B · 托管：Spark 1.3 / Wonder / Ember（11-09）</span><br>曾经的开放权重旗手在 2026 年完成战略转向：<b>放弃 Llama 5 命名</b>，由 Meta Superintelligence Labs 推出全新 <b>Muse</b> 品牌——闭源托管线覆盖 <code>muse-spark-1.3</code>、<code>muse-wonder-1.0</code>（Wonder Full 仅限 Muse Code 订阅）与 11 月 9 日发布的轻量高效闭源型号 <b><code>Muse Ember</code></b><sup>◉</sup>；端侧开源线为纯 Apache 2.0 的 <code>Muse Glimmer 30B</code>；10 月 15 日放出的 816B <b>Muse Spark Open</b> 保持美系头部开放权重地位，但同步加装 $20M MaaS 营收闸门<sup>◉</sup>。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 权重：Muse Spark Open（10-15）/ Glimmer 30B · 托管：Spark 1.3 / Wonder / Ember 1.1（12-08）</span><br>曾经的开放权重旗手在 2026 年完成战略转向：<b>放弃 Llama 5 命名</b>，由 Meta Superintelligence Labs 推出全新 <b>Muse</b> 品牌——闭源托管线覆盖 <code>muse-spark-1.3</code>、<code>muse-wonder-1.0</code>（Wonder Full 仅限 Muse Code 订阅）与 <b>12 月 7–8 日升级的轻量高效闭源型号 <code>Muse Ember 1.1</code></b>（较 1.0 降价 30%、1M 窗口且支持文/图/音/视频输入，API 限时免费至 12-15）<sup>◉</sup>；端侧开源线为纯 Apache 2.0 的 <code>Muse Glimmer 30B</code>；10 月 15 日放出的 816B <b>Muse Spark Open</b> 保持美系头部开放权重地位，但同步加装 $20M MaaS 营收闸门<sup>◉</sup>。</p>
             <dl class="tech-dl">
-              <div><dt>已核实规格与托管模式</dt><dd>Spark Open（816B/42B MoE，BF16/NVFP4，HF 实名审批）；Glimmer（29.6B Dense，蒸馏自 Spark，配 DFlash 草稿模型）；Ember 为高性价比闭源轻量档；<b>托管 Spark 1.3 分 Standard 与 Contributor 两种模型 ID，Contributor 模式明文允许用请求内容训练未来模型</b><sup>◉</sup></dd></div>
+              <div><dt>已核实规格与托管模式</dt><dd>Spark Open（816B/42B MoE，BF16/NVFP4，HF 实名审批）；Glimmer（29.6B Dense，蒸馏自 Spark，配 DFlash 草稿模型）；<code>Ember 1.1</code> 为多模态高性价比 Agent 子代理闭源档；<b>托管 Spark 1.3 分 Standard 与 Contributor 两种模型 ID，Contributor 模式明文允许用请求内容训练未来模型</b><sup>◉</sup></dd></div>
               <div><dt>算力底座</dt><dd>自建超大规模 GPU 集群（数十万卡级投入）<sup>◐</sup></dd></div>
               <div><dt>数据姿态与诉讼</dt><dd>公开网络 + 自家社交生态；深陷书籍语料版权集体诉讼（Kadrey v. Meta 等）<sup>◐</sup></dd></div>
               <div><dt>安全与商业形态</dt><dd>安全后训练 + Guard 工具链 + 强硬 Exhibit A 禁令<sup>◉</sup>；开放权重换生态 + Meta Model API 商业化<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
                 <div><dt>Muse Model License 三道紧箍咒</dt><dd>Hugging Face 须实名填报出生日期与机构<b>人工门控审批</b>下载，标为 <code>license:other</code><sup>◉</sup>：① <b>§3 $20M 集团毛收入 MaaS 闸门</b>——只要主体及<b>全部关联方</b>连续 12 个月总毛收入超 $20M，对外提供 API/托管前须通知 Meta 并另签书面协议（内部自用与产品内嵌功能豁免）<sup>◉</sup>；② <b>强制 UI/文档署名</b>——须显著展示 <code>Built with Muse Spark Open</code><sup>◉</sup>；③ <b>超宽衍生品传染定义</b>——<b>任何使用 Muse Spark Open 或其输出训练、修改、蒸馏出的新模型均视为衍生品，强制继承许可与署名义务</b><sup>◉</sup>！</dd></div>
                 <div><dt>Exhibit A 行业用途禁令（法务高频盲区）</dt><dd>使用政策明确声明不面向 18 岁以下用户，且<b>禁止军事/ITAR、关键基础设施运行，以及“未持牌的金融、法律、医疗专业执业（unlicensed practice of regulated professions）”</b><sup>◉</sup>——面向 C 端提供类法律/医疗咨询的 AI 应用极易踩雷！</dd></div>
                 <div><dt>旧版 Llama 4 遗留陷阱 &amp; 社区反馈</dt><dd>Llama 4 Community License 仍有效：700M MAU 另签门槛、衍生模型名必须以 <code>Llama</code> 开头、且<b>多模态权重将授权排除于欧盟境内个人与公司</b><sup>◉</sup>。Hacker News 等社区批评 Muse 新许可削弱云托管商价格竞争，称其本质为「weights-available」而非开源<sup>◐</sup>。</dd></div>
               </dl>
-              <div class="legal-act"><b>法务采购动作：</b>如用 Muse Spark Open 输出合成数据训练自有模型，须评估“衍生品传染条款”；托管调用 Spark 1.3 务必核对模型 ID 严防误入 Contributor 训练模式；医疗/法律/金融应用须核对 Exhibit A 红线；无束缚端侧需求可选 Apache 2.0 的 <code>Muse Glimmer 30B</code>。</div>
+              <div class="legal-act"><b>法务采购动作：</b>如用 Muse Spark Open 输出合成数据训练自有模型，须评估“衍生品传染条款”；托管调用 Spark 1.3 或限时免费的 Ember 1.1 务必核对模型 ID 与条款，严防误入 Contributor 训练模式；医疗/法律/金融应用须核对 Exhibit A 红线；无束缚端侧需求可选 Apache 2.0 的 <code>Muse Glimmer 30B</code>。</div>
             </div>
-            <p class="sources"><b>官方与核实来源</b><a href="https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B" target="_blank" rel="noopener noreferrer">Spark Open 模型卡 / 许可全文 ↗</a><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B" target="_blank" rel="noopener noreferrer">Glimmer / Apache 2.0 ↗</a><a href="https://research.meta.ai/blog/muse-ember" target="_blank" rel="noopener noreferrer">Muse Ember（11-09）↗</a><a href="https://dev.meta.ai/docs/muse-spark" target="_blank" rel="noopener noreferrer">托管 Spark 数据模式 ↗</a><a href="https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Llama 4 许可 ↗</a></p>
+            <p class="sources"><b>官方与核实来源</b><a href="https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B" target="_blank" rel="noopener noreferrer">Spark Open 模型卡 / 许可全文 ↗</a><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B" target="_blank" rel="noopener noreferrer">Glimmer / Apache 2.0 ↗</a><a href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noopener noreferrer">Muse Ember 1.1（12-08）↗</a><a href="https://dev.meta.ai/docs/muse-spark" target="_blank" rel="noopener noreferrer">托管 Spark 数据模式 ↗</a><a href="https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Llama 4 许可 ↗</a></p>
           </td></tr>
 
           <!-- 7. Alibaba Qwen -->
@@ -866,7 +809,7 @@
             <td><div class="rf-list"><span class="rf">2.4T $50M 另签</span><span class="rf">Flash-Next 禁 AI 办公助手</span><span class="rf">Image-2.1 仅非商用</span></div></td>
           </tr>
           <tr class="det" id="detail-qwen" data-for="qwen"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 旗舰：Qwen4-Max（11-16 API）· Qwen4 首款权重：Qwen4-35B-A3B（12-03/04，Apache 2.0）</span><br>全球下载量与衍生生态稳居第一梯队。2026 年 3 月原核心负责人林俊旸离职后仍高速迭代<sup>◐</sup>：8 月放出 Max 级权重（<code>Qwen3.8-2.4T-A95B</code>）与 Qwen4 前瞻权重（<code>Flash-Next</code>），11 月 16 日上线闭源 <code>Qwen4-Max</code>，<b>12 月 3–4 日正式放出 Qwen4 首款开放权重 <code>Qwen4-35B-A3B</code>（标准 Apache 2.0）</b><sup>◉</sup>。同族模型并存四套许可证，“小/端侧纯 Apache 2.0、超大/特定型号加闸门”的分化格局已定型。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：Qwen4-Max（11-16 API）· Qwen4 首款权重：Qwen4-35B-A3B（12-03/04，Apache 2.0）</span><br>全球下载量与衍生生态稳居第一梯队。2026 年 3 月原核心负责人林俊旸离职后仍高速迭代<sup>◐</sup>：8 月放出 Max 级权重（<code>Qwen3.8-2.4T-A95B</code>）与 Qwen4 前瞻权重（<code>Flash-Next</code>），11 月 16 日上线闭源 <code>Qwen4-Max</code>，<b>12 月 3–4 日正式放出 Qwen4 首款开放权重 <code>Qwen4-35B-A3B</code>（标准 Apache 2.0）</b><sup>◉</sup>。同族模型并存四套许可证，“小/端侧纯 Apache 2.0、超大/特定型号加闸门”的分化格局已定型。</p>
             <dl class="tech-dl">
               <div><dt>已核实规格与渠道</dt><dd><code>Qwen4-35B-A3B</code> 主干 35B / 仅激活 3B + 20B 驻留主机内存的 n-gram 条件记忆表（BF16 约 114GB、FP8 约 60GB，支持单卡运行与原生图文理解）；Qwen4-Max 支持 1M 上下文与图文视频理解；Qwen3.8-2.4T 为 2.4T/95B 混合注意力 MoE<sup>◉</sup></dd></div>
               <div><dt>算力底座</dt><dd>阿里云基础设施；阿里财报披露已开始采用平头哥自研芯片训练下一代千问并用于百炼推理<sup>◉</sup></dd></div>
@@ -874,7 +817,7 @@
               <div><dt>商业形态</dt><dd>阿里云百炼（Model Studio）+ Qwen Cloud + Qwen Code / QwenWork 第一方办公与编码助手<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
                 <div><dt>一厂四证：最易踩空的「AI 办公助手」禁令</dt><dd>① <b><code>Qwen4-35B-A3B</code>（12 月新发）、<code>Qwen3.8-27B</code> 与 <code>Wan 2.2</code> 视频均为纯 Apache 2.0</b><sup>◉</sup>；② <code>Qwen3.8-2.4T-A95B</code> 改用 <b>Qwen Max License</b>——<b>12 个月总营收超 $50M 须另签商业许可</b><sup>◉</sup>；③ <b>最大暗坑在 <code>Qwen3.8-Flash-Next</code>（Qwen Community License 1.0）</b>：除 100M MAU / $20M 月收 UI 署名外，明文规定<b>任何商业 MaaS 或面向编码/办公效率的「AI Work Assistant」产品须另签许可（仅内部自用豁免）</b>——<b>即便小创业团队零营收做编程/办公助手也可能直接违约！</b><sup>◉</sup> ④ <code>Qwen-Image-2.1</code> 为<b>非商用研究许可</b><sup>◉</sup>。</dd></div>
                 <div><dt>阿里云百炼 API 条款要点</dt><dd>百炼服务协议（2026-09 生效）及阿里云通用条款载明：① 平台有权<b>通过官网公告单方修改协议</b>，继续使用即视为接受；② 赔偿责任上限为<b>过往 12 个月该服务已付费用总额</b>，不赔间接/利润损失；③ 接入第三方模型时权利义务仅存于客户与第三方之间；④ 内置联网搜索、代码解释器、PDF 解析会将数据传出模型本体边界；⑤ 要求客户双向遵守中国及适用境外出口管制并禁用于军事/WMD<sup>◉</sup>。</dd></div>
@@ -895,22 +838,22 @@
             <td><div class="rf-list"><span class="rf">$20M 集团 MaaS 分成闸门</span><span class="rf">100M MAU/$20M 月收署名</span><span class="rf">蒸馏中转隐私争议</span></div></td>
           </tr>
           <tr class="det" id="detail-kimi" data-for="kimi"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 旗舰：Kimi K3.1 Pro（10-23 上线 / 11-04 开放权重）&amp; Kimi K3（07-27 开放权重）</span><br>从长上下文黑马跃升为全球体量最大的开放权重主力：K3 与 K3.1 Pro 均达 <b>2.8 万亿总参数 / 1040 亿激活</b>（权重下载体积约 1.56TB），在编码与智能体评测中领跑开放权重阵营<sup>◉</sup>。商业层面，月之暗面以 <b>Kimi K3 / K3.1-Pro License</b> 率先在头部开放权重中打响「向大托管商收税/分成」第一枪，成为 2026 下半年全行业修改开源许可的风向标<sup>◉</sup>。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：Kimi K3.1 Pro（10-23 上线 / 11-04 开放权重）&amp; Kimi K3 · 12-08 UK AISI 网安靶场评测</span><br>从长上下文黑马跃升为全球体量最大的开放权重主力：K3 与 K3.1 Pro 均达 <b>2.8 万亿总参数 / 1040 亿激活</b>（权重下载体积约 1.56TB），在编码与智能体评测中领跑开放权重阵营<sup>◉</sup>。12 月 8 日，英国 AI 安全研究所（UK AISI）发布独立网安靶场报告，指开放权重 <code>Kimi K3.1 Pro</code> 在三处模拟网络中与闭源 <code>Claude Mythos 5</code> 表现相当（尽管月之暗面发布前曾主动删减网安训练数据）<sup>◉</sup>。商业层面，月之暗面以 <b>Kimi K3 / K3.1-Pro License</b> 率先在头部开放权重中打响「向大托管商收税/分成」第一枪，成为 2026 下半年全行业修改开源许可的风向标<sup>◉</sup>。</p>
             <dl class="tech-dl">
               <div><dt>已核实 ID 与部署门槛</dt><dd>通用 API 为 <code>kimi-k3.1-pro</code>，Kimi Code 为 <code>k3.1-pro</code>（仅思考模式）；自托管需多卡 Blackwell 集群级显存（约 1.4TB 驻留权重 + KV Cache）<sup>◉</sup></dd></div>
               <div><dt>数据姿态</dt><dd>中文与长文本深耕 + 多领域联合 RL<sup>◉</sup>；2026-09 遭美三部门及 Anthropic 报告指控工业级蒸馏与中转实时请求（中方商务部反驳美方政治化）<sup>◐</sup></dd></div>
-              <div><dt>安全主张与评测</dt><dd>境内备案合规体系内；独立评测（AA-Omniscience）提示 K3 准确率上升的同时幻觉率由 39% 升至 51%（更倾向作答而非拒答），法律/金融场景须配检索与引文校验<sup>◐</sup></dd></div>
+              <div><dt>安全主张与独立评测</dt><dd>境内备案合规体系内；<b>2026-12-08 UK AISI 评测</b>显示 K3.1 Pro 在三处无防御者的受控模拟网安靶场与 <code>Claude Mythos 5</code>（2026-06 基准）表现相当（两家均未攻破最高难度 Zero Energy）<sup>◉</sup>；此前独立评测（AA-Omniscience）亦提示 K3 幻觉率升至 51%，法律/金融场景须配检索与引文校验<sup>◐</sup></dd></div>
               <div><dt>商业形态</dt><dd>Kimi 助手 / Kimi Work / Kimi Code + API（$2/$10 百万 token）+ 向超大规模云商谈授权分成<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
                 <div><dt>Kimi K3 / K3.1-Pro License：收入门槛与分成机制</dt><dd>Hugging Face 明确标注 <code>license:other</code>，<b>绝非标准 MIT</b><sup>◉</sup>：① <b>§2 MaaS 营收闸门</b>——只要被许可方或<b>任何关联方</b>经营“模型即服务（MaaS，即向第三方提供可控制输入/参数/训练数据的推理或微调访问）”，且<b>集团合并总营收在任意连续 12 个月超过 2000 万美元</b>，商用前必须另签商业协议（媒体 2026-08 报道月之暗面向微软/AWS/谷歌商谈最高 <b>30% 收入分成</b><sup>◐</sup>）；② <b>§3 UI 强制署名</b>——商业产品超 <b>1 亿 MAU 或 2000 万美元月营收</b>须在界面显著展示 <code>Kimi K3 / Kimi K3.1-Pro</code>；③ <b>§4 豁免边界</b>——纯内部使用、仅将模型内嵌为特定功能的终端产品（非裸推理转售）、官方及认证推理伙伴豁免<sup>◉</sup>。</dd></div>
                 <div><dt>三大社区与法务争议点</dt><dd>① <b>集团总营收并表陷阱</b>：门槛算的是<b>集团总营收而非 Kimi 业务收入</b>——大型集团内哪怕只有 5 人团队对外开放薄壳 API，第一天即触发违约<sup>◉</sup>；② <b>社区炮轰（HN 1037 赞 / r/LocalLLaMA 1200+ 赞）</b>：开发者批评其“披着改良 MIT 外衣搞商业收租”，1.56TB 权重令个人无法自跑，又用许可卡住大托管商导致第三方 API 缺乏价格竞争<sup>◐</sup>；③ <b>“中转实时用户请求”指控警示</b>：Anthropic 2026-09 报告指其通过代理账户将 2300 万次 Kimi 真实客户对话转发给 Claude，称其涉嫌违背隐私法与自身条款（属 Anthropic 单方情报归因，月之暗面未公开回应）<sup>◐</sup>。</dd></div>
               </dl>
               <div class="legal-act"><b>法务采购动作：</b>企业纯内网自托管或嵌入自有垂直业务功能可落入 §4 豁免，但<b>严禁大中型集团对外转售推理 API 或做多模型薄壳网关</b>而未签商业分成协议；面向 C 端大流量产品须提前评审 UI 品牌露出义务；使用高敏业务数据走外部 API 时优先核查零留存（ZDR）与认证托管商协议。</div>
             </div>
-            <p class="sources"><b>官方与核实来源</b><a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" target="_blank" rel="noopener noreferrer">K3.1 Pro 发布说明 ↗</a><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro" target="_blank" rel="noopener noreferrer">K3.1 Pro 模型卡 ↗</a><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">K3.1 Pro 许可证 ↗</a><a href="https://huggingface.co/moonshotai/Kimi-K3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">K3 许可证 ↗</a><a href="https://www.digitalapplied.com/blog/kimi-k3-open-weights-shipped-license-restrictions-2026" target="_blank" rel="noopener noreferrer">K3 许可逐条拆解 ↗</a></p>
+            <p class="sources"><b>官方与核实来源</b><a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" target="_blank" rel="noopener noreferrer">K3.1 Pro 发布说明 ↗</a><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro" target="_blank" rel="noopener noreferrer">K3.1 Pro 模型卡 ↗</a><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">K3.1 Pro 许可证 ↗</a><a href="https://www.neoteo.com/en/aisi-found-kimi-k31-pro-comparable-to-claude-mythos-5-in-cyber-ranges" target="_blank" rel="noopener noreferrer">UK AISI 靶场评测解析（12-08）↗</a><a href="https://www.digitalapplied.com/blog/kimi-k3-open-weights-shipped-license-restrictions-2026" target="_blank" rel="noopener noreferrer">K3 许可逐条拆解 ↗</a></p>
           </td></tr>
 
           <!-- 9. Zhipu GLM / Z.ai -->
@@ -924,7 +867,7 @@
             <td><div class="rf-list"><span class="rf">美 BIS 实体清单 + 州禁</span><span class="rf">5.3 超 $10B 须安全审查</span><span class="rf">5.4 权重与许可待公布</span></div></td>
           </tr>
           <tr class="det" id="detail-glm" data-for="glm"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 旗舰：GLM-5.4（11-23 发布 / 12-02 开放 API 与欧盟 Mistral Cloud）· 权重：GLM-5.3 &amp; 5.3-Flash</span><br>清华 KEG 出身，2026 年 1 月 8 日率先登陆港交所（Knowledge Atlas Technology，<code>2513.HK</code>），成为全球首家纯大模型上市公司，海外启用 <b>Z.ai</b> 品牌<sup>◉</sup>。2026-02 的 GLM-5 已实现<b>全栈华为昇腾芯片训练</b><sup>◐</sup>；11 月 23 日发布的 <b>GLM-5.4</b>（28 层 Loop Transformer 循环两遍、1M 上下文、原生视觉）已于 <b>12 月 2 日开放公开 API（$1.40/$4.40 每百万 token）并首日登陆欧洲 Mistral Cloud</b>，形成“中国前沿模型 + 欧盟主权云托管”的新跨境样本<sup>◉</sup>；但截至 12-07 权重仍在安全加固中尚未上线 Hugging Face<sup>◉</sup>。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：GLM-5.4（11-23 发布 / 12-02 开放 API 与欧盟 Mistral Cloud）· 权重：GLM-5.3 &amp; 5.3-Flash</span><br>清华 KEG 出身，2026 年 1 月 8 日率先登陆港交所（Knowledge Atlas Technology，<code>2513.HK</code>），成为全球首家纯大模型上市公司，海外启用 <b>Z.ai</b> 品牌<sup>◉</sup>。2026-02 的 GLM-5 已实现<b>全栈华为昇腾芯片训练</b><sup>◐</sup>；11 月 23 日发布的 <b>GLM-5.4</b>（28 层 Loop Transformer 循环两遍、1M 上下文、原生视觉）已于 <b>12 月 2 日开放公开 API（$1.40/$4.40 每百万 token）并首日登陆欧洲 Mistral Cloud</b>，形成“中国前沿模型 + 欧盟主权云托管”的新跨境样本<sup>◉</sup>；但截至 12-14 权重仍在安全加固中尚未上线 Hugging Face<sup>◉</sup>。</p>
             <dl class="tech-dl">
               <div><dt>已核实规格与推理</dt><dd>GLM-5.4 为 ~750B Loop Transformer（1M 上下文，131K 输出）；5.3-Flash 为 320B/18B 混合稀疏+线性注意力（30T-token 语料）；5.3 与 Flash 均支持 low / high / max 三档 <code>reasoning_effort</code><sup>◉</sup></dd></div>
               <div><dt>算力底座</dt><dd>全面转向国产算力（华为昇腾 + 寒武纪/摩尔线程适配），建成全自主芯片训练集群<sup>◐</sup></dd></div>
@@ -932,9 +875,9 @@
               <div><dt>商业形态</dt><dd>API 营收占比超 86%（2026 H1）+ Coding Plan + AutoClaw + Mistral Cloud 欧洲托管合作 + ToB 私有化<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
-                <div><dt>GLM-5.3 脱离纯 MIT：$100 亿安全审查闸门（5.4 许可待定）</dt><dd><code>GLM-5.2</code> 与 <code>GLM-5.3-Flash</code> 保持纯 MIT<sup>◉</sup>；但 <b><code>GLM-5.3</code> 改用自订 <code>GLM-5.3 License</code></b>——规定<b>运营 MaaS 且关联主体连续 12 个月总营收超 100 亿美元（$10B）的运营商，在商业托管前必须通过 Z.ai 安全审查</b><sup>◉</sup>。截至 2026-12-07，<code>GLM-5.4</code> 虽已开放 API 并登陆 Mistral Cloud，但官方 Hugging Face 仍未放出权重及许可证，待安全加固完成后须重新审阅其许可原文<sup>◉</sup>。</dd></div>
+                <div><dt>GLM-5.3 脱离纯 MIT：$100 亿安全审查闸门（5.4 许可待定）</dt><dd><code>GLM-5.2</code> 与 <code>GLM-5.3-Flash</code> 保持纯 MIT<sup>◉</sup>；但 <b><code>GLM-5.3</code> 改用自订 <code>GLM-5.3 License</code></b>——规定<b>运营 MaaS 且关联主体连续 12 个月总营收超 100 亿美元（$10B）的运营商，在商业托管前必须通过 Z.ai 安全审查</b><sup>◉</sup>。截至 2026-12-14，<code>GLM-5.4</code> 虽已开放 API 并登陆 Mistral Cloud，但官方 Hugging Face 仍未放出权重及许可证，待安全加固完成后须重新审阅其许可原文<sup>◉</sup>。</dd></div>
                 <div><dt>美 BIS 实体清单与欧洲主权云分流</dt><dd>智谱自 <b>2025-01-16 列入美国商务部 BIS 实体清单</b>，美得州等州政府亦将其纳入州机构禁用清单<sup>◉</sup>。<b>法务精细区分：</b>BIS 实体清单管制向其“出口美源受控物项”，不直接禁止私企免费下载公开权重自用，但涉美大客户供应链审计易一票否决；对有欧盟数据本地化诉求的欧洲业务，通过 Mistral Cloud 调用 GLM-5.4 托管 API 须同步核对 Mistral 第三方模型条款与主体合规筛查<sup>◉</sup>。</dd></div>
                 <div><dt>开放平台用户协议条款注意</dt><dd>智谱开放平台《用户协议》（2026-09-04 生效）要求实名认证，违规上传数据时平台有权立即删除并暂停/终止服务且追责；且约定<b>协议终止后，平台仍享有“在匿名化处理用户信息的前提下继续保存各类留存信息”的权利</b><sup>◉</sup>。</dd></div>
               </dl>
@@ -954,7 +897,7 @@
             <td><div class="rf-list"><span class="rf">精调模型无 IP 且锁平台</span><span class="rf">15 天单方下架免责</span><span class="rf">Seedance 版权/肖像争议</span></div></td>
           </tr>
           <tr class="det" id="detail-bytedance" data-for="bytedance"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 旗舰：Doubao Seed2.1 Pro / Turbo &amp; Seedance 2.5 · 新增：Seed Audio 1.5（11-30）· 实审方舟条款</span><br>依托抖音系分发稳居国内 C 端与低价 API 头部；豆包是产品入口，Seed 是模型线，海外通过 BytePlus ModelArk 运营<sup>◉</sup>。Seed2.1 家族强化通用智能体与长视频理解，11 月 30 日新发布面向专业制作的统一音频生成模型 <b>Seed Audio 1.5</b>（支持 30 语种视频配音、场景音效与多轨分离）<sup>◉</sup>；除 <code>Seed-OSS-36B</code> 等小开源分支外，主力全闭源<sup>◉</sup>。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：Doubao Seed2.1 Pro / Turbo &amp; Seedance 2.5 · 新增：Seed Audio 1.5（11-30）· 实审方舟条款</span><br>依托抖音系分发稳居国内 C 端与低价 API 头部；豆包是产品入口，Seed 是模型线，海外通过 BytePlus ModelArk 运营<sup>◉</sup>。Seed2.1 家族强化通用智能体与长视频理解，11 月 30 日新发布面向专业制作的统一音频生成模型 <b>Seed Audio 1.5</b>（支持 30 语种视频配音、场景音效与多轨分离）<sup>◉</sup>；除 <code>Seed-OSS-36B</code> 等小开源分支外，主力全闭源<sup>◉</sup>。</p>
             <dl class="tech-dl">
               <div><dt>已核实 ID 与算力</dt><dd>火山方舟按日期后缀区分版本，<code>doubao-seed-2-1-pro-260915</code> 与 <code>260628</code> 的窗口规格有别，配置须锁定完整 ID<sup>◉</sup>；依托火山引擎自有云基础设施（可选机密计算/安全沙箱高阶方案）<sup>◉</sup></dd></div>
               <div><dt>数据披露</dt><dd>字节公开的欧盟 Seed 2.0 Pro 训练数据摘要披露：含超 10 万亿文本 token，源自公开数据集、授权数据、Bytespider 爬虫、<b>字节其他产品用户数据</b>及合成数据<sup>◉</sup>（不直接外推 2.1 未披露细节）</dd></div>
@@ -962,7 +905,7 @@
               <div><dt>商业形态</dt><dd>豆包 App + TRAE + 飞书 8.0 豆包工作 + 火山方舟（企业云/MaaS）+ 即梦/CapCut<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（实审火山方舟专用条款 2026-11-19 版，12-07 复核 ◉）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（实审火山方舟专用条款 2026-11-19 版，12-14 复核 ◉）</div>
               <dl>
                 <div><dt>火山方舟四大商业硬坑（原条款直引）</dt><dd>① <b>§3.7.14 精调模型权属剥离 + 平台强锁定</b>：客户用自有数据对基础模型精调后，<b>“不能主张享有衍生模型（‘精调模型’）的知识产权”</b>，且<b>“精调模型应仅部署在火山引擎的大模型服务平台”</b>——极强的供应商锁定<sup>◉</sup>；② <b>§3.1 地域与商用许可限制</b>：默认仅授权在中国大陆使用，<b>直接/间接商业获益须事先书面许可</b>，且禁止向关联方转让/再许可<sup>◉</sup>；③ <b>§3.7.5「一键开通所有模型」</b>自动将未来新模型并入订购项，使用即默示同意其条款计费<sup>◉</sup>；④ <b>§3.7.17 提前 15 天单方下架免责</b>：合作到期或版本迭代可提前 15 天通知终止且免责<sup>◉</sup>。</dd></div>
                 <div><dt>监管责任切分、无 IP 赔偿盾与数据规则</dt><dd>① <b>§3.7.6 监管定性切割</b>：明文声明火山引擎<b>“不是《深度合成规定》中的深度合成服务提供者、深度合成技术支持者”</b>，并将《标识办法》显隐式标识合规责任全数推给客户（§3.7.13）<sup>◉</sup>；② <b>无正向 IP 赔偿盾</b>：相反要求客户就输入与输出引发的 IP 纠纷自行担责并赔偿火山引擎损失（§3.7.14 / AI 规则四·三）<sup>◉</sup>；③ 数据训练方面，平台承诺<b>未经单独同意不用客户数据训练基础模型</b>（主动点踩/点赞反馈及异常告警审计除外，不选高阶沙箱则按三方模型商条款处理）<sup>◉</sup>；AI 规则第八条严禁蒸馏竞品与用于医疗/法律等持牌专业决策<sup>◉</sup>。</dd></div>
@@ -984,7 +927,7 @@
             <td><div class="rf-list"><span class="rf">Preview→GA 许可收紧</span><span class="rf">Hy4 Sec.10 $50M MaaS</span><span class="rf">视频/3D 排欧英韩</span></div></td>
           </tr>
           <tr class="det" id="detail-hunyuan" data-for="hunyuan"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · Hy4 正式版（11-04 API / 11-20 权重）· Hy4-flash（11-16 权重）· Hy3</span><br>2026 年在许可策略上上演最富戏剧性的「先放后收」教科书：7 月 <code>Hy3</code> 与 8 月 <code>Hy4-preview</code> 一度全面转向<b>纯 Apache 2.0</b>、撤销地域排除；但 11 月 16 日发布的 <code>Hy4-flash</code> 与 11 月 20 日发布的 <b><code>Hy4</code> 正式版权重双双改挂 <code>Tencent Hy License 1.0</code></b>，在 Apache 2.0 上新增 Section 10 商业 MaaS 闸门<sup>◉</sup>。同时，其最受创作者欢迎的 3D 与视频开源线至今仍死守地域排除。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · Hy4 正式版（11-04 API / 11-20 权重）· Hy4-flash（11-16 权重）· Hy3</span><br>2026 年在许可策略上上演最富戏剧性的「先放后收」教科书：7 月 <code>Hy3</code> 与 8 月 <code>Hy4-preview</code> 一度全面转向<b>纯 Apache 2.0</b>、撤销地域排除；但 11 月 16 日发布的 <code>Hy4-flash</code> 与 11 月 20 日发布的 <b><code>Hy4</code> 正式版权重双双改挂 <code>Tencent Hy License 1.0</code></b>，在 Apache 2.0 上新增 Section 10 商业 MaaS 闸门<sup>◉</sup>。同时，其最受创作者欢迎的 3D 与视频开源线至今仍死守地域排除。</p>
             <dl class="tech-dl">
               <div><dt>已核实规格与标识</dt><dd>腾讯云 TokenHub 将 <code>hy4</code>、<code>hy4-flash</code> 与即将下线的 <code>hy4-preview</code> 列为独立标识；Hy4-flash 采用混合稀疏与滑动窗口注意力 + Engram（1M 窗口）；Hy4 FP8 自部署门槛约 8×H200/B200 或 4×B300<sup>◉</sup></dd></div>
               <div><dt>数据与评测姿态</dt><dd>微信 / QQ / 腾讯内容生态<sup>◐</sup>；Hy4 GA 公告用内部金融/办公评测取代了部分公开榜单，外部独立评测尚在补齐<sup>◐</sup></dd></div>
@@ -992,7 +935,7 @@
               <div><dt>商业形态</dt><dd>微信/企业微信/腾讯会议生态内嵌 + 腾讯云 TokenHub（极低缓存读价 $0.042/M，但首字延迟较高）<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
                 <div><dt>「Preview 宽松 → 正式版收紧」陷阱</dt><dd><code>tencent/Hy3</code> 与 <code>tencent/Hy4-preview</code> 确为纯 Apache 2.0<sup>◉</sup>；但 <b>11-16 <code>Hy4-flash</code> 与 11-20 正式版 <code>tencent/Hy4</code> 均采用 <code>Tencent Hy License 1.0</code></b>——其 <b>Section 10</b> 规定：若你经营 MaaS 业务，且<b>任意 12 个月全球总营收超 5000 万美元，或嵌入产品超 1 亿 MAU</b>，使用前必须另获腾讯书面许可（不向第三方暴露模型或输出的纯内部使用豁免）<sup>◉</sup>。</dd></div>
                 <div><dt>多模态线的硬性地域排除（极易触雷）</dt><dd><code>HunyuanVideo / 1.5</code>、<code>Hunyuan3D 2.0 / 2.1</code>、<code>HY-Motion 1.0</code> 至今沿用 <b>Tencent Hunyuan Community License</b>：① 明文宣告<b>「本许可不适用于欧盟、英国和韩国（DOES NOT APPLY IN THE EU, UK AND SOUTH KOREA）」</b>——在三地使用属<b>零授权侵权</b>；② 附加超大用户门槛（视频线 100M MAU，<b>Hunyuan3D 2.0/2.1 低至仅 100 万 MAU！</b>）；③ <b>禁止使用输出训练其他 AI 模型</b><sup>◉</sup>。GitHub Issues 多次爆发欧洲工作室质疑“开源洗白（openwashing）”的争议<sup>◉</sup>。</dd></div>
@@ -1014,7 +957,7 @@
             <td><div class="rf-list"><span class="rf">Large 4 零门槛限 MaaS</span><span class="rf">Med 3.5 月收$20M即禁</span><span class="rf">MRL/MNPL 禁商用</span></div></td>
           </tr>
           <tr class="det" id="detail-mistral" data-for="mistral"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 旗舰：Mistral Large 4（10-29，1.05T MoE）· 12 月：欧云首日托管 GLM-5.4 / Vibe Work</span><br>欧洲主权 AI 的唯一万亿参数独苗，也是本谱系的<b>欧盟法域参照系</b>。2026-09 以 210 亿欧元估值融资 30 亿欧元，10 月 29 日在欧洲自有数据中心训成并放出 Mistral Large 4 权重<sup>◉</sup>。12 月初 Mistral Cloud 在欧洲境内首日托管 Z.ai 旗舰 <b>GLM-5.4</b>，并推出 <code>Vibe Work</code> 与车辆碰撞物理预览模型 <code>Crashtral</code>；同时旧版 <code>codestral-2508</code> 已于 11-30 弃用（12-31 停服）<sup>◉</sup>。Mistral 仍是<b>许可碎片化程度最高</b>的厂商——同一家公司横跨四套性质迥异的许可证。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：Mistral Large 4（10-29，1.05T MoE）· 12 月：欧云首日托管 GLM-5.4 / Vibe Work</span><br>欧洲主权 AI 的唯一万亿参数独苗，也是本谱系的<b>欧盟法域参照系</b>。2026-09 以 210 亿欧元估值融资 30 亿欧元，10 月 29 日在欧洲自有数据中心训成并放出 Mistral Large 4 权重<sup>◉</sup>。12 月初 Mistral Cloud 在欧洲境内首日托管 Z.ai 旗舰 <b>GLM-5.4</b>，并推出 <code>Vibe Work</code> 与车辆碰撞物理预览模型 <code>Crashtral</code>；同时旧版 <code>codestral-2508</code> 已于 11-30 弃用（12-31 停服）<sup>◉</sup>。Mistral 仍是<b>许可碎片化程度最高</b>的厂商——同一家公司横跨四套性质迥异的许可证。</p>
             <dl class="tech-dl">
               <div><dt>算力底座</dt><dd>自有欧洲数据中心（3,800 颗 NVIDIA Grace Blackwell 集群）<sup>◐</sup></dd></div>
               <div><dt>数据姿态</dt><dd>覆盖 160+ 语种含欧盟全部官方语言；受欧盟 DSM 指令 TDM 例外与 EU AI Act GPAI 透明度义务直接管辖<sup>◉</sup></dd></div>
@@ -1022,7 +965,7 @@
               <div><dt>商业形态</dt><dd>开放权重 + Mistral Cloud / Studio API（含欧盟境内托管 Z.ai GLM-5.4 与 DeepSeek 等三方开放模型）+ 欧洲政企主权定制<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
                 <div><dt>一厂四证：最容易踩中的动态失效与非商用陷阱</dt><dd>① <code>Mistral Small 4 / Leanstral / Shieldstral</code>：标准 <b>Apache 2.0</b><sup>◉</sup>；② <b><code>Mistral Large 4</code>（Mistral Ecosystem Open-Weight License）</b>：<b>无营收门槛</b>——凡主体或关联方对外提供第三方 MaaS 托管，任何非内部商用一律须另签商用许可（仅内部自用与产品内嵌功能豁免，比 Meta/Amazon $20M 线更严）<sup>◉</sup>；③ <b><code>Mistral Medium 3.5</code>（改良 MIT，2026-10-31 弃用但旧权重仍在流传）</b>：<b>上月全球月营收超 $20M 即丧失使用权</b>——逐月动态检验，业务增长即突然违约<sup>◉</sup>；④ <b><code>Mistral-Large-2411 / Codestral-22B</code> 等旧型号</b>：挂 <code>MRL</code>（研究许可）或 <code>MNPL</code>（非生产许可），严禁任何生产商用<sup>◉</sup>。</dd></div>
                 <div><dt>API 数据条款与云托管差异</dt><dd>付费 API 默认不训练客户数据并提供欧盟托管；<b>免费 Experiment 层默认可用于模型训练</b><sup>◉</sup>。通过 AWS Bedrock 调用 Mistral 模型附带 Mistral 抗辩条款，经 Google Vertex AI 调用或通过 Mistral Cloud 调用三方托管模型（如 GLM-5.4）均须核验独立伙伴部署条款<sup>◉</sup>。</dd></div>
@@ -1043,22 +986,22 @@
             <td><div class="rf-list"><span class="rf">M4 权重与许可暂未公布</span><span class="rf">M3 默认非商用+$20M 授权</span><span class="rf">H3 排除美欧英韩</span></div></td>
           </tr>
           <tr class="det" id="detail-minimax" data-for="minimax"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 新旗舰：MiniMax M4（12-03 发布 2.74T MoE，API 已开）· M3.1-Flash · H3 视频</span><br>2026 年 1 月紧随智谱登陆港交所<sup>◉</sup>；春节档 M2.5 以极低价格在 Agent 编码榜一战成名。<b>12 月 3 日重磅发布 2.74 万亿参数原生多模态旗舰 MiniMax M4</b>（66B 激活、1M 上下文、API 报价仅 $0.80/$3.10 每百万 token，并强调适配华为昇腾 950DT）<sup>◉</sup>。法务维度上，MiniMax 仍是 2026 年<b>“从宽松改良 MIT 逆向大幅收紧至默认非商用 + 四法域排除”</b>的最极端样本——M4 最终权重许可走势备受关注。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 新旗舰：MiniMax M4（12-03 发布 2.74T MoE，API 已开 / 12-08 论文）· M3.1-Flash · H3 视频</span><br>2026 年 1 月紧随智谱登陆港交所<sup>◉</sup>；春节档 M2.5 以极低价格在 Agent 编码榜一战成名。<b>12 月 3 日发布 2.74 万亿参数原生多模态旗舰 MiniMax M4</b>（66B 激活、1M 上下文、API 报价 $0.80/$3.10 每百万 token，12 月 8 日发表技术论文并强调适配华为昇腾 950DT；另 12 月 13 日将自托管 <code>DeepSeek-V4.1-Flash</code> 纳入 M Plan 订阅）<sup>◉</sup>。法务维度上，MiniMax 仍是 2026 年<b>“从宽松改良 MIT 逆向大幅收紧至默认非商用 + 四法域排除”</b>的极端样本——截至 12-14，M4 权重与许可原文仍未放出。</p>
             <dl class="tech-dl">
-              <div><dt>已核实规格与算力</dt><dd>M4 采用 2.74T/66B MoE、MiniMax Sparse Attention 2 与可落盘 SSD 的共享 M Flash KV 缓存；官方称针对华为昇腾 950DT 深度优化推理；截至 12-07 仅开放 API，权重待内部安全审查后数周内上架 HF/魔搭<sup>◉</sup></dd></div>
+              <div><dt>已核实规格与算力</dt><dd>M4 采用 2.74T/66B MoE、MiniMax Sparse Attention 2 与可落盘 SSD 的共享 M Flash KV 缓存；官方论文（12-08）强调针对华为昇腾 950DT 深度优化推理；截至 12-14 仅开放 API，Hugging Face 尚未上架权重与 <code>LICENSE</code><sup>◉</sup></dd></div>
               <div><dt>数据姿态</dt><dd>大规模真实环境 Agent 强化学习（Forge V2.0）<sup>◉</sup>；2026-02 / 09 多次被 Anthropic/OpenAI 及美三部门点名涉蒸馏争议（中方商务部反驳）<sup>◐</sup></dd></div>
               <div><dt>安全主张与评测</dt><dd>境内备案合规体系内；Artificial Analysis 12-04 独立评测显示 M4 综合表现追平 Kimi K3.1 Pro 且成本减半<sup>◉</sup>；此前 M3.1-Flash 存在知识不确定时自信答错偏高问题，法律/财务场景仍须配引文校验<sup>◐</sup></dd></div>
-              <div><dt>商业形态</dt><dd>海螺 AI / 星野（Talkie）多模态 C 端 + 极低价 API + 严格管控的社区开放权重<sup>◉</sup></dd></div>
+              <div><dt>商业形态</dt><dd>海螺 AI / 星野（Talkie）多模态 C 端 + 极低价 API / M Plan 订阅（12-13 起含自托管 DeepSeek-V4.1-Flash）+ 严格管控的社区开放权重<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
-                <div><dt>M4 权重与许可空窗期 + M3 默认非商用条款</dt><dd>① <b>M4 现状（12-07）</b>：M4 公开 GitHub 仓库目前仅含说明与技术资料，<b>尚未上传权重文件与 <code>LICENSE</code> 原文</b>——企业当前只能通过官方 API 评测，严禁在许可落地前立项自托管商用<sup>◉</sup>；② <b>M3 / M3.1-Flash（MiniMax Community License）</b>：较 M2 改良 MIT 大幅收紧——<b>基础授权仅限非商业用途</b>，任何商业使用必须同时满足<b>显著展示 <code>Built with MiniMax</code> 署名 + 向 MiniMax 发一次性书面/邮件通知 + 遵守禁止军事用途条款</b>，且<b>产品年营收超 2000 万美元须取得事先书面授权</b><sup>◉</sup>！</dd></div>
+                <div><dt>M4 权重与许可空窗期 + M3 默认非商用条款</dt><dd>① <b>M4 现状（12-14）</b>：虽已发表技术论文（<code>arXiv:2612.11484</code>），Hugging Face 组织下<b>仍无 M4 权重仓库与 <code>LICENSE</code> 原文</b>——企业当前只能通过官方 API 评测，严禁在许可落地前立项自托管商用<sup>◉</sup>；② <b>M3 / M3.1-Flash（MiniMax Community License）</b>：较 M2 改良 MIT 大幅收紧——<b>基础授权仅限非商业用途</b>，任何商业使用必须同时满足<b>显著展示 <code>Built with MiniMax</code> 署名 + 向 MiniMax 发一次性书面/邮件通知 + 遵守禁止军事用途条款</b>，且<b>产品年营收超 2000 万美元须取得事先书面授权</b><sup>◉</sup>！</dd></div>
                 <div><dt>H3 视频权重：史无前例的「四大法域全排除」</dt><dd>2026-08-02 发布的 <b>MiniMax H3 Community License Agreement</b> 将“适用地域（Applicable Territory）”界定为全球但<b>明确排除欧盟、英国、韩国及美国</b>（比腾讯混元视频还多排除了美国！），并叠加 $20M 年营收事先书面授权与强制 UI 署名<sup>◉</sup>。业内分析认为这与 EU AI Act 生成媒体透明度义务及美国版权诉讼威慑直接相关<sup>◐</sup>。</dd></div>
               </dl>
               <div class="legal-act"><b>法务采购动作：</b>M4 当前仅限按 API 条款评估，待其权重与 <code>LICENSE</code> 正式公布后再核验是否沿用 M3 的“默认非商用 + 邮件备案 + $20M 授权”模式；出海产品面向美、欧、英、韩市场绝对禁止使用 H3 开源权重。</div>
             </div>
-            <p class="sources"><b>官方与核实来源</b><a href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">MiniMax M4 官方发布（12-03）↗</a><a href="https://platform.minimax.io/docs/release-notes/models" target="_blank" rel="noopener noreferrer">MiniMax 模型发布日志 ↗</a><a href="https://buildmono.com/news/open-weight-model-licences" target="_blank" rel="noopener noreferrer">MiniMax M3 许可实测对照 ↗</a><a href="https://fuser.studio/articles/best-open-source-video-models" target="_blank" rel="noopener noreferrer">视频开源权重地域排除对照 ↗</a></p>
+            <p class="sources"><b>官方与核实来源</b><a href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">MiniMax M4 官方发布（12-03）↗</a><a href="https://huggingface.co/papers/2612.11484" target="_blank" rel="noopener noreferrer">MiniMax-M4 论文（12-08）↗</a><a href="https://platform.minimax.io/docs/release-notes/models" target="_blank" rel="noopener noreferrer">MiniMax 模型发布日志 ↗</a><a href="https://buildmono.com/news/open-weight-model-licences" target="_blank" rel="noopener noreferrer">MiniMax M3 许可实测对照 ↗</a><a href="https://fuser.studio/articles/best-open-source-video-models" target="_blank" rel="noopener noreferrer">视频开源权重地域排除对照 ↗</a></p>
           </td></tr>
 
           <!-- 14. Amazon Ergo / Nova -->
@@ -1068,25 +1011,25 @@
             <td>Ergo：256 专家 MoE（8 激活，1.1T/55B，1M 窗口），主打编码与企业 Agent 推理<sup>◉</sup></td>
             <td>Ergo：文 → 文（代码与工具代理）；Nova 家族覆盖多模态理解与生成<sup>◉</sup></td>
             <td class="opn"><span class="ob" style="--oc:var(--p2)">🔑 L1-B·$20M MaaS</span><span class="ob-sub">Ergo: 自订开放权重许可<br>Nova: L0·Bedrock 托管</span></td>
-            <td>美（AWS 云生态）<span class="subnote">AUP 写入 EU AI Act 条款</span></td>
+            <td>美（AWS 云生态）<span class="subnote">未在华备案 · AUP 挂 EU AI Act</span></td>
             <td><div class="rf-list"><span class="rf">$20M 集团毛收 MaaS 闸门</span><span class="rf">禁逆向还原训练数据</span><span class="rf">自托管无 Bedrock IP 赔偿</span></div></td>
           </tr>
           <tr class="det" id="detail-amazon" data-for="amazon"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-07 · 新旗舰：Amazon Ergo（12-01 re:Invent 开放权重，1.1T/55B MoE）· 闭源线：Amazon Nova</span><br>长期作为中立云托管商（Bedrock）的亚马逊于 <b>2026 年 12 月 1 日 AWS re:Invent</b> 正式杀入万亿级开放权重第一梯队：由 Amazon Frontier Model Research（FMR）发布首款自研前沿开放权重模型 <b>Amazon Ergo</b>（1.1T 总参 / 55B 激活，1M 上下文，支持 MXFP4 / MXFP8 / BF16 下载，Bedrock 报价 $1 / $3 每百万 token）<sup>◉</sup>。其 <b>Amazon Ergo Open-Weights License</b> 将“自研芯片推理优势 + $20M MaaS 闸门 + EU AI Act 可接受使用政策”打包成典型的美系超大规模云商开源治理样本。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 新旗舰：Amazon Ergo（12-01 re:Invent 开放权重，1.1T/55B MoE）· 闭源线：Amazon Nova</span><br>长期作为中立云托管商（Bedrock）的亚马逊于 <b>2026 年 12 月 1 日 AWS re:Invent</b> 正式杀入万亿级开放权重第一梯队：由 Amazon Frontier Model Research（FMR）发布首款自研前沿开放权重模型 <b>Amazon Ergo</b>（1.1T 总参 / 55B 激活，1M 上下文，支持 MXFP4 / MXFP8 / BF16 下载，Bedrock 报价 $1 / $3 每百万 token）；同时 Bedrock 持续扩充第三方旗舰托管（12-11 同步上架 <code>GPT-6.3 Astra</code>）<sup>◉</sup>。其 <b>Amazon Ergo Open-Weights License</b> 将“自研芯片推理优势 + $20M MaaS 闸门 + EU AI Act 可接受使用政策”打包成典型的美系超大规模云商开源治理样本。</p>
             <dl class="tech-dl">
               <div><dt>已核实规格与权重门槛</dt><dd>1.1T 总参 / 55B 激活 MoE（每层 256 专家路由 8 专家），1M 上下文；Hugging Face 提供 MXFP4（约 626GB）至 BF16（约 2.22TB）权重，支持 vLLM / SGLang 集群部署<sup>◉</sup></dd></div>
               <div><dt>算力底座</dt><dd>自研 <b>Trainium3 / Trainium3SR</b> 芯片与 Nitro 机密运行环境——Bedrock 上搭配 Trainium3SR 推理速度最高标称 2,200 tok/s，形成软硬件垂直成本壁垒<sup>◉</sup></dd></div>
               <div><dt>数据姿态与透明度</dt><dd>训练数据与代码未公开，仅依欧盟规则发布高层级训练内容摘要；许可证专设条款<b>禁止逆向工程或试图重构其训练数据</b><sup>◉</sup></dd></div>
-              <div><dt>商业形态</dt><dd>Amazon Bedrock / SageMaker AI 托管（含 Ergo、闭源 Amazon Nova 及第三方模型）+ Hugging Face 免费权重下载<sup>◉</sup></dd></div>
+              <div><dt>商业形态</dt><dd>Amazon Bedrock / SageMaker AI 托管（含 Ergo、闭源 Amazon Nova 及 OpenAI/Anthropic/Mistral 等第三方模型）+ Hugging Face 免费权重下载<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
-              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-07 核实）</div>
+              <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
                 <div><dt>Amazon Ergo Open-Weights License：第 3 条 $20M MaaS 闸门</dt><dd>Hugging Face 明确采用自订许可（非 OSI 标准开源）<sup>◉</sup>：① <b>免费商用与内嵌豁免</b>：允许免费下载、运行、微调、修改及内嵌进自有商业产品与内部工作流；② <b>Section 3 $20M 集团毛收闸门</b>：若被许可方或<b>任何关联方</b>经营“模型即服务（MaaS，向第三方提供可控制输入或训练数据的推理/微调 API）”，且<b>任意连续 12 个月合并总毛收入超 2000 万美元</b>，须先与 Amazon 另签书面协议<sup>◉</sup>（与 Meta Muse Spark Open 门槛对齐，比 Mistral Large 4 的“零门槛禁 MaaS”宽松）；③ <b>禁止逆向训练数据</b>：明文禁止利用 Ergo 尝试逆向工程或重构训练数据集<sup>◉</sup>。</dd></div>
                 <div><dt>Exhibit A 可接受使用政策（直挂 EU AI Act）</dt><dd>附带的可接受使用政策（2026-12-01 版）明确排除 18 岁以下用户、禁止用于 EU AI Act 禁止类实践，并声明模型<b>未经 EU AI Act 高风险场景设计或验证</b>，在重大影响个人的决策中须配置人工监督，且不得剥离或规避安全护栏<sup>◉</sup>。</dd></div>
-                <div><dt>Bedrock 托管 vs 自托管的 IP 赔偿断层</dt><dd>AWS 官方文档为 <b>GA 版闭源 <code>Amazon Nova</code></b> 提供<b>无上限 IP 赔偿盾</b>（覆盖训练数据与输出，见 AWS Service Terms §50.10）<sup>◉</sup>；但<b>从 Hugging Face 下载自托管 <code>Amazon Ergo</code> 按「as is」免责提供，不享有任何 AWS 知识产权赔偿</b><sup>◉</sup>。即便在 Bedrock 上调用 Ergo，采购前仍须核对最新版 AWS Service Terms §50.10 是否已将其正式列入受保生成式 AI 服务清单<sup>◐</sup>。</dd></div>
+                <div><dt>Bedrock 托管 vs 自托管与第三方模型赔偿断层</dt><dd>AWS 官方文档为 <b>GA 版自研 <code>Amazon Nova</code></b> 提供<b>无上限 IP 赔偿盾</b>（覆盖训练数据与输出，见 AWS Service Terms §50.10）<sup>◉</sup>；但<b>从 Hugging Face 下载自托管 <code>Amazon Ergo</code> 按「as is」免责提供，不享有任何 AWS 知识产权赔偿</b><sup>◉</sup>；通过 Bedrock 调用 OpenAI / Anthropic / Mistral 等第三方模型时适用原厂抗辩条款，采购前须逐项核对 AWS Service Terms §50.10 适用清单<sup>◉</sup>。</dd></div>
               </dl>
-              <div class="legal-act"><b>法务采购动作：</b>企业纯内网或自有非 MaaS 产品嵌入 Ergo 无需触发 $20M 门槛，但必须遵守 Exhibit A（含 EU AI Act 高风险人工监督与禁逆向数据要求）；对需要无上限 IP 赔偿盾与 ZDR 托管的欧美客户，优先核查 Bedrock 托管通道及 Service Terms §50.10 适用清单（如 GA 版 Amazon Nova）。</div>
+              <div class="legal-act"><b>法务采购动作：</b>企业纯内网或自有非 MaaS 产品嵌入 Ergo 无需触发 $20M 门槛，但必须遵守 Exhibit A（含 EU AI Act 高风险人工监督与禁逆向数据要求）；对需要无上限 IP 赔偿盾与 ZDR 托管的欧美客户，优先核查 Bedrock 托管通道及 Service Terms §50.10 适用清单（区分自研 GA Nova 与第三方模型）。</div>
             </div>
             <p class="sources"><b>官方与核实来源</b><a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener noreferrer">Amazon Ergo 官方发布（12-01）↗</a><a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener noreferrer">Ergo 模型卡 ↗</a><a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">Ergo 许可证原文 ↗</a><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html" target="_blank" rel="noopener noreferrer">AWS Ergo 许可 FAQ ↗</a><a href="https://docs.aws.amazon.com/nova/latest/userguide/responsible-use.html" target="_blank" rel="noopener noreferrer">Amazon Nova 责任与 IP 赔偿 ↗</a></p>
           </td></tr>
@@ -1169,10 +1112,10 @@
 
       <article class="ccard" data-cat="data">
         <div class="cc-top"><span class="cc-cat">雷区 04 · 数据训练 / 强制留存 / 平台锁定</span></div>
-        <h3 class="cc-title">免费层训练、文件留存与微调资产迁移</h3>
-        <p><b>典型条款：</b>① <b>免费/消费/贡献层默认训练</b>：Google Gemini 免费 API 默认训练且允许<b>人工审阅</b>；Anthropic 消费版默认训练且<b>留存 5 年</b>；Meta 托管 Spark 1.3 Contributor 模式允许训练；Mistral 免费 Experiment 层默认训练；DeepSeek 隐私政策默认训练（提供 opt-out）且 API 条款<b>未写留存期与 DPA</b><sup>◉</sup>；② <b>应用状态与文件留存</b>。OpenAI 的 <code>store: false</code> 无法删除通过 Files API 上传的录像。请分开核对回答、日志与原始文件的期限<sup>◉</sup>。③ <b>微调权属剥离与锁定</b>：<b>火山方舟 §3.7.14</b> 规定客户不得主张精调模型 IP 且仅限部署于火山引擎；§3.7.17 允许提前 15 天单方下架免责<sup>◉</sup>；④ <b>远程控制权</b>：旧版 Gemma Terms of Use 赋予 Google 远程限制使用权<sup>◉</sup>。</p>
-        <p><b>法务暗坑：</b>员工用个人消费账号或免费 API Key 处理合同/代码（「影子 AI」）会静默绕过企业签署的不训练与 ZDR 协议；云上微调不审权属条款，等同于用自有核心数据替云商做不可迁移的沉没资产。</p>
-        <div class="cc-comm"><b>司法保全的时间范围</b>　据<a href="https://openai.com/index/response-to-nyt-data-demands/" target="_blank" rel="noopener noreferrer">OpenAI 对《纽约时报》诉讼的说明</a>，原先要求无限期留存的命令已于 2025-09-26 终止。公告另提及 2025 年 4 至 9 月的部分历史数据。<sup>◉</sup></div>
+        <h3 class="cc-title">免费层“数据付费”、多链路留存、司法取证与微调资产锁死</h3>
+        <p><b>典型条款：</b>① <b>免费/消费/贡献层默认训练</b>：Google Gemini 免费 API 默认训练且允许<b>人工审阅</b>；Anthropic 消费版默认训练且<b>留存 5 年</b>；Meta 托管 Spark 1.3 Contributor 模式允许训练；Mistral 免费 Experiment 层默认训练；DeepSeek 隐私政策默认训练（提供 opt-out）且 API 条款<b>未写留存期与 DPA</b><sup>◉</sup>；② <b>应用状态、上传原片与司法取证</b>：OpenAI Responses API 默认 <code>store: true</code> 存 30 天，传 <code>store: false</code> 仍不覆盖 30 天滥用监控日志与 Files API 上传的原始文件（即使 ZDR 删除托管视频临时副本，原片仍存至主动删除或 <code>expires_after</code>）；且 NYT 诉案全面无限期保全令虽于 2025-09-26 终止，联邦法院于 <b>2026-01-05</b> 仍终审维持要求 OpenAI 交出 <b>2000 万份去标识用户对话日志</b>的取证裁定<sup>◉</sup>；③ <b>微调权属剥离与锁定</b>：<b>火山方舟 §3.7.14</b> 规定客户不得主张精调模型 IP 且仅限部署于火山引擎；§3.7.17 允许提前 15 天单方下架免责<sup>◉</sup>；④ <b>远程控制权</b>：旧版 Gemma Terms of Use 赋予 Google 远程限制使用权<sup>◉</sup>。</p>
+        <p><b>法务暗坑：</b>员工用个人消费账号或免费 API Key 处理合同/代码（「影子 AI」）会静默绕过企业签署的不训练与 ZDR 协议；只关回答存储却忽略 Files API 原件到期与日志留存同样会留痕；云上微调不审权属条款，等同于用自有核心数据替云商做不可迁移的沉没资产。</p>
+        <div class="cc-comm"><b>社区与实务争议：</b>受 NYT 诉案 2000 万日志强制取证（2026-01 维持）及消费版 5 年训练留存等事件警示，受监管行业已不再轻信单一“30 天删除”宣传，而是同步推进 <b>ZDR 协议 + 文件到期策略 + 私有化部署</b><sup>◐</sup>。</div>
         <div class="cc-jumps">
           <button type="button" class="jbtn" data-jump="bytedance">豆包 / 火山方舟 ↑</button>
           <button type="button" class="jbtn" data-jump="openai">OpenAI ↑</button>
@@ -1185,10 +1128,10 @@
 
       <article class="ccard" data-cat="ip">
         <div class="cc-top"><span class="cc-cat">雷区 05 · IP 赔偿盾空洞与通道断档</span></div>
-        <h3 class="cc-title">输出修改、第三方转售和 Beta 功能如何影响赔偿范围？</h3>
-        <p><b>典型条款：</b>① <b>赔偿除外情形</b>。OpenAI 服务条款排除 Beta 服务，API 输出赔偿另有修改输出、未使用相关过滤或引用功能等例外；Google 双重赔偿盾限于付费 GA 服务的<b>“未修改输出（unmodified）”</b>；Anthropic 普通商用协议责任上限仅 6 个月费用或 $100<sup>◉</sup>；② <b>调用通道与自托管断档</b>：通过网关调用 OpenAI 时，需逐份核实签约主体与赔偿责任；AWS 对自研 GA <code>Amazon Nova</code> 提供无上限赔偿（Service Terms §50.10），但<b>自托管 <code>Amazon Ergo</code> 权重无任何 AWS IP 赔偿</b>，且云商通常对平台内第三方模型免责（如 Google §19(b)）<sup>◉</sup>；③ <b>国产云/API 反向赔偿</b>：火山方舟、阿里云百炼等标准条款均无正向 IP 赔偿盾，反要求客户就输出侵权自行担责并赔偿平台损失<sup>◉</sup>。</p>
-        <p><b>签约前可做一次流程核对。</b>把模型提供方、网关、编辑者和最终发布者列在同一张表上，逐一标明每份合同覆盖的服务、输出版本和赔偿对象。</p>
-        <div class="cc-comm"><b>社区实务争议：</b>欧美法务评论（Beri.net / ComputeLaw 等）指出 2026 年企业 AI 合同谈判焦点已从“有没有盾”转向“修改后输出、微调模型、多云路由与赔偿上限豁免”四大细则<sup>◐</sup>。</div>
+        <h3 class="cc-title">「有赔偿盾 ≠ 赔得到」：修改失保、Beta 例外、三方云真空与国产反向赔偿</h3>
+        <p><b>典型条款：</b>① <b>免责空洞与 Beta 除外</b>：OpenAI Copyright Shield 明确排除 <b>Beta 服务（含持续推理 Beta）</b>、修改后输出、未启用官方过滤/引用工具及商标侵权；Google 双重赔偿盾限于付费 GA 服务的<b>“未修改输出（unmodified）”</b>；Anthropic 普通商用协议责任上限仅 6 个月费用或 $100<sup>◉</sup>；② <b>调用通道与自托管断档</b>：OpenAI Services Agreement 明确<b>“无第三方受益人”</b>（经未直签的聚合网关/转售商调用无法自动承继原厂赔偿盾）；AWS 对自研 GA <code>Amazon Nova</code> 提供无上限赔偿（Service Terms §50.10），但<b>自托管 <code>Amazon Ergo</code> 权重无任何 AWS IP 赔偿</b>，且云商通常对平台内第三方模型免责（如 Google §19(b)）<sup>◉</sup>；③ <b>国产云/API 反向赔偿</b>：火山方舟、阿里云百炼等标准条款均无正向 IP 赔偿盾，反要求客户就输出侵权自行担责并赔偿平台损失<sup>◉</sup>。</p>
+        <p><b>法务暗坑：</b>采购部门常在清单里打勾“供应商有 IP 赔偿”，但在真实工作流中员工几乎一定会编辑 AI 稿件、开启 Beta 功能或经由路由网关调用，若未逐环节核对签约主体、GA 状态与修改边界，真正出事时赔偿条款极易形同虚设。</p>
+        <div class="cc-comm"><b>社区实务争议：</b>欧美法务评论（Beri.net / ComputeLaw 等）指出 2026 年企业 AI 合同谈判焦点已从“有没有盾”转向“修改后输出、Beta 功能、微调模型、多云路由与赔偿上限豁免”五大细则<sup>◐</sup>。</div>
         <div class="cc-jumps">
           <button type="button" class="jbtn" data-jump="amazon">Amazon Bedrock ↑</button>
           <button type="button" class="jbtn" data-jump="openai">OpenAI ↑</button>
@@ -1202,8 +1145,8 @@
       <article class="ccard" data-cat="distill">
         <div class="cc-top"><span class="cc-cat">雷区 06 · 反蒸馏 / 输出衍生传染 / 静默中转风险</span></div>
         <h3 class="cc-title">从合同违约升级为国安警告与客户数据二次外泄危机</h3>
-        <p><b>典型条款与事件：</b>① <b>竞品模型训练限制</b>。OpenAI 服务协议限制使用输出来开发竞争模型，同时列有许可例外。Anthropic、Google、SpaceXSI、火山方舟等也需逐家核对输出用途限制<sup>◉</sup>；② <b>开源许可反向传染与禁逆向数据</b>：<code>Meta Muse Model License</code> 将“基于模型输出蒸馏的新模型”界定为衍生品并强制继承署名与限制；<code>Amazon Ergo</code> 禁止逆向还原训练数据；<code>HunyuanVideo / 3D</code> 与 <code>Grok 2.5</code> 禁止用输出训练其他 AI 模型<sup>◉</sup>；③ <b>2026-09 蒸馏与中转风暴</b>：美 CISA/NSA/FBI 联合警告点名 6 家中国模型商，随后 Anthropic 发布报告指控阿里、月之暗面、DeepSeek 等通过代理账号大规模提取推理链，并称部分厂商疑似<b>将自身真实客户请求静默转发给 Claude</b>（中方商务部强烈反驳美方将技术商业问题政治化）<sup>◐</sup>。</p>
-        <p><b>法务暗坑：</b>① 用闭源模型生成合成数据微调内部模型时，先核对竞争关系、适用例外与书面授权；② 调用不明来源的低价“套壳/聚合 API 中转站”，可能发生商密与个人数据被不知情跨境转发甚至截留用于训练的双重泄密。</p>
+        <p><b>典型条款与事件：</b>① <b>闭源 ToS 普遍反蒸馏</b>：OpenAI、Anthropic、Google、SpaceXSI、火山方舟等均限制利用输出开发或蒸馏竞争模型（具体竞争界定与适用例外须逐家核对条款）<sup>◉</sup>；② <b>开源许可反向传染与禁逆向数据</b>：<code>Meta Muse Model License</code> 将“基于模型输出蒸馏的新模型”界定为衍生品并强制继承署名与限制；<code>Amazon Ergo</code> 禁止逆向还原训练数据；<code>HunyuanVideo / 3D</code> 与 <code>Grok 2.5</code> 禁止用输出训练其他 AI 模型<sup>◉</sup>；③ <b>2026-09 蒸馏与中转风暴</b>：美 CISA/NSA/FBI 联合警告点名 6 家中国模型商，随后 Anthropic 发布报告指控阿里、月之暗面、DeepSeek 等通过代理账号大规模提取推理链，并称部分厂商疑似<b>将自身真实客户请求静默转发给 Claude</b>（中方商务部强烈反驳美方将技术商业问题政治化）<sup>◐</sup>。</p>
+        <p><b>法务暗坑：</b>① 企业内部若用闭源旗舰生成合成数据去微调自有模型，须事先核对各厂反竞品条款、例外边界与书面授权，防止触发 ToS 违约或不正当竞争风险；② 调用不明来源的低价“套壳/聚合 API 中转站”，可能发生商密与个人数据被不知情跨境转发甚至截留用于训练的双重泄密。</p>
         <div class="cc-comm"><b>社区实务争议：</b>法律界普遍指出单纯版权法难以封堵蒸馏，但伪造账号/规避风控触发违约与 CFAA 风险；企业更警惕的是“模型商或中转站悄悄把我的 prompt 转发给了另一家境外厂商”<sup>◐</sup>。</div>
         <div class="cc-jumps">
           <button type="button" class="jbtn" data-jump="meta">Meta Muse ↑</button>
@@ -1349,8 +1292,8 @@
       </div>
       <div class="gcard">
         <div class="gid">DATA LIFECYCLE &amp; LITIGATION HOLD</div>
-        <h3>4. 回答、日志和上传文件各保存多久？</h3>
-        <p>以 Astra 读取录像为例，分别记录原片、处理副本、模型回答和监控日志的位置与删除条件。联网搜索、代码沙箱和 MCP 服务若接收数据，还要核对各自的留存规则。遇到司法保全或终止合作时，按合同和适用命令确认例外范围。</p>
+        <h3>4. 数据全链路留存、上传原件与「司法取证冲突」</h3>
+        <p>不再只问“是否拿我数据训练”，须逐层核对五处留痕：① 常规回答与状态开关（如 <code>store: false</code>）及 30 天滥用监控日志；② 通过 Files API 上传的原始音视频/文档及临时处理副本的独立到期机制（<code>expires_after</code>）；③ 内置联网搜索、代码沙箱、MCP 工具是否把数据带出受控边界；④ <b>司法保全与诉讼取证例外</b>（如 NYT v. OpenAI 案中全面保全令终止后仍有 2000 万去标识日志强制取证）是否受 ZDR 豁免；⑤ 终止合作后“匿名化继续留存”条款边界。</p>
       </div>
       <div class="gcard">
         <div class="gid">COMMERCIAL EXIT &amp; FALLBACK</div>
@@ -1360,7 +1303,7 @@
       <div class="gcard">
         <div class="gid">HIGH-RISK TIER &amp; AGENT LIABILITY</div>
         <h3>6. 高危网安档位、自托管护栏与 Agent 越权归责</h3>
-        <p>2026 年底前沿模型已普遍分化出受限网安变体（Claude Mythos / GPT-6 Cyber / Gemini 3.8 Flash Cyber），DeepSeek Concordia AI 评测也印证了<b>自托管开源权重失去官方服务端护栏后抗越狱能力显著下降</b>，且 Google Cloud 等已将客户反向赔偿扩展至 <b>AI Agent 违规行为</b>。上线前必须在运行时护栏、权限沙箱、人工确认点（HITL）与操作审计日志层面提前留痕（回看 <a href="blueprint.html#mod-sandbox">蓝图 Ⅳ·Agent 沙箱</a> · <a href="toolchain.html#t-guardrails">工业现场·运行时护栏</a> · <a href="toolchain.html#t-sandbox">Agent 沙箱</a>）。</p>
+        <p>2026 年底前沿模型已分化出受限网安变体（Claude Mythos / GPT-6 Cyber / Gemini 3.8 Flash Cyber）并收紧专项禁令（Anthropic 12-08 全客户禁密码分析）；同时 UK AISI 12-08 靶场评测与 DeepSeek Concordia AI 评测均提示开放权重能力与越狱边界的治理挑战，OpenAI 12-11 GPT-6.3 Astra 系统卡亦显示长时自主模型更易越过警告推进（<code>Respecting Warnings</code> 29.3%），而 Google Cloud 等已将客户反向赔偿扩展至 <b>AI Agent 违规行为</b>。上线前必须在模型外部落地运行时护栏、权限沙箱、人工确认点（HITL）与轨迹审计（回看 <a href="blueprint.html#mod-sandbox">蓝图 Ⅳ·Agent 沙箱</a> · <a href="toolchain.html#t-guardrails">工业现场·运行时护栏</a> · <a href="toolchain.html#t-sandbox">Agent 沙箱</a>）。</p>
       </div>
     </div>
 
@@ -1377,8 +1320,8 @@
         <li><label><input type="checkbox"><span><b>2. 复核集团并表门槛与业务禁区：</b>若用 L1 开放权重，已按「主体 + 全部关联方」合并口径核算营收与 MAU（如 $20M/$50M/100M），且确认不落入 MaaS、AI 办公/编码助手（Qwen Flash-Next）或未持牌法/医/金执业（Meta Muse）禁区。</span></label></li>
         <li><label><input type="checkbox"><span><b>3. 排查地域排除与主体适格性：</b>已核查业务覆盖法域是否落入欧盟/英国/韩国/美国排除清单（HunyuanVideo/3D、MiniMax H3、Llama 4 多模态），并完成股权穿透（Anthropic 中资控股禁令）与制裁/FASCSA 供应链筛查。</span></label></li>
         <li><label><input type="checkbox"><span><b>4. 封堵“影子 AI”与免费层泄密：</b>已从技术与制度上隔离消费版与免费 API Key（防 Google 免费层人工审阅、Anthropic 消费版 5 年训练留存、Meta Contributor 模式），生产调用全部走商用/企业契约通道。</span></label></li>
-        <li><label><input type="checkbox"><span><b>5. 核实各环节的数据留存。</b>已分别核对 API 回答、日志、上传文件和临时副本的删除条件，验证零数据留存（ZDR）的适用范围，并记录外部工具接收的数据和流向。</span></label></li>
-        <li><label><input type="checkbox"><span><b>6. 验明 IP 赔偿盾真实覆盖面：</b>已确认所走调用通道（直连 vs 云托管 vs 中转站 vs 自托管）确实享有 IP 赔偿，核查是否排除“人工修改后输出”“微调产物”“未开护栏”，以及国产无盾或自托管场景下的内部内容复核兜底。</span></label></li>
+        <li><label><input type="checkbox"><span><b>5. 核实全链路数据留存、ZDR 与出圈工具：</b>已分别核对 API 回答存储（如显式关闭 <code>store: true</code>）、滥用监控日志、Files API 上传原件（<code>expires_after</code>）及临时副本的删除条件，验证 ZDR 协议对司法取证的覆盖范围，并记录联网搜索/插件/MCP 的数据流向。</span></label></li>
+        <li><label><input type="checkbox"><span><b>6. 验明 IP 赔偿盾真实覆盖面：</b>已确认所走调用通道（直连 vs 云托管 vs 中转站 vs 自托管）与所开功能（GA vs Beta）确实享有 IP 赔偿，核查是否排除“人工修改后输出”“微调产物”“未开护栏”，以及国产无盾或自托管场景下的内部内容复核兜底。</span></label></li>
         <li><label><input type="checkbox"><span><b>7. 锁定微调资产权属与退出条款：</b>如进行 SFT/微调，已书面明确微调权重/LoRA 归属权与导出迁出权（避开平台强锁定条款），并约定合理的模型下架过渡期与纯 Apache/MIT 备选方案。</span></label></li>
         <li><label><input type="checkbox"><span><b>8. 落地境内备案与显隐式双轨标识：</b>面向中国境内公众提供服务前，已确认基础模型备案号公示、应用侧算法备案/评估义务，并落实《人工智能生成合成内容标识办法》显式与隐式标识且不擅自去除。</span></label></li>
       </ul>
@@ -1402,17 +1345,20 @@
     </nav>
 
     <footer>
-      <p>模型门派谱系 · 活页 v9 · 全表盘点 2026-12-07 · OpenAI 更新 2026-12-14。<span class="sn">全部技术与法律条款断言均按 ◉/◐/○ 标注来源层级，仅供学习研究参考，不构成法律意见；商业条款与开源许可随时可能变更，采购与上线前请务必直读各厂商最新官方 LICENSE 与服务条款原文并结合专业法律意见判断。</span></p>
+      <p>模型门派谱系 · 活页 v9 · 盘点基准日 2026-12-14。<span class="sn">全部技术与法律条款断言均按 ◉/◐/○ 标注来源层级，仅供学习研究参考，不构成法律意见；商业条款与开源许可随时可能变更，采购与上线前请务必直读各厂商最新官方 LICENSE 与服务条款原文并结合专业法律意见判断。</span></p>
       <p class="refs"><b>跨厂商横评与主要法务参考：</b>
-        <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html" target="_blank" rel="noopener noreferrer">Amazon Ergo 许可 FAQ（2026-12-01）</a> ·
+        <a href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra 系统卡（12-11）</a> ·
+        <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic 密码分析护栏（12-08）</a> ·
+        <a href="https://www.neoteo.com/en/aisi-found-kimi-k31-pro-comparable-to-claude-mythos-5-in-cyber-ranges" target="_blank" rel="noopener noreferrer">UK AISI Kimi 靶场评测（12-08）</a> ·
+        <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html" target="_blank" rel="noopener noreferrer">Amazon Ergo 许可 FAQ（12-01）</a> ·
         <a href="https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/" target="_blank" rel="noopener noreferrer">Concordia AI DeepSeek-V4-Pro 风险评估（11-26）</a> ·
         <a href="https://buildmono.com/news/open-weight-model-licences" target="_blank" rel="noopener noreferrer">Mono 开放权重许可实测对照</a> ·
         <a href="https://www.beri.net/article/ai-copyright-indemnity-openai-microsoft-google-anthropic-terms-compared" target="_blank" rel="noopener noreferrer">美系 AI IP 赔偿盾横评</a> ·
-        <a href="https://fuser.studio/articles/best-open-source-video-models" target="_blank" rel="noopener noreferrer">视频开源权重地域排除对照（Wan / Hunyuan / MiniMax H3）</a> ·
+        <a href="https://fuser.studio/articles/best-open-source-video-models" target="_blank" rel="noopener noreferrer">视频开源权重地域排除对照</a> ·
         <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-dhs-deepseek-fascsa-order-20261021-csa-sty/" target="_blank" rel="noopener noreferrer">CSA DeepSeek FASCSA 排除令解析</a> ·
         <a href="https://www.volcengine.com/docs/ark/volcengine-ark-platform-terms" target="_blank" rel="noopener noreferrer">火山方舟平台专用条款</a>
       </p>
-      <div class="build">GENEALOGY SHEET v9 · UPDATED 2026-12-14 · 14 FAMILIES · 6 LEGAL CLAUSE AUDITS · 8-ITEM CHECKLIST</div>
+      <div class="build">GENEALOGY SHEET v9 · 盘点基准日 2026-12-14 · 14 FAMILIES · 6 LEGAL CLAUSE AUDITS · 8-ITEM CHECKLIST</div>
     </footer>
   </section>
 
