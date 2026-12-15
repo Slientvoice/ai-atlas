@@ -3,6 +3,7 @@
 ## 模型门派谱系 v9 · 2026-12-14
 
 - **全表 14 家统一校对（盘点基准日 2026-12-14）**：恢复全站跨厂商中立尺度与统一档案结构，去除单厂商顶部专题导流与倾斜表述，同时保留窄屏矩阵按家族逐项展开的阅读优化。
+- **DeepSeek 1214 迭代同步**：更新至 12-14 发布的 `DeepSeek-V4.1-Flash-1214`（继续维持纯 MIT 权重，同步上架 Hugging Face / ModelScope / Cloudflare Workers AI），记录官方首次披露英伟达 GPU 与华为昇腾 950DT 联合训练、并行工具调用（Responses API 固定开启）、`deepseek-flash` 原地切换且峰谷单价不变、仅供参考的 `chat_template.jinja`（以 `encoding.py` 为准）、以及桌面电脑操作（CUA）在 macOS/Windows 下的录屏/辅助功能权限、无人值守 `allow` 风险与目标应用自动化条款边界。
 - **OpenAI 档案中立校对**：同步 12-11 发布的 `GPT-6.3 Astra`（原生音频、工具回看视频、24h Beta 持续推理、同步登陆 Amazon Bedrock 及与 `GPT-6.2 Sol` 的 1.05M 窗口与价档对照），并补全其官方系统卡「过度坚持」回归（`Respecting Warnings` 17.4%→29.3%、`AgentReplay` 12.3%→30.3%）、Files API 原片单独留存、Service Terms 对 Beta 服务的赔偿除外、无第三方受益人限制，以及 NYT 诉案「2025-09-26 无限期保全令终止 + 2026-01-05 维持交出 2000 万去标识日志」的完整司法事实。
 - **同步其余门派 12 月第二周更新**：
   - **Anthropic**：补录 12-08 使用政策更新及全客户（含安全验证成员）密码分析（cryptanalysis）实时护栏、12-11 RSP 3.4 风险更新与个人套餐移除旧版 Sonnet 4.6。

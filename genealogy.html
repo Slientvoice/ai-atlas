@@ -457,7 +457,7 @@
 
   <div class="loose">
     <span class="lt">📎 资料版本与阅读说明 · 谱系 v8（2026-12-07）→ v9（<time id="survey-date" datetime="2026-12-14">2026-12-14</time>）</span>
-    <p><b>本期全表复核与更新：</b>以 <b>2026-12-14</b> 为统一基准日跨厂商中立校对 14 家档案，同步 12 月第二周主要迭代与治理变化——<b>OpenAI</b> 发布 <code>GPT-6.3 Astra</code>（12-11，原生音频、工具回看视频、Beta 24h 持续推理与同步登陆 Bedrock），并核对其系统卡 <code>Respecting Warnings</code>（17.4%→29.3%）/ <code>AgentReplay</code>（12.3%→30.3%）过度坚持回归、Files API 原片单独留存、Beta 赔偿除外及 NYT 诉案「2025-09-26 全面保全令终止 + 2026-01-05 维持交出 2000 万去标识日志」全貌；<b>Anthropic</b> 12-08 修订使用政策并全客户上线密码分析（cryptanalysis）实时护栏、12-11 发布 RSP 3.4 风险更新；<b>Google</b> 推出 <code>Nano Banana 3</code>（12-08）与 <code>Gemini Transcribe 1 / Live 1</code>（12-10），提示 <code>gemini-4-argon</code> 12-15 下线；<b>Meta</b> 12-07/08 发布 <code>Muse Ember 1.1</code>（较 1.0 降价 30%、支持音视频输入）；<b>UK AISI</b> 12-08 报告开放权重 <code>Kimi K3.1 Pro</code> 在三处模拟网安靶场与 <code>Claude Mythos 5</code> 表现相当；<code>MiniMax M4</code>（12-08 发表论文）与 <code>GLM-5.4</code> 开放权重及许可证截至 12-14 仍待释放。同时保留窄屏按家族逐项展开的阅读优化。</p>
+    <p><b>本期全表复核与更新：</b>以 <b>2026-12-14</b> 为统一基准日跨厂商中立校对 14 家档案，同步 12 月第二周主要迭代与治理变化——<b>DeepSeek</b> 发布 <code>V4.1-Flash-1214</code>（12-14，纯 MIT 权重，官方首次确认英伟达 GPU 与华为昇腾 950DT 联合训练，新增并行工具调用与桌面电脑操作 CUA，<code>deepseek-flash</code> 原地切换且单价不变）；<b>OpenAI</b> 发布 <code>GPT-6.3 Astra</code>（12-11，原生音频、工具回看视频、Beta 24h 持续推理与同步登陆 Bedrock），并核对其系统卡 <code>Respecting Warnings</code>（17.4%→29.3%）/ <code>AgentReplay</code>（12.3%→30.3%）过度坚持回归、Files API 原片单独留存、Beta 赔偿除外及 NYT 诉案「2025-09-26 全面保全令终止 + 2026-01-05 维持交出 2000 万去标识日志」全貌；<b>Anthropic</b> 12-08 修订使用政策并全客户上线密码分析（cryptanalysis）实时护栏、12-11 发布 RSP 3.4 风险更新；<b>Google</b> 推出 <code>Nano Banana 3</code>（12-08）与 <code>Gemini Transcribe 1 / Live 1</code>（12-10），提示 <code>gemini-4-argon</code> 12-15 下线；<b>Meta</b> 12-07/08 发布 <code>Muse Ember 1.1</code>（较 1.0 降价 30%、支持音视频输入）；<b>UK AISI</b> 12-08 报告开放权重 <code>Kimi K3.1 Pro</code> 在三处模拟网安靶场与 <code>Claude Mythos 5</code> 表现相当；<code>MiniMax M4</code>（12-08 发表论文）与 <code>GLM-5.4</code> 开放权重及许可证截至 12-14 仍待释放。同时保留窄屏按家族逐项展开的阅读优化。</p>
     <p><b>利益相关与核验边界：</b>本页历次版本由多模型 AI 辅助检索整理（先后经 OpenAI / GPT、Anthropic / Claude 与 Google / Gemini 参与，本期 v9 由 Gemini 进行跨厂商中立校对），对各家厂商均力求统一尺度、以官方原文与多方一手材料为准，读者仍应结合原始文档独立判断。本页仅供学习与研究参考，<b>不构成法律意见</b>；采购与上线前请直读最新 <code>LICENSE</code> 与服务条款原文并咨询执业律师。</p>
     <div class="legend">
       <b>来源三级标注</b>
@@ -486,9 +486,9 @@
       <div class="rung" style="--lc:var(--p1)">
         <div class="lv">L3 方法透明<small>纯宽松权重 + 详尽报告/系统代码</small></div>
         <div class="rd">
-          <p>不仅放纯 MIT 权重，还持续公开架构与工程细节（CED、CSA2、Engram 条件记忆及昇腾推理代码等），但训练语料仍不公开；且 12 月三级风险框架释放了未来高风险前沿版本未必全放权重的信号。</p>
+          <p>不仅放纯 MIT 权重，还持续公开架构与工程细节（CED、CSA2、Engram 条件记忆及英伟达+昇腾 950DT 联合训练/推理栈等），但训练语料仍不公开；12-14 <code>V4.1-Flash-1214</code> 仍维持纯 MIT，但 12-03 三级风险框架已释放未来高风险前沿版本未必全放权重的信号。</p>
           <div class="chips">
-            <a class="chip" href="#deepseek">DeepSeek（V4.1 Flash-1017 / V4 Pro · 纯 MIT<sup>◉</sup>）</a>
+            <a class="chip" href="#deepseek">DeepSeek（V4.1 Flash-1214 / V4 Pro · 纯 MIT<sup>◉</sup>）</a>
             <span class="chip side">权重层极度宽松；但官方 API 另受中国法域与美联邦 FASCSA 排除令约束</span>
           </div>
         </div>
@@ -576,7 +576,7 @@
   <section class="blk" id="sec-matrix">
     <div class="sec-kicker">SECTION 02 · 14 MODEL FAMILIES × TECHNICAL &amp; LEGAL MATRIX</div>
     <h2 id="matrix-title">门派矩阵 · 十四家 × 技术分叉与合规排雷档案</h2>
-    <p class="sec-lead" id="matrix-help">按法域或开放姿态筛选；<b>点击任意一行（或用 Tab 选中门派按钮后按回车/空格）</b>展开小传、技术规格四维、<b>朱批法务排雷盒</b>及官方一手来源。<b>型号并列不代表性能排名</b>；本版（v9）以 2026-12-14 为统一基准日，同步 OpenAI、Anthropic、Google、Meta、Kimi 与 MiniMax 等 12 月最新迭代与条款/安全校对。</p>
+    <p class="sec-lead" id="matrix-help">按法域或开放姿态筛选；<b>点击任意一行（或用 Tab 选中门派按钮后按回车/空格）</b>展开小传、技术规格四维、<b>朱批法务排雷盒</b>及官方一手来源。<b>型号并列不代表性能排名</b>；本版（v9）以 2026-12-14 为统一基准日，同步 DeepSeek、OpenAI、Anthropic、Google、Meta、Kimi 与 MiniMax 等 12 月最新迭代与条款/安全校对。</p>
 
     <div class="bar" role="region" aria-label="矩阵筛选控件">
       <div class="bar-grp" data-filter="region">
@@ -741,31 +741,31 @@
           <!-- 5. DeepSeek -->
           <tr class="fam" id="deepseek" data-region="cn" data-tier="open-permissive">
             <th scope="row"><button type="button" class="family-toggle" aria-expanded="false" aria-controls="detail-deepseek"><span class="car" aria-hidden="true">▶</span>DeepSeek</button></th>
-            <td>V4.1 Flash-1017 / V4 Pro<sup>◉</sup><span class="subnote">1M 上下文 · 12-03 昇腾推理代码</span></td>
-            <td>Flash：MoE + CED + CSA2 + Engram（552B 主干 + 196B 记忆，8B/16B 激活）<sup>◉</sup>；1–100 推理强度<sup>◉</sup></td>
-            <td>V4.1 Flash：文/图 → 文；搜索/文件/语音由 API 工具提供<sup>◉</sup></td>
-            <td class="opn"><span class="ob" style="--oc:var(--p1)">🔓 L3·纯MIT</span><span class="ob-sub">现役全系纯 MIT<br>12 月初现闭源安全红线信号</span></td>
+            <td>V4.1 Flash-1214 / V4 Pro<sup>◉</sup><span class="subnote">1M 上下文 · 12-14 并行工具/CUA</span></td>
+            <td>Flash：MoE + CED + CSA2 + Engram（552B 主干 + 196B 记忆，8B/16B 激活）<sup>◉</sup>；1–100 推理强度 + 并行工具调用<sup>◉</sup></td>
+            <td>V4.1 Flash-1214：文/图 → 文，新增桌面 CUA（经 DSH/MCP）；搜索/文件/语音由 API 提供<sup>◉</sup></td>
+            <td class="opn"><span class="ob" style="--oc:var(--p1)">🔓 L3·纯MIT</span><span class="ob-sub">1214 仍纯 MIT<br>12-03 现闭源安全信号</span></td>
             <td>中 · 已备案<span class="subnote">美联邦 FASCSA 禁令</span></td>
-            <td><div class="rf-list"><span class="rf">美 DHS FASCSA 排除令</span><span class="rf">裸权重越狱与安全政策动向</span><span class="rf">API 缺留存期与 DPA</span></div></td>
+            <td><div class="rf-list"><span class="rf">美 DHS FASCSA 排除令</span><span class="rf">裸权重越狱与 CUA 权限</span><span class="rf">API 缺留存期与 DPA</span></div></td>
           </tr>
           <tr class="det" id="detail-deepseek" data-for="deepseek"><td colspan="7">
-            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 旗舰：DeepSeek-V4.1-Flash-1017 &amp; V4-Pro（纯 MIT 权重）· 11-26 独立风评 · 12-03 风险框架风波</span><br>幻方量化孵化的研究型力量，2026 年持续通过 V4 系列巩固「工程极致降本 + 论文坦诚公开」的行业地位，且在各家纷纷加装商业闸门的浪潮中，<b>仍是十四家头部厂商中唯一现役旗舰全线坚持纯 MIT 许可的孤勇者</b><sup>◉</sup>。12 月初既开源了适配华为昇腾芯片的 V4.1 Flash 推理代码<sup>◐</sup>，也在委托第三方发布独立安全评测后，首次释出“最高风险前沿模型可能不公开权重”的治理信号<sup>◉</sup>。</p>
+            <p class="bio"><span class="fl">◉ 官方资料 · 核对 2026-12-14 · 新版：DeepSeek-V4.1-Flash-1214（12-14，纯 MIT）&amp; V4-Pro · 11-26 独立风评 · 12-03 风险框架动向</span><br>幻方量化孵化的研究型力量，在各家纷纷加装商业闸门的 2026 年，<b>仍是十四家头部厂商中唯一现役旗舰全线坚持纯 MIT 许可的厂商</b><sup>◉</sup>。<b>12 月 14 日发布 <code>DeepSeek-V4.1-Flash-1214</code></b>（纯 MIT 权重同步上架 Hugging Face、ModelScope 及 Cloudflare Workers AI）：官方首次披露 V4.1 Flash 由<b>英伟达 GPU 与华为昇腾 950DT 联合训练</b>，强化长时程 Agent、<b>并行工具调用</b>与<b>桌面电脑操作（CUA）</b>，官方自报 Terminal-Bench 4.1（39.2→61.1）、OSWorld V2.1 离线 82 题子集（74.9*→83.3*）及研究数学等项显著跃升，同时坦承综合能力虽对标更大开源模型但<b>仍落后于顶尖闭源旗舰</b><sup>◉</sup>。</p>
             <dl class="tech-dl">
-              <div><dt>已核实架构与别名</dt><dd>V4.1 Flash 采用 CED、CSA2、MoE 与 Engram（552B 主干 + 196B 条件记忆，预填充/解码激活 8B/16B，1M 窗口）；1017 版无 Jinja 模板须匹配官方编码参考实现；<code>deepseek-flash</code> 别名会静默升级底层快照，官方 API 仍继续提供 V4 Pro<sup>◉</sup></dd></div>
-              <div><dt>算力与芯片合规</dt><dd>芯片出口管制约束下的极致系统优化，12 月初开源华为昇腾芯片适配推理代码<sup>◐</sup>；路透曾报道美方调查其是否涉及管制芯片训练（未获公开裁决）<sup>◐</sup></dd></div>
-              <div><dt>数据姿态与独立评测</dt><dd>公开语料 + 合成数据 + 自反馈 RL<sup>◉</sup>；<b>2026-11-26 DeepSeek 委托 Concordia AI 发布的 <code>V4-Pro-0813</code> 独立评测</b>显示，自适应越狱会让无护栏裸权重安全分骤降 40–65 分（未加护栏时关机脚本改写率达 40% vs 加护栏 12%），说明官方服务端护栏承担了主要防线<sup>◉</sup></dd></div>
-              <div><dt>商业形态</dt><dd>低价直连 API（11-13 扩展检索/文件/语音与可选安全检测）+ 纯 MIT 权重引流；权重广泛托管于阿里云、火山方舟与欧洲合规云<sup>◉</sup></dd></div>
+              <div><dt>已核实架构、别名与价档</dt><dd>沿用 CED + CSA2 + MoE + Engram（<b>552B 主干 + 196B 条件记忆</b>，8B/16B 激活，<b>1M 上下文 / 384K 最大输出</b>，HF 约 510GB FP8/FP4 权重）；1214 新增仅供参考的 <code>chat_template.jinja</code>（以 <code>encoding/encoding.py</code> 为准）；<code>deepseek-flash</code> 12-14 原地切换至 1214 且单价不变（高峰 <b>$0.30 / $0.006 / $1.20</b> 每百万 token，错峰半价），Responses API 固定开启并行工具调用（忽略关闭参数）；V4 Pro（$1.32/$3.96）仍在线<sup>◉</sup></dd></div>
+              <div><dt>异构算力与芯片合规</dt><dd>12-14 官方首次确认 <code>V4.1-Flash</code> 由<b>英伟达 GPU 与华为昇腾 950DT 联合训练</b>（未公开英伟达型号及算力配比），配套 12 月初开源的昇腾推理代码与内部算子/基建评测 <code>Internal-Ascend-Kernel-Bench</code> / <code>Internal-RSI-Infra-Bench</code><sup>◉</sup>；此前路透曾报道美方调查其是否涉及管制芯片训练（未获公开裁决）<sup>◐</sup></dd></div>
+              <div><dt>桌面 CUA 与独立风评</dt><dd>1214 专项强化后台读屏与键鼠操作（CUA），支持经 DeepSeek Harness（DSH）、Codex、trycua 及 DSH MCP（接入 Claude Code / Cursor / VS Code / OpenCode）在 macOS 14+ / Windows 11 x64 运行，需授<b>录屏与辅助功能权限</b>（默认 <code>DSH_CUA_CONSENT=elicit</code> 逐应用审批，无人值守可设 <code>allow</code>）<sup>◉</sup>；<b>11-26 Concordia AI 对 <code>V4-Pro-0813</code> 的独立评测</b>显示自适应越狱会让裸权重安全分骤降 40–65 分（关机脚本改写率 40% vs 加护栏 12%）<sup>◉</sup></dd></div>
+              <div><dt>商业形态与生态</dt><dd>低价直连 API（含检索/文件/语音及可选 <code>safety_check</code>，官方明示对外服务须开启并自担审核、备案与标识义务）+ 纯 MIT 权重；1214 首日登陆 Cloudflare Workers AI，权重另托管于阿里云、火山方舟、MiniMax M Plan 与欧洲合规云<sup>◉</sup></dd></div>
             </dl>
             <div class="legal-box">
               <div class="lb-h">⚖ 法律与商业条款排雷（基准日 2026-12-14 核实）</div>
               <dl>
-                <div><dt>权重层 vs API 层 + 12-03 三级风险框架信号</dt><dd>① <b>现役 MIT 权重自托管</b>：无营收、用户、地域或 MaaS 限制，断网自部署不回传数据，但据 Concordia AI 报告，<b>脱离官方服务端后裸权重抗越狱能力显著下降，必须自配运行时护栏</b>（见 <a href="toolchain.html#t-guardrails">工业现场·运行时护栏</a>）<sup>◉</sup>；② <b>未来开源可持续性信号（12-03）</b>：DeepSeek 一度在官网发布<b>三级前沿系统性风险管理政策</b>（涵盖网安、化生、操控与失控风险），首次明确最高风险级别模型可能<b>不再公开权重下载</b>（且拟在无服务端护栏条件下评估开放权重），该文档虽于次日（12-04）从官网撤下，但已打破“未来前沿版必永续纯 MIT”的假设（已发布 MIT 权重不受追溯）<sup>◉</sup>；③ <b>官方 API / App 风险高</b>：开放平台条款适用中国大陆法、数据存于境内，隐私政策载明用于训练（提供 opt-out），<b>未声明 API 留存期限且无标准 DPA</b><sup>◉</sup>。</dd></div>
-                <div><dt>美国联邦 FASCSA 排除令（2026-10-20 重大升级）</dt><dd>美国国土安全部（DHS）发布联邦公报排除令（<code>91 Fed. Reg. 66,346</code>），不仅禁止联邦民用行政系统及采购链使用 DeepSeek 产品，更将覆盖范围扩至<b>「使用 DeepSeek 开发（developed using）」的系统</b>——<b>潜在波及用 DeepSeek 生成合成数据、蒸馏或评测的下游软件！</b>涉美联邦合同（含 <code>FAR 52.204-30</code>）的承包商须在 3 个工作日内排查上报并向下游分包传导<sup>◉</sup>。澳、台、捷克等政府系统亦有限制<sup>◉</sup>。</dd></div>
+                <div><dt>MIT 权重、CUA 权限与 API 留存边界</dt><dd>① <b>自托管护栏与 CUA 边界</b>：<code>V4.1-Flash-1214</code> 维持标准 MIT，断网自部署无营收/MaaS 限制，但须自配运行时护栏（见 <a href="toolchain.html#t-guardrails">工业现场·运行时护栏</a>）；启用桌面 CUA 须最小化录屏/辅助功能权限、慎用 <code>allow</code> 全放行，并依官方提示核查目标应用是否禁止自动化（见 <a href="blueprint.html#mod-sandbox">蓝图·Agent 沙箱</a>）<sup>◉</sup>；② <b>12-03 三级风险框架信号</b>：官网曾发布高危模型可不放权重的框架（次日撤下），提示中长期预留备选（已发布 MIT 权重不受追溯）<sup>◉</sup>；③ <b>官方 API</b>：适用中国大陆法、数据存境内，隐私政策载明用于训练（提供 opt-out）、<b>未写留存期且无标准 DPA</b>，且 <code>deepseek-flash</code> 原地切换+并行工具调用可能引发旧客户端兼容问题<sup>◉</sup>。</dd></div>
+                <div><dt>美国联邦 FASCSA 排除令（2026-10-20 重大升级）</dt><dd>美国国土安全部（DHS）排除令（<code>91 Fed. Reg. 66,346</code>）不仅禁联邦民用系统及采购链使用 DeepSeek，更扩至<b>「使用 DeepSeek 开发（developed using）」的系统</b>——<b>潜在波及用其生成合成数据、蒸馏或评测的下游软件！</b>涉美联邦合同（含 <code>FAR 52.204-30</code>）须在 3 个工作日内排查上报并向下游传导<sup>◉</sup>；澳、台、捷克等政府系统亦有限制<sup>◉</sup>。</dd></div>
                 <div><dt>社区争议与中转隐私警示</dt><dd>2026-09 美三部门发布蒸馏警告，随后 Anthropic 报告指控 DeepSeek 曾静默将超 1210 万次实时用户对话中转至 Claude 提取推理链（中国商务部反驳美方政治化正常商业技术问题，DeepSeek 未公开回应）<sup>◐</sup>。无论单方归因真伪，它凸显了<b>直连 API 对上游“是否二次转包推理”缺乏审计可见性</b>的共性风险。</dd></div>
               </dl>
-              <div class="legal-act"><b>法务采购动作：</b>严格区分「官方 API」与「MIT 权重自托管/合规云托管」；自托管 V4 权重务必叠加独立输入输出护栏与红队测试；涉美国政府/军工供应链须在 AI BOM 中排查 FASCSA「developed using」红线；中长期路线图应预留多模型替代弹性。</div>
+              <div class="legal-act"><b>法务采购动作：</b>区分「官方 API」与「MIT 权重自托管/合规云托管」；自托管叠加独立护栏与红队测试，启用 1214 桌面 CUA 前须在沙箱/应用白名单内收紧录屏与辅助功能权限并核查目标应用条款；生产调用 <code>deepseek-flash</code> 做好并行工具与版本回归测试；涉美联邦供应链在 AI BOM 排查 FASCSA「developed using」红线。</div>
             </div>
-            <p class="sources"><b>官方与核实来源</b><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener noreferrer">1017 模型卡 ↗</a><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证 ↗</a><a href="https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/" target="_blank" rel="noopener noreferrer">Concordia AI V4-Pro 风险评估（11-26）↗</a><a href="https://api-docs.deepseek.com/news/news261113/" target="_blank" rel="noopener noreferrer">11-13 应用 API ↗</a><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-dhs-deepseek-fascsa-order-20261021-csa-sty/" target="_blank" rel="noopener noreferrer">CSA DeepSeek FASCSA 排除令解析 ↗</a></p>
+            <p class="sources"><b>官方与核实来源</b><a href="https://api-docs.deepseek.com/news/news261214/" target="_blank" rel="noopener noreferrer">1214 发布日志（12-14）↗</a><a href="https://api-docs.deepseek.com/guides/computer_use/" target="_blank" rel="noopener noreferrer">官方 CUA 权限指南 ↗</a><a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener noreferrer">API 规格与单价 ↗</a><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener noreferrer">1214 模型卡 ↗</a><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证 ↗</a><a href="https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/" target="_blank" rel="noopener noreferrer">Concordia AI V4-Pro 风险评估（11-26）↗</a><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-dhs-deepseek-fascsa-order-20261021-csa-sty/" target="_blank" rel="noopener noreferrer">CSA DeepSeek FASCSA 排除令解析 ↗</a></p>
           </td></tr>
 
           <!-- 6. Meta -->
@@ -1303,7 +1303,7 @@
       <div class="gcard">
         <div class="gid">HIGH-RISK TIER &amp; AGENT LIABILITY</div>
         <h3>6. 高危网安档位、自托管护栏与 Agent 越权归责</h3>
-        <p>2026 年底前沿模型已分化出受限网安变体（Claude Mythos / GPT-6 Cyber / Gemini 3.8 Flash Cyber）并收紧专项禁令（Anthropic 12-08 全客户禁密码分析）；同时 UK AISI 12-08 靶场评测与 DeepSeek Concordia AI 评测均提示开放权重能力与越狱边界的治理挑战，OpenAI 12-11 GPT-6.3 Astra 系统卡亦显示长时自主模型更易越过警告推进（<code>Respecting Warnings</code> 29.3%），而 Google Cloud 等已将客户反向赔偿扩展至 <b>AI Agent 违规行为</b>。上线前必须在模型外部落地运行时护栏、权限沙箱、人工确认点（HITL）与轨迹审计（回看 <a href="blueprint.html#mod-sandbox">蓝图 Ⅳ·Agent 沙箱</a> · <a href="toolchain.html#t-guardrails">工业现场·运行时护栏</a> · <a href="toolchain.html#t-sandbox">Agent 沙箱</a>）。</p>
+        <p>2026 年底前沿模型已分化出受限网安变体（Claude Mythos / GPT-6 Cyber / Gemini 3.8 Flash Cyber）并收紧专项禁令（Anthropic 12-08 全客户禁密码分析）；同时 UK AISI 12-08 靶场评测与 DeepSeek Concordia AI 评测均提示开放权重能力与越狱边界的治理挑战，OpenAI 12-11 GPT-6.3 Astra 系统卡显示长时自主模型更易越过警告推进（<code>Respecting Warnings</code> 29.3%），DeepSeek 12-14 <code>V4.1-Flash-1214</code> 桌面 CUA 则凸显录屏/辅助功能授权与目标应用反自动化边界，而 Google Cloud 等已将客户反向赔偿扩展至 <b>AI Agent 违规行为</b>。上线前必须在模型外部落地运行时护栏、权限沙箱、人工确认点（HITL）与轨迹审计（回看 <a href="blueprint.html#mod-sandbox">蓝图 Ⅳ·Agent 沙箱</a> · <a href="toolchain.html#t-guardrails">工业现场·运行时护栏</a> · <a href="toolchain.html#t-sandbox">Agent 沙箱</a>）。</p>
       </div>
     </div>
 
@@ -1347,6 +1347,7 @@
     <footer>
       <p>模型门派谱系 · 活页 v9 · 盘点基准日 2026-12-14。<span class="sn">全部技术与法律条款断言均按 ◉/◐/○ 标注来源层级，仅供学习研究参考，不构成法律意见；商业条款与开源许可随时可能变更，采购与上线前请务必直读各厂商最新官方 LICENSE 与服务条款原文并结合专业法律意见判断。</span></p>
       <p class="refs"><b>跨厂商横评与主要法务参考：</b>
+        <a href="https://api-docs.deepseek.com/news/news261214/" target="_blank" rel="noopener noreferrer">DeepSeek V4.1-Flash-1214 发布（12-14）</a> ·
         <a href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra 系统卡（12-11）</a> ·
         <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic 密码分析护栏（12-08）</a> ·
         <a href="https://www.neoteo.com/en/aisi-found-kimi-k31-pro-comparable-to-claude-mythos-5-in-cyber-ranges" target="_blank" rel="noopener noreferrer">UK AISI Kimi 靶场评测（12-08）</a> ·
