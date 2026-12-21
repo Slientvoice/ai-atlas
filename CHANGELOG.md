@@ -1,5 +1,15 @@
 # 版本记录
 
+## 模型门派谱系 v10 · 2026-12-21
+
+- **全表 14 家刷新（盘点基准日 2026-12-21）**：基于官方发布页、许可证原文与司法公告同步 12 月中下旬核心模型迭代、许可证门槛升级与跨厂商治理动态。
+- **Mistral 5 换代与「一厂五证」（12-17）**：新增 `Mistral 5 Flash`（422B/24B）与 `Mistral 5 Nano`（95B/6.7B，单卡 H100/H200，与 NVIDIA Nemotron Coalition 联合预训练，1M/256K）及 KYC 网安计划；逐条收录新版 `Mistral 5 Ecosystem Open-Weight License` 原文（Sec.2 除限制 MaaS 外，新增**集团连续 12 个月总营收超 `$1B` 即须另签商业协议，覆盖非 MaaS 内部生产自用**；Sec.3 仅豁免临时内部测试/评测或官方服务调用），并增补至 §3 限制性许可横向对照表。
+- **Google 三连发与 Argon 下线（12-15 至 12-18）**：同步 `Gemini Decision 2`（12-15，原生多模态决策模型、`$0` 输出计费）、`Gemini Titanium`（12-16，前沿网安防御旗舰及 `Fairwind Beacon` 严审层级，替代 `3.8 Flash Cyber`）、`Gemini Helium`（12-18，1M 窗口、五档思考含 `minimal`、高吞吐并行子代理，`$1.50/$7.50`），并将 `gemini-4-argon` 更新为 12-15 已下线路由至 Carbon 状态。
+- **Meta 与 OpenAI 多模态/端侧更新（12-16 至 12-18）**：Meta 补入闭源音视频/生图旗舰 `Muse Video 2 / Image 2`（12-16）并将端侧纯 Apache 2.0 权重升级至 `Muse Glimmer 1.5`（12-18，30B Dense，1M+ 窗口，4-bit 约 22GiB 含 KV，开源 `muse-inference`）；OpenAI 补入全双工实时视频 `GPT-Live-1.2`（12-18）并更新近期模型退役窗口。
+- **Anthropic 研发限制争议与社区反制许可（12-18 至 12-20）**：补入 Anthropic 12-18 宣布下一代 Opus 默认拦截全部外部 LLM 预训练研究（含自 Fable 5.2 起的训练期增速限制，且明言豁免内部研发模型）及官方理由，同步收录由此触发的 `#DeClaude` 社区抵制与两类反制样本——非 OSI 定制排他许可 **`MIT + NO CLAUDE`（`MITNC-1.0 / LicenseRef-MITNC-1.0`）** 与网络层封锁规则 **`robotic`**（Linux `nftables` / Cloudflare WAF），并在 §3 雷区 02 与 §4 AI BOM 台账中补全其 OSI OSD §5 非开源定性、无溯及力、EU DSM Art. 4(3) TDM 保留与企业白名单拦截分析。
+- **跨厂商司法与生态同步**：客观记录 12-16 美国罗德岛、肯塔基、新墨西哥、新罕布什尔四州总检察长联合提起的联邦安全诉讼（以异常危险活动/公共妨害/严格责任等诉因点名 5 家美系及 4 家中系厂商，同步对美系 5 家申请初步禁令，目前均尚待法院裁定）；同步 `Kimi K3.1 Pro`（12-15 登陆 GitHub Copilot）、`DeepSeek-V4.1-Flash-1214`（12-15 登陆阿里云百炼国际站）与 `Grok Build` Android 端（12-17），确认 `MiniMax M4` 与 `GLM-5.4` 权重及许可截至 12-21 仍待释放。
+- **全站同步**：更新首页页脚版本号（`谱系 v9` → `谱系 v10`）及构建产物、`progress.html`、`README.md` 与 `CHANGELOG.md`。
+
 ## 模型门派谱系 v9 · 2026-12-14
 
 - **全表 14 家统一校对（盘点基准日 2026-12-14）**：恢复全站跨厂商中立尺度与统一档案结构，去除单厂商顶部专题导流与倾斜表述，同时保留窄屏矩阵按家族逐项展开的阅读优化。
